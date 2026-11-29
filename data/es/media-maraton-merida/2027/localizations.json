@@ -3,16 +3,21 @@
     "meta": {
       "name": "Media Maratón de Mérida",
       "city": "Mérida",
-      "summary": "Una media maratón por las calles de Mérida.",
-      "heroNote": "Todavía no hay puntos para animar en este recorrido. Usa el mapa y los tiempos de paso previstos para elegir dónde verlo."
+      "summary": "Anima en el Puente Romano (km 3,4), el Circo Romano (km 7,7) y la Plaza de España (km 20,6).",
+      "heroNote": "La salida y la meta están en el Paseo de Roma. Los corredores pasan por la Plaza de Roma, junto al Puente Romano, en el km 3,4 y de nuevo en el km 16,1, a pocos pasos de la salida. Después pasan por el Circo Romano (km 7,7), el Arco de Trajano (km 9,4), el Acueducto de los Milagros (km 12,1) y la Plaza de España (km 20,6)."
     },
     "pointLabels": {
-      "start": "Salida",
-      "km-5": "Punto 5K",
-      "km-10": "Punto 10K",
-      "km-15": "Punto 15K",
-      "km-20": "Punto 20K",
-      "finish": "Meta"
+      "start": "Salida - Paseo de Roma",
+      "cheer-puente-romano": "Punto para animar - Puente Romano",
+      "km-5": "Punto 5K - Avenida Reina Sofía",
+      "cheer-circo-romano": "Punto para animar - Circo Romano",
+      "cheer-arco-de-trajano": "Punto para animar - Arco de Trajano",
+      "km-10": "Punto 10K - Rambla de la Mártir Santa Eulalia",
+      "cheer-acueducto-de-los-milagros": "Punto para animar - Acueducto de los Milagros",
+      "km-15": "Punto 15K - Avenida de la Libertad",
+      "km-20": "Punto 20K - Calle José Ramón Mélida",
+      "cheer-plaza-de-espana": "Punto para animar - Plaza de España",
+      "finish": "Meta - Paseo de Roma"
     }
   }
 }

@@ -5,7 +5,7 @@
       "type": "Feature",
       "properties": {
         "id": "start",
-        "label": "Start",
+        "label": "Start - Paseo de Roma",
         "kind": "split",
         "distanceKm": 0
       },
@@ -17,8 +17,21 @@
     {
       "type": "Feature",
       "properties": {
+        "id": "cheer-puente-romano",
+        "label": "Cheer point - Puente Romano",
+        "kind": "cheer-point",
+        "distanceKm": 3.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-6.347976, 38.915055]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
         "id": "km-5",
-        "label": "5K split",
+        "label": "5K split - Avenida Reina Sofía",
         "kind": "split",
         "distanceKm": 5
       },
@@ -30,8 +43,34 @@
     {
       "type": "Feature",
       "properties": {
+        "id": "cheer-circo-romano",
+        "label": "Cheer point - Circo Romano",
+        "kind": "cheer-point",
+        "distanceKm": 7.7
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-6.32962, 38.920136]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "cheer-arco-de-trajano",
+        "label": "Cheer point - Arco de Trajano",
+        "kind": "cheer-point",
+        "distanceKm": 9.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-6.346384, 38.917835]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
         "id": "km-10",
-        "label": "10K split",
+        "label": "10K split - Rambla de la Mártir Santa Eulalia",
         "kind": "split",
         "distanceKm": 10
       },
@@ -43,8 +82,21 @@
     {
       "type": "Feature",
       "properties": {
+        "id": "cheer-acueducto-de-los-milagros",
+        "label": "Cheer point - Acueducto de los Milagros",
+        "kind": "cheer-point",
+        "distanceKm": 12.1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-6.347706, 38.924611]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
         "id": "km-15",
-        "label": "15K split",
+        "label": "15K split - Avenida de la Libertad",
         "kind": "split",
         "distanceKm": 15
       },
@@ -57,7 +109,7 @@
       "type": "Feature",
       "properties": {
         "id": "km-20",
-        "label": "20K split",
+        "label": "20K split - Calle José Ramón Mélida",
         "kind": "split",
         "distanceKm": 20
       },
@@ -69,8 +121,21 @@
     {
       "type": "Feature",
       "properties": {
+        "id": "cheer-plaza-de-espana",
+        "label": "Cheer point - Plaza de España",
+        "kind": "cheer-point",
+        "distanceKm": 20.6
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-6.346555, 38.91605]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
         "id": "finish",
-        "label": "Finish",
+        "label": "Finish - Paseo de Roma",
         "kind": "split",
         "distanceKm": 21.097
       },
