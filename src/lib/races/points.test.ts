@@ -6,7 +6,6 @@ import {
   getCheerPoints,
   getLatestWaveDelayMinutes,
   resolveStartBasis,
-  resolveStartTime,
 } from "./points";
 
 const baseMeta: RaceMeta = {
@@ -30,24 +29,24 @@ const metaWithWaves: RaceMeta = {
   ],
 };
 
-describe("resolveStartTime", () => {
+describe("resolveStartBasis start time", () => {
   it("returns meta.startTime when no waves defined", () => {
-    expect(resolveStartTime(baseMeta)).toBe("08:00");
+    expect(resolveStartBasis(baseMeta).startTime).toBe("08:00");
   });
 
   it("returns meta.startTime when waves defined but no index provided", () => {
-    expect(resolveStartTime(metaWithWaves)).toBe("08:00");
+    expect(resolveStartBasis(metaWithWaves).startTime).toBe("08:00");
   });
 
   it("returns wave start time for valid index", () => {
-    expect(resolveStartTime(metaWithWaves, 0)).toBe("07:45");
-    expect(resolveStartTime(metaWithWaves, 1)).toBe("08:00");
-    expect(resolveStartTime(metaWithWaves, 2)).toBe("08:15");
+    expect(resolveStartBasis(metaWithWaves, 0).startTime).toBe("07:45");
+    expect(resolveStartBasis(metaWithWaves, 1).startTime).toBe("08:00");
+    expect(resolveStartBasis(metaWithWaves, 2).startTime).toBe("08:15");
   });
 
   it("falls back to meta.startTime for out-of-bounds index", () => {
-    expect(resolveStartTime(metaWithWaves, -1)).toBe("08:00");
-    expect(resolveStartTime(metaWithWaves, 3)).toBe("08:00");
+    expect(resolveStartBasis(metaWithWaves, -1).startTime).toBe("08:00");
+    expect(resolveStartBasis(metaWithWaves, 3).startTime).toBe("08:00");
   });
 });
 
@@ -185,13 +184,5 @@ describe("resolveStartBasis", () => {
   it("falls back to the general start for an out-of-range wave", () => {
     expect(resolveStartBasis(metaWithWaves, 3).kind).toBe("general-fallback");
     expect(resolveStartBasis(metaWithWaves, -1).kind).toBe("general-fallback");
-  });
-
-  it("agrees with resolveStartTime", () => {
-    for (const wave of [undefined, -1, 0, 1, 2, 3]) {
-      expect(resolveStartBasis(metaWithWaves, wave).startTime).toBe(
-        resolveStartTime(metaWithWaves, wave),
-      );
-    }
   });
 });

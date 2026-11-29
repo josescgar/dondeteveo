@@ -5,15 +5,20 @@ import {
   buildShareHref,
   buildWavePlannerMessages,
   getDefaultShareValue,
+  getPlannerLinkHref,
   getShareWave,
+  getWaveDescribedBy,
   isValidShareValue,
   isWaveChoiceMissing,
   maskTimeInput,
   parseWaveSelectValue,
   toWaveSelectValue,
   validateNickname,
+  WAVE_ERROR_ID,
+  WAVE_SELECT_ID,
   WAVE_SELECT_UNKNOWN,
   WAVE_SELECT_UNSET,
+  WAVE_SPREAD_HINT_ID,
 } from "./share-planner.logic";
 
 const wavedMeta = {
@@ -77,6 +82,40 @@ describe("wave choice", () => {
   });
 });
 
+describe("getPlannerLinkHref", () => {
+  const shareHref = "/en/share/valencia-marathon/2026/#mode=pace";
+
+  it("points at the picker while the wave question is unanswered", () => {
+    expect(getPlannerLinkHref(3, { kind: "unset" }, shareHref)).toBe(
+      `#${WAVE_SELECT_ID}`,
+    );
+  });
+
+  it("is the share link once the wave is answered", () => {
+    expect(getPlannerLinkHref(3, { kind: "unknown" }, shareHref)).toBe(
+      shareHref,
+    );
+    expect(getPlannerLinkHref(3, { kind: "wave", index: 0 }, shareHref)).toBe(
+      shareHref,
+    );
+  });
+
+  it("is always the share link on editions without waves", () => {
+    expect(getPlannerLinkHref(0, { kind: "unset" }, shareHref)).toBe(shareHref);
+  });
+});
+
+describe("getWaveDescribedBy", () => {
+  it("lists the hint and the error ids that are shown", () => {
+    expect(getWaveDescribedBy(false, false)).toBeUndefined();
+    expect(getWaveDescribedBy(true, false)).toBe(WAVE_SPREAD_HINT_ID);
+    expect(getWaveDescribedBy(false, true)).toBe(WAVE_ERROR_ID);
+    expect(getWaveDescribedBy(true, true)).toBe(
+      `${WAVE_SPREAD_HINT_ID} ${WAVE_ERROR_ID}`,
+    );
+  });
+});
+
 describe("buildWavePlannerMessages", () => {
   const en = getDictionary("en");
   const es = getDictionary("es");
@@ -97,7 +136,7 @@ describe("buildWavePlannerMessages", () => {
     });
 
     expect(messages.fallbackWarning).toBe(
-      "Las horas se calcularán desde la salida general, a las 08:15 (Europe/Madrid). Algunos cajones salen hasta 80 min más tarde, así que quienes te animen podrían llegar demasiado pronto.",
+      "Las horas se calcularán desde la salida general, a las 08:15 (Europe/Madrid). Algunas salidas son hasta 80 min más tarde, así que quienes te animen podrían llegar demasiado pronto.",
     );
   });
 

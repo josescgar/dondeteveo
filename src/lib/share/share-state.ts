@@ -16,8 +16,19 @@ const fragmentSchema = z.object({
     .max(30)
     .regex(/^[\p{L}\p{N}\s'.-]*$/u)
     .optional(),
-  wave: z.coerce.number().int().min(0).optional(),
+  wave: z.number().int().min(0).optional(),
 });
+
+const WAVE_PATTERN = /^\d+$/;
+
+/**
+ * The wave is optional context: only a plain digit string is accepted, and
+ * anything else (empty, `1e0`, `-1`, `1.5`, `abc`) makes it absent so the
+ * share page falls back to the general start (with a warning) instead of
+ * rejecting the whole link or guessing a wave.
+ */
+const parseWaveParam = (raw: string | null): number | undefined =>
+  raw !== null && WAVE_PATTERN.test(raw) ? Number(raw) : undefined;
 
 export type ShareMode = z.infer<typeof shareModeSchema>;
 
@@ -57,7 +68,7 @@ export const parseShareState = (fragment: string): ShareState | null => {
     mode: params.get(SHARE_FRAGMENT_KEYS.mode),
     value: rawValue && rawValue.length > 0 ? rawValue : undefined,
     name: params.get(SHARE_FRAGMENT_KEYS.name) ?? undefined,
-    wave: params.get(SHARE_FRAGMENT_KEYS.wave) ?? undefined,
+    wave: parseWaveParam(params.get(SHARE_FRAGMENT_KEYS.wave)),
   });
 
   if (!parsed.success) {

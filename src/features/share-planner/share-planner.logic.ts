@@ -96,6 +96,34 @@ export const isWaveChoiceMissing = (
   choice: WaveChoice,
 ): boolean => waveCount > 0 && choice.kind === "unset";
 
+export const WAVE_SELECT_ID = "share-wave-select";
+export const WAVE_ERROR_ID = "share-wave-error";
+export const WAVE_SPREAD_HINT_ID = "share-wave-spread-hint";
+
+/**
+ * The planner link's href. While the wave question is unanswered it points at
+ * the picker, so middle-click, "copy link address" or a click before
+ * hydration never yields a wave-less share link.
+ */
+export const getPlannerLinkHref = (
+  waveCount: number,
+  choice: WaveChoice,
+  shareHref: string,
+): string =>
+  isWaveChoiceMissing(waveCount, choice) ? `#${WAVE_SELECT_ID}` : shareHref;
+
+/** ids for the wave select's aria-describedby, in reading order. */
+export const getWaveDescribedBy = (
+  hasSpreadHint: boolean,
+  hasError: boolean,
+): string | undefined => {
+  const ids = [
+    ...(hasSpreadHint ? [WAVE_SPREAD_HINT_ID] : []),
+    ...(hasError ? [WAVE_ERROR_ID] : []),
+  ];
+  return ids.length > 0 ? ids.join(" ") : undefined;
+};
+
 export type WavePlannerMessages = {
   /** The explicit "I don't know my wave" option, naming the general start. */
   unknownOptionLabel: string;

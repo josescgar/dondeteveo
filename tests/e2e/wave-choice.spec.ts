@@ -29,12 +29,33 @@ test("planner blocks the share link until a wave is chosen", async ({
   );
 
   const shareLink = page.getByRole("link", { name: /Generate share link/i });
+  // Unanswered: the link points at the picker, so copying it or opening it
+  // in a new tab never yields a wave-less share link.
+  await expect(shareLink).toHaveAttribute("href", "#share-wave-select");
   await shareLink.click();
 
   await expect(page).toHaveURL(/\/en\/races\/valencia-marathon\/2026\/$/);
-  await expect(
-    page.locator("[data-wave-picker]").getByRole("alert"),
-  ).toHaveText("Choose your start wave, or say you don’t know it yet.");
+  const alert = page.locator("[data-wave-picker]").getByRole("alert");
+  await expect(alert).toHaveText(
+    "Choose your start wave, or say you don’t know it yet.",
+  );
+  // The blocked click moves focus to the picker, which describes the error.
+  await expect(waveSelect).toBeFocused();
+  await expect(waveSelect).toHaveAttribute(
+    "aria-describedby",
+    /\bshare-wave-error\b/,
+  );
+  await expect(page.locator("#share-wave-error")).toHaveText(
+    "Choose your start wave, or say you don’t know it yet.",
+  );
+
+  // A repeated blocked click re-creates the alert so it is announced again.
+  await alert.evaluate((element) => {
+    element.setAttribute("data-first-alert", "");
+  });
+  await shareLink.click();
+  await expect(alert).toHaveCount(1);
+  await expect(alert).not.toHaveAttribute("data-first-alert", "");
 
   await waveSelect.selectOption({ label: "Wave 5 (3:20-3:31) · 08:55" });
   await expect(
@@ -85,9 +106,9 @@ test("an old share link without a wave keeps working and warns the spectator", a
   await expect(cards.first()).toBeVisible();
 
   const notice = page.locator('[data-start-basis="general-fallback"]');
-  await expect(notice).toContainText("No se ha elegido cajón de salida");
+  await expect(notice).toContainText("No se ha elegido salida");
   await expect(notice).toContainText(
-    "Estas horas se calculan desde la salida general, a las 08:15 (Europe/Madrid). Algunos cajones salen hasta 80 min más tarde",
+    "Estas horas se calculan desde la salida general, a las 08:15 (Europe/Madrid). Algunas salidas son hasta 80 min más tarde",
   );
 });
 
@@ -102,4 +123,83 @@ test("share view without waves shows no start-wave notice", async ({
     page.locator("[data-predicted-point-card]").first(),
   ).toBeVisible();
   await expect(page.locator("[data-start-basis]")).toHaveCount(0);
+});
+
+test("middle-clicking the link before choosing a wave opens nothing", async ({
+  page,
+  context,
+  isMobile,
+}) => {
+  test.skip(isMobile, "No middle mouse button on touch devices");
+  await page.goto(VALENCIA_EN);
+  await waitForPlannerHydration(page);
+
+  const shareLink = page.getByRole("link", { name: /Generate share link/i });
+  await shareLink.click({ button: "middle" });
+
+  await expect(
+    page.locator("[data-wave-picker]").getByRole("alert"),
+  ).toBeVisible();
+  // Give a would-be new tab a moment to appear.
+  await page.waitForTimeout(300);
+  expect(context.pages()).toHaveLength(1);
+});
+
+test("Enter in a text field shows the localised wave error, not the browser's", async ({
+  page,
+}) => {
+  await page.goto("/es/races/valencia-marathon/2026/");
+  const waveSelect = page.getByLabel(/Salida \(obligatoria\)/i);
+  await expect
+    .poll(() =>
+      waveSelect.evaluate(
+        (element) => !element.closest("astro-island")?.hasAttribute("ssr"),
+      ),
+    )
+    .toBe(true);
+
+  await expect(waveSelect).not.toHaveAttribute("required", "");
+  await expect(waveSelect).toHaveAttribute("aria-required", "true");
+
+  const nickname = page.getByLabel(/apodo/i);
+  await nickname.fill("Maria");
+  await nickname.press("Enter");
+
+  await expect(page).toHaveURL(/\/es\/races\/valencia-marathon\/2026\/$/);
+  await expect(
+    page.locator("[data-wave-picker]").getByRole("alert"),
+  ).toHaveText("Elige tu salida o indica que aún no la sabes.");
+  await expect(waveSelect).toBeFocused();
+
+  await waveSelect.selectOption("2");
+  await nickname.press("Enter");
+  await expect(page).toHaveURL(
+    /\/es\/share\/valencia-marathon\/2026\/#.*wave=2/,
+  );
+  await expect(page.locator('[data-start-basis="wave"]')).toContainText(
+    "Horas calculadas para la salida «Oleada 3",
+  );
+});
+
+test("going back to the planner keeps the link in step with the picker", async ({
+  page,
+}) => {
+  await page.goto(VALENCIA_EN);
+  const waveSelect = await waitForPlannerHydration(page);
+  await expect(waveSelect).toHaveAttribute("autocomplete", "off");
+
+  await waveSelect.selectOption("4");
+  await page.getByRole("link", { name: /Generate share link/i }).click();
+  await expect(page).toHaveURL(/\/en\/share\/valencia-marathon\/2026\/#/);
+
+  await page.goBack();
+  const restored = await waitForPlannerHydration(page);
+  const shareLink = page.getByRole("link", { name: /Generate share link/i });
+  const selected = await restored.inputValue();
+  if (selected === "4") {
+    await expect(shareLink).toHaveAttribute("href", /wave=4/);
+  } else {
+    expect(selected).toBe("");
+    await expect(shareLink).toHaveAttribute("href", "#share-wave-select");
+  }
 });

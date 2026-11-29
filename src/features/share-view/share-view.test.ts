@@ -56,8 +56,8 @@ describe("buildStartBasisNotice", () => {
 
     expect(notice).toEqual({
       kind: "general-fallback",
-      title: "No se ha elegido cajón de salida",
-      text: "Estas horas se calculan desde la salida general, a las 08:15 (Europe/Madrid). Algunos cajones salen hasta 80 min más tarde; si sale en uno de ellos, pasará más tarde de lo indicado.",
+      title: "No se ha elegido salida",
+      text: "Estas horas se calculan desde la salida general, a las 08:15 (Europe/Madrid). Algunas salidas son hasta 80 min más tarde; si sale en una de ellas, pasará más tarde de lo indicado.",
     });
   });
 

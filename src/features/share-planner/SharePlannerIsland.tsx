@@ -1,4 +1,4 @@
-import { useRef, useState } from "preact/hooks";
+import { useEffect, useRef, useState } from "preact/hooks";
 
 import { ProvisionalNotice } from "../../components/ProvisionalNotice";
 import type { Locale } from "../../lib/config";
@@ -9,7 +9,9 @@ import {
   buildShareHref,
   buildWavePlannerMessages,
   getDefaultShareValue,
+  getPlannerLinkHref,
   getShareWave,
+  getWaveDescribedBy,
   isValidShareValue,
   isWaveChoiceMissing,
   maskTimeInput,
@@ -17,8 +19,11 @@ import {
   parseWaveSelectValue,
   toWaveSelectValue,
   validateNickname,
+  WAVE_ERROR_ID,
+  WAVE_SELECT_ID,
   WAVE_SELECT_UNKNOWN,
   WAVE_SELECT_UNSET,
+  WAVE_SPREAD_HINT_ID,
   type WaveChoice,
 } from "./share-planner.logic";
 
@@ -50,6 +55,10 @@ export default function SharePlannerIsland({
   const [name, setName] = useState("");
   const [waveChoice, setWaveChoice] = useState<WaveChoice>({ kind: "unset" });
   const [waveError, setWaveError] = useState<string | null>(null);
+  // Bumped on every blocked attempt so the alert remounts and is announced
+  // again even when its text is unchanged.
+  const [waveErrorKey, setWaveErrorKey] = useState(0);
+  const waveSelectRef = useRef<HTMLSelectElement>(null);
   const [error, setError] = useState<string | null>(null);
   const [nameError, setNameError] = useState<string | null>(null);
   const linkRef = useRef<HTMLAnchorElement>(null);
@@ -100,6 +109,15 @@ export default function SharePlannerIsland({
     waveChoice,
   );
 
+  // A reload or Back navigation can restore the select's value from the
+  // browser's form cache; adopt it so state, href and what is shown agree.
+  useEffect(() => {
+    const select = waveSelectRef.current;
+    if (!select) return;
+    const restored = parseWaveSelectValue(select.value, waveCount);
+    if (restored.kind !== "unset") setWaveChoice(restored);
+  }, [waveCount]);
+
   const handleWaveInput = (event: Event) => {
     const next = parseWaveSelectValue(
       (event.currentTarget as HTMLSelectElement).value,
@@ -113,11 +131,19 @@ export default function SharePlannerIsland({
   const ensureWaveChoice = (): boolean => {
     if (!isWaveChoiceMissing(waveCount, waveChoice)) return true;
     setWaveError(dictionary.waveRequiredError);
+    setWaveErrorKey((key) => key + 1);
+    waveSelectRef.current?.focus();
     return false;
   };
 
+  // Left click and Enter on the link.
   const handleLinkClick = (event: MouseEvent) => {
     if (!ensureWaveChoice()) event.preventDefault();
+  };
+
+  // Middle click opens a new tab without a click event.
+  const handleLinkAuxClick = (event: MouseEvent) => {
+    if (event.button === 1) handleLinkClick(event);
   };
 
   const handleSubmit = (event: Event) => {
@@ -139,7 +165,7 @@ export default function SharePlannerIsland({
     linkRef.current?.click();
   };
 
-  const href = buildShareHref({
+  const shareHref = buildShareHref({
     locale,
     raceSlug,
     year,
@@ -148,9 +174,10 @@ export default function SharePlannerIsland({
     name,
     wave: getShareWave(waveChoice),
   });
+  const href = getPlannerLinkHref(waveCount, waveChoice, shareHref);
 
   return (
-    <form onSubmit={handleSubmit} class="card-surface">
+    <form onSubmit={handleSubmit} class="card-surface" noValidate>
       <div class="text-accent font-mono text-[10px] tracking-[0.3em] uppercase">
         {dictionary.share}
       </div>
@@ -207,13 +234,17 @@ export default function SharePlannerIsland({
               {dictionary.startWaveRequired}
             </span>
             <select
+              ref={waveSelectRef}
+              id={WAVE_SELECT_ID}
               value={toWaveSelectValue(waveChoice)}
               onInput={handleWaveInput}
-              required
+              autocomplete="off"
+              aria-required="true"
               aria-invalid={waveError ? "true" : undefined}
-              aria-describedby={
-                waveMessages.spreadHint ? "wave-spread-hint" : undefined
-              }
+              aria-describedby={getWaveDescribedBy(
+                waveMessages.spreadHint !== null,
+                waveError !== null,
+              )}
               class={`${fieldInputClass} ${waveError ? "border-coral-deep" : ""}`}
             >
               <option value={WAVE_SELECT_UNSET} disabled>
@@ -231,14 +262,19 @@ export default function SharePlannerIsland({
           </label>
           {waveMessages.spreadHint && (
             <span
-              id="wave-spread-hint"
+              id={WAVE_SPREAD_HINT_ID}
               class="text-muted font-mono text-xs leading-5"
             >
               {waveMessages.spreadHint}
             </span>
           )}
           {waveError && (
-            <span class="text-coral-deep font-mono text-xs" role="alert">
+            <span
+              key={waveErrorKey}
+              id={WAVE_ERROR_ID}
+              class="text-coral-deep font-mono text-xs"
+              role="alert"
+            >
               {waveError}
             </span>
           )}
@@ -281,6 +317,7 @@ export default function SharePlannerIsland({
         ref={linkRef}
         href={href}
         onClick={handleLinkClick}
+        onAuxClick={handleLinkAuxClick}
         class="bg-coral text-text hover:bg-coral-deep mt-6 inline-flex px-5 py-2.5 font-mono text-sm tracking-[0.18em] uppercase transition"
       >
         {dictionary.generateShareLink}

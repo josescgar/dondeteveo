@@ -587,24 +587,25 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
     firstPassLabel: "1ª pasada",
     returnPassLabel: "Vuelta",
     loadMore: "Cargar más",
-    startWave: "Cajón de salida",
-    selectWave: "Elige tu cajón de salida",
-    startWaveRequired: "Cajón de salida (obligatorio)",
-    waveUnknownOption: "Aún no sé mi cajón (usar la salida general, {time})",
-    waveRequiredError: "Elige tu cajón de salida o indica que aún no lo sabes.",
+    startWave: "Salida",
+    selectWave: "Elige tu salida",
+    startWaveRequired: "Salida (obligatoria)",
+    waveUnknownOption:
+      "Aún no sé en qué salida voy (usar la salida general, {time})",
+    waveRequiredError: "Elige tu salida o indica que aún no la sabes.",
     waveSpreadHint:
-      "Tus horas dependen del cajón: algunos salen hasta {minutes} min después de la salida general.",
+      "Tus horas dependen de tu salida: algunas son hasta {minutes} min después de la salida general.",
     plannerGeneralStartAssumed:
       "Las horas se calcularán desde la salida general, a las {time} ({timezone}).",
     plannerLaterWavesSpread:
-      "Algunos cajones salen hasta {minutes} min más tarde, así que quienes te animen podrían llegar demasiado pronto.",
+      "Algunas salidas son hasta {minutes} min más tarde, así que quienes te animen podrían llegar demasiado pronto.",
     timesBasedOnWave:
-      "Horas calculadas para {wave}, con salida a las {time} ({timezone}).",
-    noWaveChosenTitle: "No se ha elegido cajón de salida",
+      "Horas calculadas para la salida «{wave}», a las {time} ({timezone}).",
+    noWaveChosenTitle: "No se ha elegido salida",
     generalStartAssumed:
       "Estas horas se calculan desde la salida general, a las {time} ({timezone}).",
     laterWavesSpread:
-      "Algunos cajones salen hasta {minutes} min más tarde; si sale en uno de ellos, pasará más tarde de lo indicado.",
+      "Algunas salidas son hasta {minutes} min más tarde; si sale en una de ellas, pasará más tarde de lo indicado.",
     includePastRaces: "Incluir carreras pasadas",
     provisionalNoticeTitle: "Pendiente de confirmación",
     provisionalRouteNotice:

@@ -4,21 +4,6 @@ import type {
   RacePointsCollection,
 } from "./schemas";
 
-export const resolveStartTime = (
-  meta: Pick<RaceMeta, "startTime" | "waves">,
-  waveIndex?: number,
-): string => {
-  if (
-    meta.waves &&
-    waveIndex !== undefined &&
-    waveIndex >= 0 &&
-    waveIndex < meta.waves.length
-  ) {
-    return meta.waves[waveIndex].startTime;
-  }
-  return meta.startTime;
-};
-
 const clockToMinutes = (clock: string): number => {
   const [hours, minutes] = clock.split(":").map(Number);
   return hours * 60 + minutes;
