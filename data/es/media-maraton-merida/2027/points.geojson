@@ -17,8 +17,8 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cheer-puente-romano",
-        "label": "Cheer point - Puente Romano",
+        "id": "cheer-plaza-de-roma",
+        "label": "Cheer point - Plaza de Roma by the Puente Romano",
         "kind": "cheer-point",
         "distanceKm": 3.4
       },
@@ -38,19 +38,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [-6.353278, 38.906859]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "cheer-circo-romano",
-        "label": "Cheer point - Circo Romano",
-        "kind": "cheer-point",
-        "distanceKm": 7.7
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [-6.32962, 38.920136]
       }
     },
     {
