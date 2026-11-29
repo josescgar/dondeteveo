@@ -11,34 +11,39 @@
   "coursePageUrl": "https://www.mediamaratonmalaga.com/mlg-recorrido",
   "regulationsUrl": "https://www.mediamaratonmalaga.com/mlg-reglamento",
   "trackSource": {
-    "type": "other",
-    "url": null,
-    "loginRequired": null,
-    "checkedOn": "2026-11-27",
-    "notes": "GPX sourced via plotaroute.com, based on the official 2026 course; the plotaroute URL was not recorded."
+    "type": "manual-trace",
+    "url": "https://www.mediamaratonmalaga.com/mlg-reglamento",
+    "loginRequired": false,
+    "checkedOn": "2026-11-29",
+    "notes": "No official track is published: the course page links only a PDF map labelled 2025 and a 2026 map image (no GPX, KML or map data). The 2027 route is a manual trace of the official 2027 street list in the regulations, routed over OpenStreetMap and fitted to the course line on the official 2025 and 2026 maps; it measures 21.694 km (+2.83%). The km markers on the 2026 map put km 4 to km 7 (the Huelin loop: Avenida Molière, Calle La Unión Mercantil, Avenida Imperio Argentina, Calle Concha Lagos, Avenida Alicia de Larrocha, Calle del Jalón, Glorieta de Sacaba) about 0.45 km shorter than the drawn line, so the loop is unconfirmed. Replace the trace with the organiser's GPX/KML or the RFEA measurement report when either appears. Third-party traces seen: plotaroute (used for 2026, 21.810 km) and a Finishers GPS recording of 2025-03-20 (20.912 km, skips part of the loop); neither is official."
   },
   "nextEdition": {
     "year": 2027,
     "date": {
       "value": "2027-03-07",
       "sourceUrl": "https://www.mediamaratonmalaga.com/mlg-reglamento",
-      "checkedOn": "2026-11-27"
+      "checkedOn": "2026-11-29"
     },
     "startTime": {
       "value": "08:15",
       "sourceUrl": "https://www.mediamaratonmalaga.com/mlg-reglamento",
-      "checkedOn": "2026-11-27"
+      "checkedOn": "2026-11-29"
     },
     "waves": {
-      "value": null,
+      "value": [
+        { "label": "Wave 1 (sub 1:30)", "startTime": "08:15" },
+        { "label": "Wave 2 (sub 1:45)", "startTime": "08:20" },
+        { "label": "Wave 3 (1:46–2:00)", "startTime": "08:27" },
+        { "label": "Wave 4 (2:00+)", "startTime": "08:35" }
+      ],
       "sourceUrl": "https://www.mediamaratonmalaga.com/mlg-reglamento",
-      "checkedOn": "2026-11-27"
+      "checkedOn": "2026-11-29"
     },
     "routeConfirmed": {
       "value": false,
       "sourceUrl": "https://www.mediamaratonmalaga.com/mlg-recorrido",
-      "checkedOn": "2026-11-27"
+      "checkedOn": "2026-11-29"
     }
   },
-  "notes": "Wave details are published on https://www.mediamaratonmalaga.com/mlg-cajones-de-salida-oleadas-y-liebres (not read on 2026-11-27). On 2026-11-27 the regulations listed four 2027 wave times (8:15, 8:20, 8:27, 8:35) after a sentence saying the waves are planned (\"tiene previsto\"); they were not recorded. The 2027 rollover waits for a fresh track because the 2026 route fails validation without its exception (#155)."
+  "notes": "The 2027 edition uses a manual trace (#155) because no official track exists; the Huelin loop (km 4 to km 7) is unconfirmed and the edition's heroNote says so (the route is not flagged provisional, since it is not carried over). Keep looking for an official 2027 GPX/KML or the RFEA measurement report and import it with npm run data:import when found; then drop the uncertainty sentence from heroNote in meta.json and localizations.json. The regulations publish the four 2027 wave times after \"El TotalEnergies Medio Maratón de Málaga 2027 tiene previsto realizar la salida en tandas\"; the waves page is https://www.mediamaratonmalaga.com/mlg-cajones-de-salida-oleadas-y-liebres."
 }
