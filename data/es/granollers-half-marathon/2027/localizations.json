@@ -3,24 +3,28 @@
     "meta": {
       "name": "Mitja Marató Internacional de Granollers, Les Franqueses i la Garriga",
       "city": "Granollers",
-      "summary": "Una media maratón por las calles de Granollers.",
-      "heroNote": "Todavía no hay puntos para animar en este recorrido. Usa el mapa y los tiempos de paso previstos para elegir dónde verlo."
+      "summary": "De Granollers a la Garriga y vuelta, pasando dos veces por les Franqueses.",
+      "heroNote": "La salida está en el Carrer d'Esteve Terrades y la meta en la Avinguda de Francesc Macià, ambas en Granollers. Los corredores cruzan la Plaça de l'Ajuntament de les Franqueses en el km 4,3 y pasan por la Plaça de l'Església de la Garriga en el km 10,1. A la vuelta, en el km 16,8, pasan por la Carretera de Ribes, al otro lado del edificio del ayuntamiento de les Franqueses, así que hay que rodearlo para verlos de nuevo. Después pasan por la Plaça de la Corona de Granollers en el km 20,3, a 800 m de la meta."
     },
     "waveLabels": [
       "Élite",
-      "Oleada 1 (menos de 1:20)",
-      "Oleada 2 (1:20-1:30)",
-      "Oleada 3 (1:30-1:45)",
-      "Oleada 4 (1:45-2:00)",
-      "Oleada 5 (2:00 o más)"
+      "Cajón 1 (menos de 1:20)",
+      "Cajón 2 (1:20-1:30)",
+      "Cajón 3 (1:30-1:45)",
+      "Cajón 4 (1:45-2:00)",
+      "Cajón 5 (2:00 o más)"
     ],
     "pointLabels": {
-      "start": "Salida",
-      "km-5": "Punto 5K",
-      "km-10": "Punto 10K",
-      "km-15": "Punto 15K",
-      "km-20": "Punto 20K",
-      "finish": "Meta"
+      "start": "Salida - Carrer d'Esteve Terrades",
+      "cheer-placa-de-lajuntament": "Punto para animar - Plaça de l'Ajuntament en les Franqueses",
+      "km-5": "Punto 5K - Carretera de Ribes",
+      "km-10": "Punto 10K - Carrer del Centre",
+      "cheer-placa-de-lesglesia": "Punto para animar - Plaça de l'Església en la Garriga",
+      "km-15": "Punto 15K - N-152z en Llerona",
+      "cheer-carretera-de-ribes-ajuntament": "Punto para animar - Carretera de Ribes junto al ayuntamiento de les Franqueses",
+      "km-20": "Punto 20K - Carrer d'Anselm Clavé",
+      "cheer-placa-de-la-corona": "Punto para animar - Plaça de la Corona en Granollers",
+      "finish": "Meta - Avinguda de Francesc Macià"
     }
   }
 }

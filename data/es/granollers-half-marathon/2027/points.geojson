@@ -5,7 +5,7 @@
       "type": "Feature",
       "properties": {
         "id": "start",
-        "label": "Start",
+        "label": "Start - Carrer d'Esteve Terrades",
         "kind": "split",
         "distanceKm": 0
       },
@@ -17,8 +17,21 @@
     {
       "type": "Feature",
       "properties": {
+        "id": "cheer-placa-de-lajuntament",
+        "label": "Cheer point - Plaça de l'Ajuntament in les Franqueses",
+        "kind": "cheer-point",
+        "distanceKm": 4.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [2.29725, 41.63607]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
         "id": "km-5",
-        "label": "5K split",
+        "label": "5K split - Carretera de Ribes",
         "kind": "split",
         "distanceKm": 5
       },
@@ -31,7 +44,7 @@
       "type": "Feature",
       "properties": {
         "id": "km-10",
-        "label": "10K split",
+        "label": "10K split - Carrer del Centre",
         "kind": "split",
         "distanceKm": 10
       },
@@ -43,8 +56,21 @@
     {
       "type": "Feature",
       "properties": {
+        "id": "cheer-placa-de-lesglesia",
+        "label": "Cheer point - Plaça de l'Església in la Garriga",
+        "kind": "cheer-point",
+        "distanceKm": 10.1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [2.285441, 41.685342]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
         "id": "km-15",
-        "label": "15K split",
+        "label": "15K split - N-152z in Llerona",
         "kind": "split",
         "distanceKm": 15
       },
@@ -56,8 +82,21 @@
     {
       "type": "Feature",
       "properties": {
+        "id": "cheer-carretera-de-ribes-ajuntament",
+        "label": "Cheer point - Carretera de Ribes by the town hall in les Franqueses",
+        "kind": "cheer-point",
+        "distanceKm": 16.8
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [2.296763, 41.636501]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
         "id": "km-20",
-        "label": "20K split",
+        "label": "20K split - Carrer d'Anselm Clavé",
         "kind": "split",
         "distanceKm": 20
       },
@@ -69,8 +108,21 @@
     {
       "type": "Feature",
       "properties": {
+        "id": "cheer-placa-de-la-corona",
+        "label": "Cheer point - Plaça de la Corona in Granollers",
+        "kind": "cheer-point",
+        "distanceKm": 20.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [2.28845, 41.605952]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
         "id": "finish",
-        "label": "Finish",
+        "label": "Finish - Avinguda de Francesc Macià",
         "kind": "split",
         "distanceKm": 21.097
       },
