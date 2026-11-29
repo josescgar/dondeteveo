@@ -5,10 +5,69 @@ import {
   buildPredictedPoints,
   buildPredictedRouteSelection,
   buildSharePageRaceLabel,
+  buildStartBasisNotice,
   getSharePageConnector,
   getSpanishRaceConnector,
   resolvePaceMinutesPerKm,
 } from "./share-view.logic";
+import { getDictionary } from "../../lib/i18n";
+import { resolveStartBasis } from "../../lib/races/points";
+import { parseShareState } from "../../lib/share/share-state";
+
+describe("buildStartBasisNotice", () => {
+  const en = getDictionary("en");
+  const es = getDictionary("es");
+  const meta = {
+    startTime: "08:15",
+    waves: [
+      { label: "Wave 1", startTime: "08:15" },
+      { label: "Wave 9", startTime: "09:35" },
+    ],
+  };
+
+  it("adds nothing for editions without waves", () => {
+    expect(
+      buildStartBasisNotice(
+        en,
+        resolveStartBasis({ startTime: "10:00" }),
+        "Europe/Madrid",
+      ),
+    ).toEqual({ kind: "none" });
+  });
+
+  it("states the chosen wave and its race-local start time", () => {
+    expect(
+      buildStartBasisNotice(en, resolveStartBasis(meta, 1), "Europe/Madrid"),
+    ).toEqual({
+      kind: "wave",
+      text: "Times calculated for Wave 9, starting at 09:35 (Europe/Madrid).",
+    });
+  });
+
+  it("warns that times assume the general start for an old link without a wave", () => {
+    const state = parseShareState("#mode=pace&value=05%3A00");
+    expect(state).not.toBeNull();
+
+    const notice = buildStartBasisNotice(
+      es,
+      resolveStartBasis(meta, state?.wave),
+      "Europe/Madrid",
+    );
+
+    expect(notice).toEqual({
+      kind: "general-fallback",
+      title: "No se ha elegido cajón de salida",
+      text: "Estas horas se calculan desde la salida general, a las 08:15 (Europe/Madrid). Algunos cajones salen hasta 80 min más tarde; si sale en uno de ellos, pasará más tarde de lo indicado.",
+    });
+  });
+
+  it("warns for a wave index that does not exist in the edition", () => {
+    expect(
+      buildStartBasisNotice(en, resolveStartBasis(meta, 7), "Europe/Madrid")
+        .kind,
+    ).toBe("general-fallback");
+  });
+});
 
 describe("getSpanishRaceConnector", () => {
   it('returns "en la" for names starting with "Carrera"', () => {

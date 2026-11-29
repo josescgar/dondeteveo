@@ -2,7 +2,12 @@ import { describe, expect, it } from "vitest";
 
 import type { RaceMeta } from "./schemas";
 import { metaSchema } from "./schemas";
-import { getCheerPoints, resolveStartTime } from "./points";
+import {
+  getCheerPoints,
+  getLatestWaveDelayMinutes,
+  resolveStartBasis,
+  resolveStartTime,
+} from "./points";
 
 const baseMeta: RaceMeta = {
   name: "Test Race",
@@ -124,5 +129,69 @@ describe("getCheerPoints", () => {
         features: [feature("start", "split", 0)],
       }),
     ).toEqual([]);
+  });
+});
+
+describe("getLatestWaveDelayMinutes", () => {
+  it("returns 0 without waves", () => {
+    expect(getLatestWaveDelayMinutes(baseMeta)).toBe(0);
+  });
+
+  it("returns the delay of the latest wave after the general start", () => {
+    expect(getLatestWaveDelayMinutes(metaWithWaves)).toBe(15);
+  });
+
+  it("never returns a negative delay", () => {
+    expect(
+      getLatestWaveDelayMinutes({
+        startTime: "08:30",
+        waves: [
+          { label: "Wheelchair", startTime: "08:29" },
+          { label: "General", startTime: "08:30" },
+        ],
+      }),
+    ).toBe(0);
+  });
+});
+
+describe("resolveStartBasis", () => {
+  it("is a single start for editions without waves, even with a wave index", () => {
+    expect(resolveStartBasis(baseMeta)).toEqual({
+      kind: "single",
+      startTime: "08:00",
+    });
+    expect(resolveStartBasis(baseMeta, 1)).toEqual({
+      kind: "single",
+      startTime: "08:00",
+    });
+  });
+
+  it("uses the chosen wave", () => {
+    expect(resolveStartBasis(metaWithWaves, 2)).toEqual({
+      kind: "wave",
+      waveLabel: "Wave 2",
+      startTime: "08:15",
+    });
+  });
+
+  it("falls back to the general start when no wave is chosen", () => {
+    expect(resolveStartBasis(metaWithWaves)).toEqual({
+      kind: "general-fallback",
+      startTime: "08:00",
+      latestWaveDelayMinutes: 15,
+    });
+  });
+
+  it("falls back to the general start for an out-of-range wave", () => {
+    expect(resolveStartBasis(metaWithWaves, 3).kind).toBe("general-fallback");
+    expect(resolveStartBasis(metaWithWaves, -1).kind).toBe("general-fallback");
+  });
+
+  it("agrees with resolveStartTime", () => {
+    for (const wave of [undefined, -1, 0, 1, 2, 3]) {
+      expect(resolveStartBasis(metaWithWaves, wave).startTime).toBe(
+        resolveStartTime(metaWithWaves, wave),
+      );
+    }
   });
 });

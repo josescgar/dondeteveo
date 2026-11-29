@@ -1,3 +1,8 @@
+import type { Locale } from "../../lib/config";
+import { fillTemplate } from "../../lib/format";
+import type { Dictionary } from "../../lib/i18n";
+import { getLatestWaveDelayMinutes } from "../../lib/races/points";
+import type { RaceMeta } from "../../lib/races/schemas";
 import { buildSharePath } from "../../lib/routes";
 import {
   parseFinishTimeToMinutes,
@@ -5,7 +10,6 @@ import {
   serializeShareState,
   type ShareMode,
 } from "../../lib/share/share-state";
-import type { Locale } from "../../lib/config";
 
 export const NICKNAME_MAX_LENGTH = 30;
 
@@ -53,6 +57,86 @@ export const buildShareHref = ({
   });
 
   return `${buildSharePath(locale, raceSlug, year)}#${fragment}`;
+};
+
+/**
+ * The runner's answer to the start-wave picker on editions with waves.
+ * `unset` blocks the share link; `unknown` is an explicit opt-out that shares
+ * times counted from the general start (no `wave` in the fragment).
+ */
+export type WaveChoice =
+  { kind: "unset" } | { kind: "wave"; index: number } | { kind: "unknown" };
+
+export const WAVE_SELECT_UNSET = "";
+export const WAVE_SELECT_UNKNOWN = "unknown";
+
+export const parseWaveSelectValue = (
+  raw: string,
+  waveCount: number,
+): WaveChoice => {
+  if (raw === WAVE_SELECT_UNKNOWN) return { kind: "unknown" };
+  if (!/^\d+$/.test(raw)) return { kind: "unset" };
+  const index = Number(raw);
+  return index < waveCount ? { kind: "wave", index } : { kind: "unset" };
+};
+
+export const toWaveSelectValue = (choice: WaveChoice): string => {
+  if (choice.kind === "wave") return String(choice.index);
+  if (choice.kind === "unknown") return WAVE_SELECT_UNKNOWN;
+  return WAVE_SELECT_UNSET;
+};
+
+/** The `wave` share-state value for a choice: only a known wave is encoded. */
+export const getShareWave = (choice: WaveChoice): number | undefined =>
+  choice.kind === "wave" ? choice.index : undefined;
+
+/** Editions with waves need an explicit answer before a link can be shared. */
+export const isWaveChoiceMissing = (
+  waveCount: number,
+  choice: WaveChoice,
+): boolean => waveCount > 0 && choice.kind === "unset";
+
+export type WavePlannerMessages = {
+  /** The explicit "I don't know my wave" option, naming the general start. */
+  unknownOptionLabel: string;
+  /** Why the wave matters; null when no wave starts after the general start. */
+  spreadHint: string | null;
+  /** Shown once the runner says they don't know their wave. */
+  fallbackWarning: string | null;
+};
+
+export const buildWavePlannerMessages = (
+  dictionary: Pick<
+    Dictionary,
+    | "waveUnknownOption"
+    | "waveSpreadHint"
+    | "plannerGeneralStartAssumed"
+    | "plannerLaterWavesSpread"
+  >,
+  meta: Pick<RaceMeta, "startTime" | "timezone" | "waves">,
+  choice: WaveChoice,
+): WavePlannerMessages => {
+  const minutes = getLatestWaveDelayMinutes(meta);
+  const unknownOptionLabel = fillTemplate(dictionary.waveUnknownOption, {
+    time: meta.startTime,
+  });
+  const spreadHint =
+    minutes > 0 ? fillTemplate(dictionary.waveSpreadHint, { minutes }) : null;
+
+  if (choice.kind !== "unknown") {
+    return { unknownOptionLabel, spreadHint, fallbackWarning: null };
+  }
+
+  const assumed = fillTemplate(dictionary.plannerGeneralStartAssumed, {
+    time: meta.startTime,
+    timezone: meta.timezone,
+  });
+  const fallbackWarning =
+    minutes > 0
+      ? `${assumed} ${fillTemplate(dictionary.plannerLaterWavesSpread, { minutes })}`
+      : assumed;
+
+  return { unknownOptionLabel, spreadHint, fallbackWarning };
 };
 
 export const isValidShareValue = (mode: ShareMode, value: string): boolean =>
