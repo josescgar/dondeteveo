@@ -18,7 +18,7 @@
       "type": "Feature",
       "properties": {
         "id": "cheer-placa-de-lajuntament",
-        "label": "Cheer point - Plaça de l'Ajuntament in Les Franqueses",
+        "label": "Cheer point - Plaça de l'Ajuntament in les Franqueses",
         "kind": "cheer-point",
         "distanceKm": 4.3
       },
@@ -70,13 +70,26 @@
       "type": "Feature",
       "properties": {
         "id": "km-15",
-        "label": "15K split - N-152z in Les Franqueses",
+        "label": "15K split - N-152z in Llerona",
         "kind": "split",
         "distanceKm": 15
       },
       "geometry": {
         "type": "Point",
         "coordinates": [2.296297, 41.652084]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "cheer-carretera-de-ribes-ajuntament",
+        "label": "Cheer point - Carretera de Ribes by the town hall in les Franqueses",
+        "kind": "cheer-point",
+        "distanceKm": 16.8
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [2.296763, 41.636501]
       }
     },
     {
