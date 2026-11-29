@@ -73,12 +73,29 @@ describe("share state helpers", () => {
     expect(parsed!.wave).toBe(0);
   });
 
-  it("rejects non-numeric wave value", () => {
-    expect(parseShareState("mode=pace&value=05%3A00&wave=abc")).toBeNull();
+  it.each(["", "1e0", "-1", "1.5", "abc", " 1", "0x1"])(
+    "drops a malformed wave (%j) but keeps the rest of the link",
+    (wave) => {
+      expect(
+        parseShareState(
+          `mode=pace&value=05%3A00&name=Maria&wave=${encodeURIComponent(wave)}`,
+        ),
+      ).toEqual({ mode: "pace", value: "05:00", name: "Maria" });
+    },
+  );
+
+  it("accepts a plain digit wave index", () => {
+    expect(parseShareState("mode=pace&value=05%3A00&wave=3")).toEqual({
+      mode: "pace",
+      value: "05:00",
+      wave: 3,
+    });
   });
 
-  it("rejects negative wave value", () => {
-    expect(parseShareState("mode=pace&value=05%3A00&wave=-1")).toBeNull();
+  it("still rejects a wholly invalid fragment even with a valid wave", () => {
+    expect(parseShareState("mode=walk&value=05%3A00&wave=1")).toBeNull();
+    expect(parseShareState("mode=pace&value=99%3A99&wave=1")).toBeNull();
+    expect(parseShareState("wave=1")).toBeNull();
   });
 
   it("returns a no-pace state when value is missing from the fragment", () => {

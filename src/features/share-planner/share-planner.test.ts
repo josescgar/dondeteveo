@@ -1,12 +1,173 @@
 import { describe, expect, it } from "vitest";
 
+import { getDictionary } from "../../lib/i18n";
 import {
   buildShareHref,
+  buildWavePlannerMessages,
   getDefaultShareValue,
+  getPlannerLinkHref,
+  getShareWave,
+  getWaveDescribedBy,
   isValidShareValue,
+  isWaveChoiceMissing,
   maskTimeInput,
+  parseWaveSelectValue,
+  toWaveSelectValue,
   validateNickname,
+  WAVE_ERROR_ID,
+  WAVE_SELECT_ID,
+  WAVE_SELECT_UNKNOWN,
+  WAVE_SELECT_UNSET,
+  WAVE_SPREAD_HINT_ID,
 } from "./share-planner.logic";
+
+const wavedMeta = {
+  startTime: "08:15",
+  timezone: "Europe/Madrid",
+  waves: [
+    { label: "Wave 1", startTime: "08:15" },
+    { label: "Wave 2", startTime: "08:35" },
+    { label: "Wave 3", startTime: "09:35" },
+  ],
+};
+
+describe("wave choice", () => {
+  it("parses select values into a choice", () => {
+    expect(parseWaveSelectValue(WAVE_SELECT_UNSET, 3)).toEqual({
+      kind: "unset",
+    });
+    expect(parseWaveSelectValue(WAVE_SELECT_UNKNOWN, 3)).toEqual({
+      kind: "unknown",
+    });
+    expect(parseWaveSelectValue("2", 3)).toEqual({ kind: "wave", index: 2 });
+  });
+
+  it("treats out-of-range or malformed values as unset", () => {
+    expect(parseWaveSelectValue("3", 3)).toEqual({ kind: "unset" });
+    expect(parseWaveSelectValue("-1", 3)).toEqual({ kind: "unset" });
+    expect(parseWaveSelectValue("1.5", 3)).toEqual({ kind: "unset" });
+  });
+
+  it("round-trips choices through select values", () => {
+    for (const raw of [WAVE_SELECT_UNSET, WAVE_SELECT_UNKNOWN, "0", "2"]) {
+      expect(toWaveSelectValue(parseWaveSelectValue(raw, 3))).toBe(raw);
+    }
+  });
+
+  it("only encodes a known wave in the share state", () => {
+    expect(getShareWave({ kind: "wave", index: 1 })).toBe(1);
+    expect(getShareWave({ kind: "unknown" })).toBeUndefined();
+    expect(getShareWave({ kind: "unset" })).toBeUndefined();
+  });
+
+  it("requires an answer only on editions with waves", () => {
+    expect(isWaveChoiceMissing(3, { kind: "unset" })).toBe(true);
+    expect(isWaveChoiceMissing(3, { kind: "unknown" })).toBe(false);
+    expect(isWaveChoiceMissing(3, { kind: "wave", index: 0 })).toBe(false);
+    expect(isWaveChoiceMissing(0, { kind: "unset" })).toBe(false);
+  });
+
+  it("omits the wave from the href when the runner doesn't know it", () => {
+    const href = buildShareHref({
+      locale: "en",
+      raceSlug: "valencia-marathon",
+      year: "2026",
+      mode: "pace",
+      value: "05:00",
+      name: "",
+      wave: getShareWave({ kind: "unknown" }),
+    });
+
+    expect(href).not.toContain("wave=");
+  });
+});
+
+describe("getPlannerLinkHref", () => {
+  const shareHref = "/en/share/valencia-marathon/2026/#mode=pace";
+
+  it("points at the picker while the wave question is unanswered", () => {
+    expect(getPlannerLinkHref(3, { kind: "unset" }, shareHref)).toBe(
+      `#${WAVE_SELECT_ID}`,
+    );
+  });
+
+  it("is the share link once the wave is answered", () => {
+    expect(getPlannerLinkHref(3, { kind: "unknown" }, shareHref)).toBe(
+      shareHref,
+    );
+    expect(getPlannerLinkHref(3, { kind: "wave", index: 0 }, shareHref)).toBe(
+      shareHref,
+    );
+  });
+
+  it("is always the share link on editions without waves", () => {
+    expect(getPlannerLinkHref(0, { kind: "unset" }, shareHref)).toBe(shareHref);
+  });
+});
+
+describe("getWaveDescribedBy", () => {
+  it("lists the hint and the error ids that are shown", () => {
+    expect(getWaveDescribedBy(false, false)).toBeUndefined();
+    expect(getWaveDescribedBy(true, false)).toBe(WAVE_SPREAD_HINT_ID);
+    expect(getWaveDescribedBy(false, true)).toBe(WAVE_ERROR_ID);
+    expect(getWaveDescribedBy(true, true)).toBe(
+      `${WAVE_SPREAD_HINT_ID} ${WAVE_ERROR_ID}`,
+    );
+  });
+});
+
+describe("buildWavePlannerMessages", () => {
+  const en = getDictionary("en");
+  const es = getDictionary("es");
+
+  it("explains the wave spread and hides the fallback warning by default", () => {
+    const messages = buildWavePlannerMessages(en, wavedMeta, {
+      kind: "unset",
+    });
+
+    expect(messages.spreadHint).toContain("80 min");
+    expect(messages.unknownOptionLabel).toContain("08:15");
+    expect(messages.fallbackWarning).toBeNull();
+  });
+
+  it("warns with the general start and timezone when the wave is unknown", () => {
+    const messages = buildWavePlannerMessages(es, wavedMeta, {
+      kind: "unknown",
+    });
+
+    expect(messages.fallbackWarning).toBe(
+      "Las horas se calcularán desde la salida general, a las 08:15 (Europe/Madrid). Algunas salidas son hasta 80 min más tarde, así que quienes te animen podrían llegar demasiado pronto.",
+    );
+  });
+
+  it("drops the spread sentences when no wave starts after the general start", () => {
+    const meta = {
+      startTime: "08:30",
+      timezone: "Europe/Madrid",
+      waves: [
+        { label: "Wheelchair", startTime: "08:29" },
+        { label: "General", startTime: "08:30" },
+      ],
+    };
+    const messages = buildWavePlannerMessages(en, meta, { kind: "unknown" });
+
+    expect(messages.spreadHint).toBeNull();
+    expect(messages.fallbackWarning).toBe(
+      "Times will be counted from the general start at 08:30 (Europe/Madrid).",
+    );
+  });
+
+  it("leaves no unfilled template tokens", () => {
+    for (const dictionary of [en, es]) {
+      const messages = buildWavePlannerMessages(dictionary, wavedMeta, {
+        kind: "unknown",
+      });
+      for (const text of Object.values(messages)) {
+        expect(text).not.toMatch(/\{\w+\}/);
+      }
+    }
+  });
+});
 
 describe("share planner logic", () => {
   it("builds a share href with fragment state", () => {

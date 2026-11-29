@@ -46,7 +46,7 @@ export type EditionPageDictionary = {
   moreRacesIntro: string;
 };
 
-type Dictionary = {
+export type Dictionary = {
   about: string;
   cantFindRace: string;
   closeMenu: string;
@@ -162,6 +162,16 @@ type Dictionary = {
   loadMore: string;
   startWave: string;
   selectWave: string;
+  startWaveRequired: string;
+  waveUnknownOption: string;
+  waveRequiredError: string;
+  waveSpreadHint: string;
+  plannerGeneralStartAssumed: string;
+  plannerLaterWavesSpread: string;
+  timesBasedOnWave: string;
+  noWaveChosenTitle: string;
+  generalStartAssumed: string;
+  laterWavesSpread: string;
   includePastRaces: string;
   provisionalNoticeTitle: string;
   provisionalRouteNotice: string;
@@ -359,7 +369,25 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
     returnPassLabel: "Return",
     loadMore: "Load more",
     startWave: "Start wave",
-    selectWave: "Select your wave (optional)",
+    selectWave: "Choose your start wave",
+    startWaveRequired: "Start wave (required)",
+    waveUnknownOption:
+      "I don\u2019t know my wave yet (use the general start, {time})",
+    waveRequiredError:
+      "Choose your start wave, or say you don\u2019t know it yet.",
+    waveSpreadHint:
+      "Your times depend on your wave: some start up to {minutes} min after the general start.",
+    plannerGeneralStartAssumed:
+      "Times will be counted from the general start at {time} ({timezone}).",
+    plannerLaterWavesSpread:
+      "Some waves start up to {minutes} min later, so your supporters could arrive too early.",
+    timesBasedOnWave:
+      "Times calculated for {wave}, starting at {time} ({timezone}).",
+    noWaveChosenTitle: "No start wave chosen",
+    generalStartAssumed:
+      "These times are counted from the general start at {time} ({timezone}).",
+    laterWavesSpread:
+      "Some waves start up to {minutes} min later, so if the runner starts in one of them, they will pass later than shown.",
     includePastRaces: "Include past races",
     provisionalNoticeTitle: "Pending confirmation",
     provisionalRouteNotice:
@@ -559,8 +587,25 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
     firstPassLabel: "1ª pasada",
     returnPassLabel: "Vuelta",
     loadMore: "Cargar más",
-    startWave: "Cajón de salida",
-    selectWave: "Selecciona tu cajón (opcional)",
+    startWave: "Salida",
+    selectWave: "Elige tu salida",
+    startWaveRequired: "Salida (obligatoria)",
+    waveUnknownOption:
+      "Aún no sé en qué salida voy (usar la salida general, {time})",
+    waveRequiredError: "Elige tu salida o indica que aún no la sabes.",
+    waveSpreadHint:
+      "Tus horas dependen de tu salida: algunas son hasta {minutes} min después de la salida general.",
+    plannerGeneralStartAssumed:
+      "Las horas se calcularán desde la salida general, a las {time} ({timezone}).",
+    plannerLaterWavesSpread:
+      "Algunas salidas son hasta {minutes} min más tarde, así que quienes te animen podrían llegar demasiado pronto.",
+    timesBasedOnWave:
+      "Horas calculadas para la salida «{wave}», a las {time} ({timezone}).",
+    noWaveChosenTitle: "No se ha elegido salida",
+    generalStartAssumed:
+      "Estas horas se calculan desde la salida general, a las {time} ({timezone}).",
+    laterWavesSpread:
+      "Algunas salidas son hasta {minutes} min más tarde; si sale en una de ellas, pasará más tarde de lo indicado.",
     includePastRaces: "Incluir carreras pasadas",
     provisionalNoticeTitle: "Pendiente de confirmación",
     provisionalRouteNotice:

@@ -227,6 +227,8 @@ const linkRowClass =
       locale={locale}
       raceSlug={edition.raceSlug}
       year={edition.year}
+      startTime={edition.meta.startTime}
+      timezone={edition.meta.timezone}
       waves={edition.meta.waves}
       {...(provisionalFacts.length > 0 ? { provisionalFacts } : {})}
       client:load

@@ -12,7 +12,7 @@ import type { Locale } from "../../lib/config";
 import { formatDistance } from "../../lib/format";
 import { getDictionary } from "../../lib/i18n";
 import type { RaceEdition } from "../../lib/races/catalog";
-import { getPointSummaries, resolveStartTime } from "../../lib/races/points";
+import { getPointSummaries, resolveStartBasis } from "../../lib/races/points";
 import { getProvisionalFacts } from "../../lib/races/provisional";
 import {
   DEFAULT_PACE_VALUE,
@@ -22,6 +22,7 @@ import RaceMapIsland from "../race-map/RaceMapIsland";
 import {
   buildPredictedPoints,
   buildPredictedRouteSelection,
+  buildStartBasisNotice,
   resolvePaceMinutesPerKm,
 } from "./share-view.logic";
 
@@ -141,9 +142,15 @@ export default function ShareExperienceIsland({ locale, edition }: Props) {
     });
   }, [locale, shareState?.name]);
 
-  const effectiveStartTime = useMemo(
-    () => resolveStartTime(edition.meta, shareState?.wave),
+  const startBasis = useMemo(
+    () => resolveStartBasis(edition.meta, shareState?.wave),
     [edition.meta, shareState?.wave],
+  );
+  const effectiveStartTime = startBasis.startTime;
+  const startBasisNotice = buildStartBasisNotice(
+    dictionary,
+    startBasis,
+    edition.meta.timezone,
   );
   const points = useMemo(
     () => getPointSummaries(edition.points),
@@ -411,6 +418,28 @@ export default function ShareExperienceIsland({ locale, edition }: Props) {
         <p class="text-muted mb-4 font-mono text-xs leading-6">
           {dictionary.allTimesRaceLocal}
         </p>
+        {startBasisNotice.kind === "wave" && (
+          <p
+            class="text-text mb-4 font-mono text-sm leading-6"
+            data-start-basis="wave"
+          >
+            {startBasisNotice.text}
+          </p>
+        )}
+        {startBasisNotice.kind === "general-fallback" && (
+          <div
+            class="banner-warning mb-4"
+            role="note"
+            data-start-basis="general-fallback"
+          >
+            <div class="text-warning font-mono text-[10px] tracking-[0.28em] uppercase">
+              // {startBasisNotice.title}
+            </div>
+            <p class="text-text mt-3 font-mono text-sm leading-6">
+              {startBasisNotice.text}
+            </p>
+          </div>
+        )}
         <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {predictedPoints.map((point) => (
             <button

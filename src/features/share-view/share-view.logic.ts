@@ -1,4 +1,7 @@
 import type { Locale } from "../../lib/config";
+import { fillTemplate } from "../../lib/format";
+import type { Dictionary } from "../../lib/i18n";
+import type { StartBasis } from "../../lib/races/points";
 import type { RacePointFeature } from "../../lib/races/schemas";
 import {
   DEFAULT_PACE_MINUTES_PER_KM,
@@ -129,6 +132,60 @@ export const buildSharePageRaceLabel = (
   connector: string,
   raceName: string,
 ): string => `${connector} ${raceName}`;
+
+/**
+ * What the share view tells the spectator about the start the predicted times
+ * are counted from. Editions without waves show nothing extra; a chosen wave is
+ * stated; a missing wave (old links, or a runner who didn't know it) warns
+ * that times assume the general start.
+ */
+export type StartBasisNotice =
+  | { kind: "none" }
+  | { kind: "wave"; text: string }
+  | { kind: "general-fallback"; title: string; text: string };
+
+export const buildStartBasisNotice = (
+  dictionary: Pick<
+    Dictionary,
+    | "timesBasedOnWave"
+    | "noWaveChosenTitle"
+    | "generalStartAssumed"
+    | "laterWavesSpread"
+  >,
+  basis: StartBasis,
+  timezone: string,
+): StartBasisNotice => {
+  if (basis.kind === "single") {
+    return { kind: "none" };
+  }
+
+  if (basis.kind === "wave") {
+    return {
+      kind: "wave",
+      text: fillTemplate(dictionary.timesBasedOnWave, {
+        wave: basis.waveLabel,
+        time: basis.startTime,
+        timezone,
+      }),
+    };
+  }
+
+  const assumed = fillTemplate(dictionary.generalStartAssumed, {
+    time: basis.startTime,
+    timezone,
+  });
+
+  return {
+    kind: "general-fallback",
+    title: dictionary.noWaveChosenTitle,
+    text:
+      basis.latestWaveDelayMinutes > 0
+        ? `${assumed} ${fillTemplate(dictionary.laterWavesSpread, {
+            minutes: basis.latestWaveDelayMinutes,
+          })}`
+        : assumed,
+  };
+};
 
 export const buildPredictedPoints = (
   points: RacePointFeature[],
