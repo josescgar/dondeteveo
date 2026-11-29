@@ -1,7 +1,7 @@
 {
   "slug": "valencia-half-marathon",
   "countryCode": "es",
-  "name": "Valencia Half Marathon Trinidad Alfonso Zurich",
+  "name": "Valencia Half Marathon Trinidad Alfonso Wizz Air",
   "city": "Valencia",
   "distanceKm": 21.097,
   "catalogStatus": "candidate",
@@ -14,20 +14,20 @@
     "type": "none",
     "url": null,
     "loginRequired": null,
-    "checkedOn": "2026-11-27",
-    "notes": "No half marathon course page or route file linked from the presentation page or the 2027 regulations."
+    "checkedOn": "2026-11-29",
+    "notes": "No half marathon course page or route file linked from the presentation page or the 2027 regulations. The road closures page (https://www.valenciaciudaddelrunning.com/en/half/citizen-info-21k/ocupacion-vias/) still describes the 2026 edition and promises a Google Maps course link, but no link is shown. The Google My Maps map on the citizen info page (mid=1vMcWXorCnqnQcmD1J3YkwRfCPFXYpsY) holds only water fountains, no course."
   },
   "nextEdition": {
     "year": 2027,
     "date": {
       "value": "2027-10-24",
       "sourceUrl": "https://www.valenciaciudaddelrunning.com/en/half/reglamento-21k-valencia-2027/",
-      "checkedOn": "2026-11-27"
+      "checkedOn": "2026-11-29"
     },
     "startTime": {
       "value": "08:25",
       "sourceUrl": "https://www.valenciaciudaddelrunning.com/en/half/reglamento-21k-valencia-2027/",
-      "checkedOn": "2026-11-27"
+      "checkedOn": "2026-11-29"
     },
     "waves": {
       "value": [
@@ -65,13 +65,13 @@
         }
       ],
       "sourceUrl": "https://www.valenciaciudaddelrunning.com/en/half/reglamento-21k-valencia-2027/",
-      "checkedOn": "2026-11-27"
+      "checkedOn": "2026-11-29"
     },
     "routeConfirmed": {
-      "value": null,
-      "sourceUrl": null,
-      "checkedOn": null
+      "value": false,
+      "sourceUrl": "https://www.valenciaciudaddelrunning.com/en/half/reglamento-21k-valencia-2027/",
+      "checkedOn": "2026-11-29"
     }
   },
-  "notes": "The 2027 regulations list eight waves from 08:25 to 09:25 by accredited time; wheelchair athletes set off early in the fourth wave."
+  "notes": "The 2027 regulations list eight waves from 08:25 to 09:25 by accredited time; wheelchair athletes set off early in the fourth wave. Wizz Air replaced Zurich as main sponsor: the 2027 regulations name the race \"36th Valencia Half Marathon Trinidad Alfonso Wizz Air\"; issue #95 still uses the old name. On 2026-11-29 no 2027 course was published (the regulations' Article 16 only says the course will be marked)."
 }

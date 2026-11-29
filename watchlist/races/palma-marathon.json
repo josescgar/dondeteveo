@@ -14,31 +14,31 @@
     "type": "none",
     "url": null,
     "loginRequired": null,
-    "checkedOn": "2026-11-27",
-    "notes": "The schedule and maps page has a marathon map image and a PDF whose file name refers to a 2025 10K; no route file."
+    "checkedOn": "2026-11-29",
+    "notes": "The schedule and maps page shows the 2027 marathon course only as an image (MAPAS RECORRIDO TUI PMM 2027_MARATHON MAP); its \"Pdf marathon map\" link points to a file named MAPAS RECORRIDO_TUI_PMM 2025_10K.pdf. The Google My Maps map linked from the Hot Spots page (mid=1R-dzDHUHBd23p4zD48i8J4ra2KDYKds, \"TUI Palma Marathon Mallorca\") exports as KML without login but holds only event-area, aid-station and hot-spot points, no course line; another map linked there (mid=19KRZCMOUmVQH7zVfBxRlyz8kAXF2oU-U) returns 403."
   },
   "nextEdition": {
     "year": 2027,
     "date": {
       "value": "2027-10-17",
       "sourceUrl": "https://www.palmademallorcamarathon.com/",
-      "checkedOn": "2026-11-27"
+      "checkedOn": "2026-11-29"
     },
     "startTime": {
       "value": "08:05",
       "sourceUrl": "https://www.palmademallorcamarathon.com/english/race-info/schedule-and-maps",
-      "checkedOn": "2026-11-27"
+      "checkedOn": "2026-11-29"
     },
     "waves": {
       "value": null,
-      "sourceUrl": null,
-      "checkedOn": null
+      "sourceUrl": "https://www.palmademallorcamarathon.com/english/race-info/rules-and-regulations",
+      "checkedOn": "2026-11-29"
     },
     "routeConfirmed": {
-      "value": null,
+      "value": true,
       "sourceUrl": "https://www.palmademallorcamarathon.com/english/race-info/schedule-and-maps",
-      "checkedOn": "2026-11-27"
+      "checkedOn": "2026-11-29"
     }
   },
-  "notes": "Marathon and half marathon share the 08:05 start."
+  "notes": "Marathon and half marathon share the 08:05 start; the 10K starts at 08:00, which is the time Article 1 of the 2027 regulations gives for the event. No start waves are published for 2027. The half marathon and 10K would be separate slugs."
 }
