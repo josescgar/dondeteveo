@@ -11,23 +11,23 @@
   "coursePageUrl": "https://allianzjeanbouin.mundodeportivo.com/circuit-10k/",
   "regulationsUrl": "https://allianzjeanbouin.mundodeportivo.com/reglament-10/",
   "trackSource": {
-    "type": "none",
-    "url": null,
-    "loginRequired": null,
-    "checkedOn": "2026-11-27",
-    "notes": "The 10K circuit page shows the 2026 course as an image; the only linked file is a 2023 PDF map."
+    "type": "other",
+    "url": "https://stories.mundodeportivo.com/graphics/2026/polideportivo/jeanbouin2026/2026-SEP-10-jean-bouin/data/jean-bouin-2026-open-10k-derivado.geojson",
+    "loginRequired": false,
+    "checkedOn": "2026-11-29",
+    "notes": "The 10K circuit page (heading \"Circuit de l'edició 103ª Allianz Jean Bouin 2026\") embeds an interactive viewer (https://stories.mundodeportivo.com/graphics/2026/polideportivo/jeanbouin2026/2026-SEP-10-jean-bouin/10k.html?embed=1) whose script src/app.js loads the course from data/jean-bouin-2026-open-10k-derivado.geojson (feature \"Jean Bouin 2026 Open 10K derivado\", distance_m 10159.1), downloadable without login. It is the 2026 track, and GeoJSON, which data:import does not read (GPX or KML only). The only linked file is a 2023 PDF map."
   },
   "nextEdition": {
-    "year": 2026,
+    "year": 2027,
     "date": {
-      "value": "2026-11-29",
-      "sourceUrl": "https://allianzjeanbouin.mundodeportivo.com/reglament-10/",
-      "checkedOn": "2026-11-27"
+      "value": null,
+      "sourceUrl": "https://allianzjeanbouin.mundodeportivo.com/",
+      "checkedOn": "2026-11-29"
     },
     "startTime": {
-      "value": "10:00",
+      "value": null,
       "sourceUrl": "https://allianzjeanbouin.mundodeportivo.com/reglament-10/",
-      "checkedOn": "2026-11-27"
+      "checkedOn": "2026-11-29"
     },
     "waves": {
       "value": null,
@@ -35,10 +35,10 @@
       "checkedOn": null
     },
     "routeConfirmed": {
-      "value": true,
+      "value": false,
       "sourceUrl": "https://allianzjeanbouin.mundodeportivo.com/circuit-10k/",
-      "checkedOn": "2026-11-27"
+      "checkedOn": "2026-11-29"
     }
   },
-  "notes": "Issue #99 links jeanbouin.mundodeportivo.com, which redirects to allianzjeanbouin.mundodeportivo.com. The 2026 Open start was moved one hour later to 10:00 because of the general election."
+  "notes": "Issue #99 links jeanbouin.mundodeportivo.com, which redirects to allianzjeanbouin.mundodeportivo.com. The 2026 edition (103rd) was held on 2026-11-29 with the Open 10K at 10:00; on that day the site showed its results and no 2027 date. The event also has an Open 5K, which would be a separate slug."
 }
