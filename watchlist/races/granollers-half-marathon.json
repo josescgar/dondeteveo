@@ -4,41 +4,48 @@
   "name": "Mitja Marató Internacional de Granollers",
   "city": "Granollers",
   "distanceKm": 21.097,
-  "catalogStatus": "candidate",
+  "catalogStatus": "in-catalog",
   "trackingIssue": 164,
   "usualMonth": 1,
   "officialWebsiteUrl": "https://lamitja.cat/",
-  "coursePageUrl": null,
+  "coursePageUrl": "https://app-circuits.lamitja.cat/",
   "regulationsUrl": "https://lamitja.cat/reglament-la-mitja/",
   "trackSource": {
-    "type": "none",
-    "url": null,
-    "loginRequired": null,
-    "checkedOn": "2026-11-27",
-    "notes": "The official site has an interactive circuits map (https://app-circuits.lamitja.cat/) with no readable text or file link; no GPX, KML or My Maps link was found on 2026-11-27."
+    "type": "official-gpx",
+    "url": "https://app-circuits.lamitja.cat/gpx/la-mitja.gpx",
+    "loginRequired": false,
+    "checkedOn": "2026-11-29",
+    "notes": "GPX \"lamitja2026 v01\" (the 2026 track) loaded by the official circuits viewer https://app-circuits.lamitja.cat/ (its data/config.json names gpx/la-mitja.gpx for circuit \"La Mitja\", event year 2026). Imported for the 2027 first edition, measured 21.091 km against the official 21.097 km (-0.03%), marked provisional because it is labelled 2026."
   },
   "nextEdition": {
     "year": 2027,
     "date": {
       "value": "2027-01-24",
       "sourceUrl": "https://lamitja.cat/reglament-la-mitja/",
-      "checkedOn": "2026-11-27"
+      "checkedOn": "2026-11-29"
     },
     "startTime": {
-      "value": null,
+      "value": "10:30",
       "sourceUrl": "https://lamitja.cat/reglament-la-mitja/",
-      "checkedOn": "2026-11-27"
+      "checkedOn": "2026-11-29"
     },
     "waves": {
-      "value": null,
+      "value": [
+        { "label": "Elite", "startTime": "10:30" },
+        { "label": "Wave 1 (under 1:20)", "startTime": "10:30" },
+        { "label": "Wave 2 (1:20-1:30)", "startTime": "10:31" },
+        { "label": "Wave 3 (1:30-1:45)", "startTime": "10:33" },
+        { "label": "Wave 4 (1:45-2:00)", "startTime": "10:35" },
+        { "label": "Wave 5 (2:00 and over)", "startTime": "10:35" }
+      ],
       "sourceUrl": "https://lamitja.cat/reglament-la-mitja/",
-      "checkedOn": "2026-11-27"
+      "checkedOn": "2026-11-29"
     },
     "routeConfirmed": {
-      "value": null,
-      "sourceUrl": null,
-      "checkedOn": null
+      "value": false,
+      "sourceUrl": "https://app-circuits.lamitja.cat/",
+      "checkedOn": "2026-11-29"
     }
   },
-  "notes": "Found by scout-races discovery on 2026-11-27 via the HDsports Spain calendar. Size evidence: the half marathon regulations close entries at 8,000. Article 3 of the regulations lists the half marathon corral starts from 10:30 to 10:35, but the article does not name the edition, so start time and waves were not recorded. The 10K and El Quart are separate distances and are not followed."
+  "notes": "Found by scout-races discovery on 2026-11-27 via the HDsports Spain calendar. Size evidence: the half marathon regulations close entries at 8,000. The regulations page identifies the 2027 edition (Article 1, 41st edition; Article 2, Sunday 24 January 2027), so the Article 3 start times belong to it. coursePageUrl found via the \"Veure Circuits\" link on https://lamitja.cat/; the viewer's configuration and GPX are still the 2026 ones as of 2026-11-29. The 10K and El Quart are separate distances and are not followed."
 }
