@@ -1,0 +1,18 @@
+{
+  "name": "Málaga Half Marathon",
+  "date": "2027-03-07",
+  "distanceKm": 21.097,
+  "city": "Malaga",
+  "startTime": "08:15",
+  "timezone": "Europe/Madrid",
+  "officialWebsiteUrl": "https://www.mediamaratonmalaga.com/",
+  "summary": "Half marathon along the Málaga seafront, starting and finishing on Paseo del Parque.",
+  "heroNote": "Good cheering spots on Calle Pacífico, the Paseo Marítimo Pablo Ruiz Picasso and the Paseo Antonio Machado.",
+  "specialNote": "This race uses wave starts. Check that the start time is correct. The course line is our own trace of the organiser's street list, so distances after km 4 are approximate and runners may pass 2 or 3 minutes earlier than shown. Get to your spot early.",
+  "waves": [
+    { "label": "Wave 1 (sub 1:30)", "startTime": "08:15" },
+    { "label": "Wave 2 (sub 1:45)", "startTime": "08:20" },
+    { "label": "Wave 3 (1:46–2:00)", "startTime": "08:27" },
+    { "label": "Wave 4 (2:00+)", "startTime": "08:35" }
+  ]
+}

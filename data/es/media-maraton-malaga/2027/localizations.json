@@ -1,0 +1,28 @@
+{
+  "es": {
+    "meta": {
+      "name": "Media Maratón de Málaga",
+      "city": "Málaga",
+      "summary": "Media maratón por el litoral de Málaga, con salida y meta en el Paseo del Parque.",
+      "heroNote": "Buenos puntos para animar en Calle Pacífico, el Paseo Marítimo Pablo Ruiz Picasso y el Paseo Antonio Machado.",
+      "specialNote": "Esta carrera tiene varias oleadas de salida. Comprueba que la hora de salida es correcta. El trazado es nuestro, hecho a partir del listado de calles de la organización, así que las distancias a partir del km 4 son aproximadas y puede que los corredores pasen 2 o 3 minutos antes de la hora indicada. Llega con margen."
+    },
+    "waveLabels": [
+      "Cajón 1 (sub 1:30)",
+      "Cajón 2 (sub 1:45)",
+      "Cajón 3 (1:46–2:00)",
+      "Cajón 4 (2:00+)"
+    ],
+    "pointLabels": {
+      "start": "Salida - Paseo del Parque",
+      "cheer-pacifico-norte": "Punto para animar - Calle Pacífico",
+      "km-5": "Punto 5K",
+      "cheer-pacifico-sur": "Punto para animar - Calle Pacífico",
+      "km-10": "Punto 10K - Paseo Antonio Machado",
+      "km-15": "Punto 15K - Paseo de Levante",
+      "cheer-picasso": "Punto para animar - Paseo Marítimo Pablo Ruiz Picasso",
+      "km-20": "Punto 20K - Paseo de los Curas",
+      "finish": "Meta - Paseo del Parque"
+    }
+  }
+}

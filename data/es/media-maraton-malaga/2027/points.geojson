@@ -1,0 +1,122 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "start",
+        "label": "Start - Paseo del Parque",
+        "kind": "split",
+        "distanceKm": 0
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-4.41566, 36.71959]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "cheer-pacifico-norte",
+        "label": "Cheer point - Calle Pacífico",
+        "kind": "cheer-point",
+        "distanceKm": 2.91
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-4.436678, 36.699676]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "km-5",
+        "label": "5K split",
+        "kind": "split",
+        "distanceKm": 5
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-4.448479, 36.684888]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "cheer-pacifico-sur",
+        "label": "Cheer point - Calle Pacífico",
+        "kind": "cheer-point",
+        "distanceKm": 7.61
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-4.444543, 36.687348]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "km-10",
+        "label": "10K split - Paseo Antonio Machado",
+        "kind": "split",
+        "distanceKm": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-4.430734, 36.706098]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "km-15",
+        "label": "15K split - Paseo de Levante",
+        "kind": "split",
+        "distanceKm": 15
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-4.414505, 36.713969]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "cheer-picasso",
+        "label": "Cheer point - Paseo Marítimo Pablo Ruiz Picasso",
+        "kind": "cheer-point",
+        "distanceKm": 17.38
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-4.391227, 36.722472]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "km-20",
+        "label": "20K split - Paseo de los Curas",
+        "kind": "split",
+        "distanceKm": 20
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-4.412739, 36.719595]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "finish",
+        "label": "Finish - Paseo del Parque",
+        "kind": "split",
+        "distanceKm": 21.097
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-4.41566, 36.71959]
+      }
+    }
+  ]
+}
