@@ -50,6 +50,8 @@ Public build-time variables are listed in `.env.example`. Each one is passed to 
 - `PUBLIC_CF_ANALYTICS_TOKEN`: Cloudflare Web Analytics beacon; unset disables analytics.
 - `PUBLIC_CARTO_BASEMAPS_KEY`: CARTO Basemaps key for the light map tiles; unset falls back to OpenStreetMap tiles.
 
+`.env.example` also lists, commented out, the CI-only secrets of the scout workflow (`ANTHROPIC_API_KEY`, `GH_TOKEN`); they are never set locally and never reach the site build.
+
 ## Pre-commit Hooks
 
 Configured via Husky + lint-staged. Runs automatically on `git commit`:
@@ -65,6 +67,20 @@ Prevents lint and format regressions from reaching CI.
 - PRs run the full suite: `quality` → `e2e-smoke` (depends on `quality`)
 - All jobs run on `ubuntu-latest`; no macOS runners
 - Deploy is currently disabled (stubbed in `ci.yml`)
+
+## Scheduled Race Scouting
+
+`.github/workflows/scout-races.yml` runs the `scout-races` skill (`.claude/skills/scout-races/`) with Claude Code (`anthropics/claude-code-action`) so the catalog stays current without anyone remembering to look.
+
+- **Schedule:** Mondays 05:17 UTC. Scheduled runs use the workflow on `main`.
+- **Manual run:** Actions → "Scout races" → Run workflow, or `gh workflow run scout-races.yml --repo josescgar/dondeteveo -f dry_run=true`. Inputs: `races`, `max_prs`, `max_issues` (0–10, default 5), `discovery`, `dry_run`. Inputs are validated before they reach the prompt.
+- **Pause:** `gh workflow disable scout-races.yml --repo josescgar/dondeteveo` (resume with `gh workflow enable`). To stop it acting immediately, also revoke the `GH_TOKEN` PAT.
+- **Identity and permissions:** everything the run creates is authored by a dedicated scout machine user through a classic PAT with only the `public_repo` scope, stored as the `GH_TOKEN` secret. The account is a Write collaborator on this repository only. A fine-grained PAT is not possible: those only reach repositories owned by their own account or its organisations. A PAT is used rather than `GITHUB_TOKEN` because PRs opened with `GITHUB_TOKEN` do not trigger CI, and rather than a GitHub App token because those expire after one hour, shorter than a full run. The job's own `GITHUB_TOKEN` is read-only.
+- **No merge, no push to `main`:** a repository ruleset on `main` requires a PR with one approval and a passing `quality` check, and blocks force-pushes and deletion; only repository admins bypass it. The machine user is not an admin and cannot approve its own PRs. The run's tool allowlist also denies `gh pr merge`, approvals, `gh api` and force-pushes, as a second line.
+- **Caps:** the skill caps edition PRs and issues per run (default 5 each, plus the one watchlist PR). After the run, the workflow counts what the machine user opened and fails if it went over.
+- **Cost:** `--max-budget-usd` (`SCOUT_MAX_BUDGET_USD` in the workflow) caps estimated spend per run; each run's estimated cost is in its job summary.
+- **Failures are visible:** a `report` job, using its own `GITHUB_TOKEN` with `issues: write`, opens (or comments on) a "Scout run needs attention" issue and fails the workflow when the scout job failed, no result came back, no race was checked, a non-dry run opened nothing (a healthy run always refreshes the watchlist), a cap was exceeded, or a page contained instruction-like text.
+- **Secrets:** `ANTHROPIC_API_KEY` and `GH_TOKEN`, named like the variables they populate and listed in `.env.example`. Rotate the PAT before it expires (90 days); an expired token shows up as a failed run and an attention issue.
 
 ## Dependency Hygiene
 
