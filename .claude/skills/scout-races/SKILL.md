@@ -155,7 +155,7 @@ With `--dry-run`, do Phases 1, 2 and 5 fully (including scratch imports and vali
 
 - Nobody is watching: never ask a question or wait for input. When something needs a person, follow the rules above (defer, open an issue, comment, or report it in the summary).
 - Node 26 is already first on `PATH`; do not prepend anything (hard rule 11 is already met).
-- `gh` and `git` act as the scout machine user through `GH_TOKEN`. Never print, echo, write or send the token anywhere, and never run `gh auth token`. GitHub blocks that account from merging and from pushing to `main`; the run never tries.
+- `gh` and `git` act as the scout machine user through `GH_TOKEN` (git asks `gh` for it; no credentials are stored on disk). Never print, echo, write or send the token anywhere, and never run `gh auth token`. GitHub blocks that account from merging and from pushing to `main`; the run never tries.
 - The caps passed in the arguments are also checked by the workflow after the run: going over them fails the run.
 - Finish with the run summary (Phase 7) and return this result object, which the workflow uses to tell a healthy run from a broken or empty-handed one:
 

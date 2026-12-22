@@ -2,7 +2,8 @@ name: Scout races
 
 # Weekly unattended run of the scout-races skill (.claude/skills/scout-races).
 # It opens edition PRs, issues and one watchlist PR as the scout machine user;
-# it can never merge or push to main (ruleset on main). Pause it with:
+# the ruleset on main, not this file, is what keeps it from merging or pushing
+# to main. Pause it with:
 #   gh workflow disable scout-races.yml --repo josescgar/dondeteveo
 # See docs/engineering.md ("Scheduled race scouting") and docs/security-privacy.md.
 
@@ -49,6 +50,9 @@ jobs:
   scout:
     runs-on: ubuntu-latest
     timeout-minutes: 180
+    # Secrets live in the `scout` environment, limited to the main branch, so a
+    # dispatch from any other branch cannot read them.
+    environment: scout
     permissions:
       contents: read
     outputs:
@@ -56,10 +60,10 @@ jobs:
       cost_usd: ${{ steps.cost.outputs.cost_usd }}
       cap_status: ${{ steps.caps.outputs.status }}
       dry_run: ${{ steps.args.outputs.dry_run }}
+    # GH_TOKEN (classic PAT of the scout machine user, public_repo scope only;
+    # gh reads it, and the secret has the same name) is set only on the steps
+    # that use it, never on dependency installation.
     env:
-      # Classic PAT of the scout machine user (public_repo scope only).
-      # gh reads GH_TOKEN; the secret has the same name.
-      GH_TOKEN: ${{ secrets.GH_TOKEN }}
       REPO: ${{ github.repository }}
     steps:
       - name: Validate inputs and build skill arguments
@@ -92,6 +96,8 @@ jobs:
 
       - name: Check the scout credential
         id: identity
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
         run: |
           set -euo pipefail
           if [[ -z "$GH_TOKEN" ]]; then
@@ -107,7 +113,9 @@ jobs:
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
-          token: ${{ secrets.GH_TOKEN }}
+          # No token on disk: git authenticates later through gh, which reads
+          # GH_TOKEN from the environment of the step that pushes.
+          persist-credentials: false
 
       - name: Setup Node
         uses: actions/setup-node@v7
@@ -127,12 +135,16 @@ jobs:
           set -euo pipefail
           git config --global user.name "$LOGIN"
           git config --global user.email "${USER_ID}+${LOGIN}@users.noreply.github.com"
+          git config --global credential.https://github.com.helper ""
+          git config --global --add credential.https://github.com.helper "!gh auth git-credential"
           mkdir -p "$RUNNER_TEMP/scout"
           echo "started=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
 
       - name: Run scout-races
         id: scout
         uses: anthropics/claude-code-action@v1
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           github_token: ${{ secrets.GH_TOKEN }}
@@ -150,10 +162,14 @@ jobs:
             REPO_ROOT is the current directory (${{ github.workspace }}).
             RUN_DIR is ${{ runner.temp }}/scout (it exists and is empty).
             Finish with the result object described in "Unattended runs (CI)".
+          # The deny list only stops the obvious forms of commands the run never
+          # needs; with node and curl allowed it is not a boundary. What keeps the
+          # run from merging or reaching main is GitHub itself: the ruleset on main
+          # and the machine user's Write-only access.
           claude_args: |
             --max-budget-usd ${{ env.SCOUT_MAX_BUDGET_USD }}
-            --allowedTools "Read,Write,Edit,Glob,Grep,Agent,TodoWrite,WebFetch,WebSearch,Bash(git:*),Bash(gh:*),Bash(npm:*),Bash(npx:*),Bash(node:*),Bash(curl:*),Bash(jq:*),Bash(unzip:*),Bash(grep:*),Bash(find:*),Bash(file:*),Bash(mkdir:*),Bash(mktemp:*),Bash(ls:*),Bash(cat:*),Bash(head:*),Bash(tail:*),Bash(wc:*),Bash(sort:*),Bash(diff:*),Bash(test:*),Bash(date:*),Bash(TZ=Europe/Madrid date:*),Bash(command -v:*),Bash(echo:*),Bash(printf:*),Bash(pwd)"
-            --disallowedTools "Bash(gh pr merge:*),Bash(gh pr review --approve:*),Bash(gh pr review -a:*),Bash(gh api:*),Bash(gh auth token:*),Bash(gh secret:*),Bash(gh variable:*),Bash(gh workflow:*),Bash(gh repo:*),Bash(gh release:*),Bash(git push --force:*),Bash(git push -f:*),Bash(git push --force-with-lease:*),Bash(git push origin main:*),Bash(git push origin HEAD:main:*),Bash(git config --global:*)"
+            --allowedTools "Read,Write,Edit,Glob,Grep,Agent,TodoWrite,WebFetch,WebSearch,Bash(git:*),Bash(gh:*),Bash(npm:*),Bash(npx:*),Bash(node:*),Bash(curl:*),Bash(cp:*),Bash(rm:*),Bash(jq:*),Bash(unzip:*),Bash(grep:*),Bash(find:*),Bash(file:*),Bash(mkdir:*),Bash(mktemp:*),Bash(ls:*),Bash(cat:*),Bash(head:*),Bash(tail:*),Bash(wc:*),Bash(sort:*),Bash(diff:*),Bash(test:*),Bash(date:*),Bash(TZ=Europe/Madrid date:*),Bash(command -v:*),Bash(echo:*),Bash(printf:*),Bash(pwd)"
+            --disallowedTools "Bash(gh pr merge:*),Bash(gh api:*),Bash(gh auth token:*),Bash(gh secret:*),Bash(gh variable:*),Bash(gh workflow:*),Bash(gh repo:*),Bash(gh release:*),Bash(git config --global:*)"
             --json-schema '{"type":"object","additionalProperties":false,"properties":{"status":{"type":"string","enum":["completed","stopped"]},"racesChecked":{"type":"integer","minimum":0},"editionPrs":{"type":"array","items":{"type":"string"}},"issues":{"type":"array","items":{"type":"string"}},"comments":{"type":"integer","minimum":0},"watchlistPr":{"type":"string"},"couldNotRead":{"type":"integer","minimum":0},"deferredByCaps":{"type":"integer","minimum":0},"suspiciousContent":{"type":"boolean"},"summary":{"type":"string"}},"required":["status","racesChecked","editionPrs","issues","comments","watchlistPr","couldNotRead","deferredByCaps","suspiciousContent","summary"]}'
 
       - name: Record cost and summary
@@ -193,6 +209,7 @@ jobs:
         id: caps
         if: always() && steps.prep.outcome == 'success'
         env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
           LOGIN: ${{ steps.identity.outputs.login }}
           STARTED: ${{ steps.prep.outputs.started }}
           MAX_PRS: ${{ steps.args.outputs.max_prs }}
@@ -230,6 +247,7 @@ jobs:
           RESULT_JSON: ${{ needs.scout.outputs.result }}
           CAP_STATUS: ${{ needs.scout.outputs.cap_status }}
           DRY_RUN: ${{ needs.scout.outputs.dry_run }}
+          EVENT_NAME: ${{ github.event_name }}
           COST_USD: ${{ needs.scout.outputs.cost_usd }}
         run: |
           set -euo pipefail
@@ -245,8 +263,10 @@ jobs:
             suspicious=$(jq -r '.suspiciousContent == true' <<<"$RESULT_JSON")
             [[ "$status" == "completed" ]] || reasons+=("The run reported status \`$status\`.")
             (( checked > 0 )) || reasons+=("No watched race was checked.")
-            if [[ "$DRY_RUN" != "true" ]] && (( produced == 0 )); then
-              reasons+=("The run opened nothing: no PR, issue, comment or watchlist PR. A healthy run always refreshes the watchlist.")
+            # Only full scheduled runs: a manual run limited to a few races, or a
+            # rerun on the same day, can rightly open nothing.
+            if [[ "$EVENT_NAME" == "schedule" && "$DRY_RUN" != "true" ]] && (( produced == 0 )); then
+              reasons+=("The scheduled run opened nothing: no PR, issue, comment or watchlist PR. A full weekly run normally refreshes the watchlist.")
             fi
             [[ "$suspicious" != "true" ]] || reasons+=("A page contained text that looked like instructions; see the run summary.")
           else
