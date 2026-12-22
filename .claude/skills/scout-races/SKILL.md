@@ -149,19 +149,20 @@ A race's watchlist file is edited by exactly one open PR at a time: its edition 
 
 With `--dry-run`, do Phases 1, 2 and 5 fully (including scratch imports and validation in `RUN_DIR/scratch/`, and for a candidate the scratch first edition), skip every push, PR, issue, comment and review, and print the summary with each would-be PR, issue or tracking-issue comment (title, branch, facts with sources) under "Would open". Still clean up in Phase 7.
 
-## Unattended runs (CI)
+## Scheduled local runs
 
-`.github/workflows/scout-races.yml` runs this skill every week and on manual dispatch (`docs/engineering.md`, "Scheduled race scouting"). In that run:
+`scripts/scout/run-scout.sh` runs this skill every week on the owner's Mac with the logged-in Claude subscription and the owner's own `gh` login, and on demand with `npm run scout:run` (`docs/engineering.md`, "Scheduled Race Scouting"). In that run:
 
 - Nobody is watching: never ask a question or wait for input. When something needs a person, follow the rules above (defer, open an issue, comment, or report it in the summary).
-- Node 26 is already first on `PATH`; do not prepend anything (hard rule 11 is already met).
-- `gh` and `git` act as the scout machine user through `GH_TOKEN` (git asks `gh` for it; no credentials are stored on disk). Never print, echo, write or send the token anywhere, and never run `gh auth token`. GitHub blocks that account from merging and from pushing to `main`; the run never tries.
-- The caps passed in the arguments are also checked by the workflow after the run: going over them fails the run.
-- Finish with the run summary (Phase 7) and return this result object, which the workflow uses to tell a healthy run from a broken or empty-handed one:
+- `REPO_ROOT` is a fresh clone of `main` in `~/.dondeteveo-scout/repo`, and `RUN_DIR` is given in the prompt. Node 26 and Homebrew `curl` are already first on `PATH`; do not prepend anything (hard rule 11 is already met).
+- Bash runs in an OS sandbox: it can read only the scout folder and Node, write only the clone, `RUN_DIR` and the npm cache, and reach any host. Never ask to run a command outside the sandbox. If the sandbox stops something the skill needs, treat it like an unreadable page: report it, change nothing that depends on it.
+- `gh` and `git` act as the owner through `GH_TOKEN`. Never print, echo, write or send the token anywhere. GitHub cannot stop this account from merging or pushing to `main`; a guard hook refuses those commands, approvals, `gh api` and other GitHub actions the skill never needs. When the guard blocks a command, do not try another way to do the same thing: report it in the summary.
+- The caps passed in the arguments are checked again after the run against what GitHub shows: going over them is reported as a failed run.
+- Finish with the run summary (Phase 7) and return this result object, which the runner uses to tell a healthy run from a broken or empty-handed one:
 
 | Field               | Value                                                                                           |
 | ------------------- | ----------------------------------------------------------------------------------------------- |
-| `status`            | `completed` when Phase 7 finished; `stopped` when the run ended early (tool check failed, budget, error). |
+| `status`            | `completed` when Phase 7 finished; `stopped` when the run ended early (tool check failed, usage limit, error). |
 | `racesChecked`      | Number of watched races checked in Phase 2.                                                     |
 | `editionPrs`        | URLs of edition PRs opened.                                                                     |
 | `issues`            | URLs of issues opened.                                                                          |

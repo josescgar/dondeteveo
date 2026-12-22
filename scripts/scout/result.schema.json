@@ -1,0 +1,28 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "status": { "type": "string", "enum": ["completed", "stopped"] },
+    "racesChecked": { "type": "integer", "minimum": 0 },
+    "editionPrs": { "type": "array", "items": { "type": "string" } },
+    "issues": { "type": "array", "items": { "type": "string" } },
+    "comments": { "type": "integer", "minimum": 0 },
+    "watchlistPr": { "type": "string" },
+    "couldNotRead": { "type": "integer", "minimum": 0 },
+    "deferredByCaps": { "type": "integer", "minimum": 0 },
+    "suspiciousContent": { "type": "boolean" },
+    "summary": { "type": "string" }
+  },
+  "required": [
+    "status",
+    "racesChecked",
+    "editionPrs",
+    "issues",
+    "comments",
+    "watchlistPr",
+    "couldNotRead",
+    "deferredByCaps",
+    "suspiciousContent",
+    "summary"
+  ]
+}

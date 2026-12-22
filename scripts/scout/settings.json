@@ -1,0 +1,49 @@
+{
+  "permissions": {
+    "defaultMode": "dontAsk",
+    "allow": [
+      "Bash",
+      "Read",
+      "Glob",
+      "Grep",
+      "Edit(~/.dondeteveo-scout/repo/**)",
+      "Edit(~/.dondeteveo-scout/runs/**)",
+      "Write(~/.dondeteveo-scout/repo/**)",
+      "Write(~/.dondeteveo-scout/runs/**)",
+      "Agent",
+      "TodoWrite",
+      "WebFetch",
+      "WebSearch"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "autoAllowBashIfSandboxed": true,
+    "allowUnsandboxedCommands": false,
+    "enableWeakerNetworkIsolation": true,
+    "network": {
+      "allowedDomains": ["*"]
+    },
+    "filesystem": {
+      "denyRead": ["~/"],
+      "allowRead": ["~/.dondeteveo-scout", "~/.nvm"],
+      "allowWrite": [
+        "~/.dondeteveo-scout/runs",
+        "~/.dondeteveo-scout/npm-cache"
+      ]
+    }
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$HOME/.dondeteveo-scout/bin/current/guard.ts\""
+          }
+        ]
+      }
+    ]
+  }
+}

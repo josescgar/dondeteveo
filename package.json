@@ -21,7 +21,11 @@
     "test:e2e": "playwright test tests/e2e",
     "data:import": "node scripts/import-route.ts",
     "data:validate": "node scripts/validate-editions.ts",
-    "data:first-edition": "node scripts/first-edition.ts"
+    "data:first-edition": "node scripts/first-edition.ts",
+    "scout:install": "bash scripts/scout/install.sh",
+    "scout:run": "bash \"$HOME/.dondeteveo-scout/bin/scout-races\"",
+    "scout:status": "bash scripts/scout/status.sh",
+    "scout:uninstall": "bash scripts/scout/uninstall.sh"
   },
   "dependencies": {
     "@astrojs/preact": "^6.1.7",

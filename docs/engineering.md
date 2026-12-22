@@ -50,8 +50,6 @@ Public build-time variables are listed in `.env.example`. Each one is passed to 
 - `PUBLIC_CF_ANALYTICS_TOKEN`: Cloudflare Web Analytics beacon; unset disables analytics.
 - `PUBLIC_CARTO_BASEMAPS_KEY`: CARTO Basemaps key for the light map tiles; unset falls back to OpenStreetMap tiles.
 
-`.env.example` also lists, commented out, the CI-only secrets of the scout workflow (`ANTHROPIC_API_KEY`, `GH_TOKEN`); they are never set locally and never reach the site build.
-
 ## Pre-commit Hooks
 
 Configured via Husky + lint-staged. Runs automatically on `git commit`:
@@ -70,18 +68,15 @@ Prevents lint and format regressions from reaching CI.
 
 ## Scheduled Race Scouting
 
-`.github/workflows/scout-races.yml` runs the `scout-races` skill (`.claude/skills/scout-races/`) with Claude Code (`anthropics/claude-code-action`) so the catalog stays current without anyone remembering to look.
+The `scout-races` skill (`.claude/skills/scout-races/`) runs every week on the owner's Mac, so the catalog stays current without anyone remembering to look. Install, run and check it as the README says (`README.md`, "Weekly race scouting").
 
-- **Schedule:** Mondays 05:17 UTC. Scheduled runs use the workflow on `main`.
-- **Manual run:** Actions → "Scout races" → Run workflow, or `gh workflow run scout-races.yml --repo josescgar/dondeteveo -f dry_run=true`. Inputs: `races`, `max_prs`, `max_issues` (0–10, default 5), `discovery`, `dry_run`. Inputs are validated before they reach the prompt.
-- **Pause:** `gh workflow disable scout-races.yml --repo josescgar/dondeteveo` (resume with `gh workflow enable`). To stop it acting immediately, also revoke the `GH_TOKEN` PAT.
-- **Identity and permissions:** everything the run creates is authored by a dedicated scout machine user through a classic PAT with only the `public_repo` scope, stored as the `GH_TOKEN` secret. The account is a Write collaborator on this repository only. A fine-grained PAT is not possible: those only reach repositories owned by their own account or its organisations. A PAT is used rather than `GITHUB_TOKEN` because PRs opened with `GITHUB_TOKEN` do not trigger CI, and rather than a GitHub App token because those expire after one hour, shorter than a full run. The job's own `GITHUB_TOKEN` is read-only. `GH_TOKEN` is set only on the steps that call GitHub (not on `npm ci`), checkout keeps no credentials on disk, and git authenticates through `gh auth git-credential`, which reads the token from the environment of the step that pushes.
-- **Secrets environment:** the scout job runs in the `scout` GitHub Environment, which holds `ANTHROPIC_API_KEY` and `GH_TOKEN` and allows deployments from `main` only. A dispatch from another branch (for example one with a changed `package.json` or skill) therefore gets no secrets. Keep these secrets out of repository-level secrets.
-- **No merge, no push to `main`:** a repository ruleset on `main` requires a PR with one approval and a passing `quality` check, dismisses approvals when new commits are pushed, requires approval of the most recent push, and blocks force-pushes and deletion; only repository admins bypass it. The machine user is not an admin and cannot approve its own PRs, nor slip a commit into a PR after you approve it. These GitHub settings are the control. The run's tool deny list (`gh pr merge`, `gh api`, `gh auth token`, secrets, workflows) only stops obvious commands it never needs; with `node` and `curl` allowed it is not a boundary.
-- **Caps:** the skill caps edition PRs and issues per run (default 5 each, plus the one watchlist PR). After the run, the workflow counts what the machine user opened and fails if it went over.
-- **Cost:** `--max-budget-usd` (`SCOUT_MAX_BUDGET_USD` in the workflow) caps estimated spend per run; each run's estimated cost is in its job summary.
-- **Failures are visible:** a `report` job, using its own `GITHUB_TOKEN` with `issues: write`, opens (or comments on) a "Scout run needs attention" issue and fails the workflow when the scout job failed, no result came back, no race was checked, a scheduled run opened nothing (a full weekly run normally refreshes the watchlist; manual runs are not checked for this, since a run limited to a few races or a same-day rerun can rightly open nothing), a cap was exceeded, or a page contained instruction-like text.
-- **Secrets:** `ANTHROPIC_API_KEY` and `GH_TOKEN`, in the `scout` environment, named like the variables they populate and listed in `.env.example`. Rotate the PAT before it expires (90 days); an expired token shows up as a failed run and an attention issue.
+- **Runner:** a launchd LaunchAgent (`com.dondeteveo.scout-races`) starts `~/.dondeteveo-scout/bin/scout-races` on Mondays at 07:17 local time. launchd rather than `crontab` because it runs a missed job when the Mac wakes; a week when the Mac stays off is skipped.
+- **No API billing, no extra account:** `claude -p` runs with the logged-in Claude subscription; the runner unsets `ANTHROPIC_API_KEY` and checks that `claude auth status` reports `claude.ai` before starting. GitHub actions use the owner's own `gh` login. Nothing needs a secret or an environment variable, so `.env.example` is unchanged.
+- **Each run:** the launcher re-clones `main` into `~/.dondeteveo-scout/repo` and copies `scripts/scout/{run-scout.sh,guard.ts,check-run.ts,settings.json,result.schema.json}` into `bin/current`, a folder the run cannot write. The runner runs `npm ci`, then `claude -p` with `scripts/scout/settings.json` (`dontAsk` mode, OS sandbox for Bash, guard hook), no user settings, plugins or MCP servers, and a four-hour watchdog. The skill's result object comes back through `--json-schema`.
+- **Caps:** the skill caps edition PRs and issues per run (default 5 each, plus the one watchlist PR). After the run, the runner counts scout PRs (by branch prefix) and scout issues (by title) created on GitHub since the run started, and fails the run if they exceed the caps.
+- **Failures are visible:** `scripts/scout/check-run.ts` flags a crash, an error result (for example a usage limit), no result, no race checked, a scheduled run that opened nothing, a cap exceeded, or a page with instruction-like text. The runner then opens (or comments on) a "Scout run needs attention" issue and shows a macOS notification. The issue body holds only fixed reasons and numbers. Every run leaves a log in `~/.dondeteveo-scout/logs/` and its result in `~/.dondeteveo-scout/runs/<run>/`, both kept for eight weeks.
+- **Usage:** a run spends subscription usage and can use up part of the five-hour limit, which is why it runs early on Monday. `npm run scout:status` shows each run's estimated usage.
+- **Pause or remove:** `npm run scout:uninstall` (add `-- --purge` to delete `~/.dondeteveo-scout`); `npm run scout:install` again to resume. A change to `scripts/scout/` takes effect at the next run once it is on `main`, except `launcher.sh`, which needs `npm run scout:install` again.
 
 ## Dependency Hygiene
 
