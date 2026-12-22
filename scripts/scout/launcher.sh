@@ -65,6 +65,7 @@ trap 'on_error $LINENO' ERR
   for file in run-scout.sh guard.ts check-run.ts settings.json result.schema.json; do
     cp "$SCOUT_HOME/repo/scripts/scout/$file" "$SCOUT_HOME/bin/current/$file"
   done
+  echo '{ "type": "module" }' >"$SCOUT_HOME/bin/current/package.json"
   chmod -R a-w "$SCOUT_HOME/bin/current"
 } >>"$SCOUT_HOME/logs/launcher.log" 2>&1
 

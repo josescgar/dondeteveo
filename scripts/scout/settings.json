@@ -26,7 +26,14 @@
     },
     "filesystem": {
       "denyRead": ["~/"],
-      "allowRead": ["~/.dondeteveo-scout", "~/.nvm"],
+      "allowRead": [
+        "~/.dondeteveo-scout",
+        "~/.nvm",
+        "~/package.json",
+        "~/.browserslistrc",
+        "~/browserslist",
+        "~/.editorconfig"
+      ],
       "allowWrite": [
         "~/.dondeteveo-scout/runs",
         "~/.dondeteveo-scout/npm-cache"

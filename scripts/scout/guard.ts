@@ -13,6 +13,7 @@
  * Usage (as a hook): node guard.ts   (hook JSON on stdin; exit 2 blocks)
  */
 import { readFileSync } from "node:fs";
+import os from "node:os";
 import path from "node:path";
 
 export type ToolCall = {
@@ -24,7 +25,27 @@ export type ToolCall = {
 export type GuardPaths = {
   /** The scout home folder, for example ~/.dondeteveo-scout. */
   scoutHome: string;
+  /**
+   * Claude Code's folder for this session's project, where it saves large
+   * tool outputs (`<session>/tool-results/`); reads there are allowed.
+   */
+  claudeProjectDir?: string;
 };
+
+/** Claude Code's project folder for a working directory (~/.claude/projects/<key>). */
+export const claudeProjectDirFor = (home: string, workingDir: string): string =>
+  path.join(
+    home,
+    ".claude",
+    "projects",
+    workingDir.replace(/[^A-Za-z0-9]/g, "-"),
+  );
+
+const isToolResult = (target: string, paths: GuardPaths): boolean =>
+  paths.claudeProjectDir !== undefined &&
+  isInside(target, paths.claudeProjectDir) &&
+  path.relative(paths.claudeProjectDir, target).split(path.sep)[1] ===
+    "tool-results";
 
 const FILE_WRITE_TOOLS = new Set([
   "Write",
@@ -260,7 +281,12 @@ export const checkToolCall = (
 
   if (FILE_READ_TOOLS.has(tool)) {
     const target = stringField(input, "file_path", "path");
-    if (target && !isInside(path.resolve(cwd, target), paths.scoutHome)) {
+    const resolved = target ? path.resolve(cwd, target) : undefined;
+    if (
+      resolved &&
+      !isInside(resolved, paths.scoutHome) &&
+      !isToolResult(resolved, paths)
+    ) {
       return "reads are allowed only inside the scout folder";
     }
     return null;
@@ -284,7 +310,13 @@ const main = (): number => {
     console.error("scout guard: unreadable hook input; refusing");
     return 2;
   }
-  const reason = checkToolCall(call, { scoutHome });
+  const reason = checkToolCall(call, {
+    scoutHome,
+    claudeProjectDir: claudeProjectDirFor(
+      os.homedir(),
+      path.join(scoutHome, "repo"),
+    ),
+  });
   if (reason) {
     console.error(`Blocked by the scout-races guard: ${reason}.`);
     return 2;

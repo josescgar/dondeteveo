@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { checkCommand, checkToolCall } from "./guard.ts";
+import { checkCommand, checkToolCall, claudeProjectDirFor } from "./guard.ts";
 
 const paths = { scoutHome: "/home/u/.dondeteveo-scout" };
 const repo = "/home/u/.dondeteveo-scout/repo";
@@ -225,5 +225,51 @@ describe("checkToolCall: file tools", () => {
         paths,
       ),
     ).toBeNull();
+  });
+});
+
+describe("checkToolCall: Claude Code's saved tool outputs", () => {
+  const withProject = {
+    ...paths,
+    claudeProjectDir: claudeProjectDirFor("/home/u", repo),
+  };
+
+  it("derives Claude Code's project folder from the clone path", () => {
+    expect(withProject.claudeProjectDir).toBe(
+      "/home/u/.claude/projects/-home-u--dondeteveo-scout-repo",
+    );
+  });
+
+  it("allows reading this project's tool results only", () => {
+    const own = `${withProject.claudeProjectDir}/daece02f/tool-results/bcaa7ewxu.txt`;
+    expect(
+      checkToolCall(
+        { tool_name: "Read", tool_input: { file_path: own } },
+        withProject,
+      ),
+    ).toBeNull();
+    expect(
+      checkToolCall(
+        {
+          tool_name: "Read",
+          tool_input: {
+            file_path: `${withProject.claudeProjectDir}/daece02f.jsonl`,
+          },
+        },
+        withProject,
+      ),
+    ).not.toBeNull();
+    expect(
+      checkToolCall(
+        {
+          tool_name: "Read",
+          tool_input: {
+            file_path:
+              "/home/u/.claude/projects/-home-u-work-other/s1/tool-results/x.txt",
+          },
+        },
+        withProject,
+      ),
+    ).not.toBeNull();
   });
 });

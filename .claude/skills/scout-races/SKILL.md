@@ -156,6 +156,13 @@ With `--dry-run`, do Phases 1, 2 and 5 fully (including scratch imports and vali
 - Nobody is watching: never ask a question or wait for input. When something needs a person, follow the rules above (defer, open an issue, comment, or report it in the summary).
 - `REPO_ROOT` is a fresh clone of `main` in `~/.dondeteveo-scout/repo`, and `RUN_DIR` is given in the prompt. Node 26 and Homebrew `curl` are already first on `PATH`; do not prepend anything (hard rule 11 is already met).
 - Bash runs in an OS sandbox: it can read only the scout folder and Node, write only the clone, `RUN_DIR` and the npm cache, and reach any host. Never ask to run a command outside the sandbox. If the sandbox stops something the skill needs, treat it like an unreadable page: report it, change nothing that depends on it.
+- **Clones instead of worktrees.** The sandbox protects `REPO_ROOT/.git`, so `git worktree add` fails there. Wherever this skill creates a worktree (the base worktree, edition worktrees and the watchlist worktree), create a separate clone at the same path instead, then check out what the worktree command would have:
+  ```bash
+  git clone --quiet --reference "$REPO_ROOT" --dissociate https://github.com/josescgar/dondeteveo.git "$RUN_DIR/wt/<name>"
+  git -C "$RUN_DIR/wt/<name>" switch --quiet --no-track -C <branch> origin/<start>   # edition or watchlist branch
+  git -C "$RUN_DIR/wt/base" switch --quiet --detach origin/main                     # base
+  ```
+  Each clone fetches GitHub fresh, so skip `git -C "$REPO_ROOT" fetch`. Everything else (`npm ci` in the clone, commit, `push -u`, the scope guard, the reused watchlist branch merge) works the same in the clone. In Phase 7, delete the clones with `rm -rf "$RUN_DIR/wt/<name>"` instead of `git worktree remove`; leave `REPO_ROOT` alone.
 - `gh` and `git` act as the owner through `GH_TOKEN`. Never print, echo, write or send the token anywhere. GitHub cannot stop this account from merging or pushing to `main`; a guard hook refuses those commands, approvals, `gh api` and other GitHub actions the skill never needs. When the guard blocks a command, do not try another way to do the same thing: report it in the summary.
 - The caps passed in the arguments are checked again after the run against what GitHub shows: going over them is reported as a failed run.
 - Finish with the run summary (Phase 7) and return this result object, which the runner uses to tell a healthy run from a broken or empty-handed one:
