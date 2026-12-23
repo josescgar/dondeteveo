@@ -151,6 +151,8 @@ export const buildEditionDescription = (
       ? [
           `${lead} ${facts} ${strings.descriptionProvisional} ${strings.descriptionTail}`,
           `${lead} ${facts} ${strings.descriptionProvisional}`,
+          `${shortLead} ${facts} ${strings.descriptionProvisional} ${strings.descriptionTail}`,
+          `${shortLead} ${facts} ${strings.descriptionProvisional}`,
         ]
       : []),
     `${lead} ${factsWithoutCheerPoints}`,
