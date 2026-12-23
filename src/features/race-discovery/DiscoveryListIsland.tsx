@@ -9,6 +9,7 @@ import {
 import { DISCOVERY_PAGE_SIZE, type Locale } from "../../lib/config";
 import { buildContributePath } from "../../lib/routes";
 import type { RaceSummary } from "../../lib/races/catalog";
+import { RouteThumb } from "../course-line/RouteThumb";
 import {
   filterDiscoveryCards,
   getDiscoveryCards,
@@ -163,36 +164,41 @@ export default function DiscoveryListIsland({
             return (
               <a
                 href={card.href}
-                class="race-row group border-line hover:bg-surface flex items-center justify-between gap-4 border-b py-4 pr-2 transition-colors"
+                class="race-row group border-line hover:bg-surface flex items-center justify-between gap-4 border-b py-3 pr-2 transition-colors"
               >
                 <div class="flex min-w-0 items-center gap-4">
-                  <div
-                    class={`w-0.5 shrink-0 self-stretch ${isUpcoming ? "bg-accent" : "bg-line-solid"}`}
-                  ></div>
+                  {card.outline && (
+                    <RouteThumb outline={card.outline} muted={!isUpcoming} />
+                  )}
                   <div class="min-w-0">
                     <h2 class="font-display text-text text-xl leading-tight font-bold uppercase">
                       {card.meta.name}
                     </h2>
-                    <div class="text-muted mt-0.5 font-mono text-xs">
+                    <div class="text-muted mt-0.5 font-mono text-xs leading-5">
                       {card.meta.city}
+                      <span class="md:hidden">
+                        {" · "}
+                        {formatRaceDate(card.meta.date, locale)}
+                        {" · "}
+                        <span class="whitespace-nowrap">
+                          {formatDistance(card.meta.distanceKm, locale)}
+                        </span>
+                      </span>
                     </div>
                   </div>
                 </div>
                 <div class="flex shrink-0 items-center gap-4 font-mono text-xs">
-                  <span
-                    class={`bg-surface-raised px-2 py-0.5 text-[10px] tracking-wider ${isUpcoming ? "text-accent" : "text-muted"}`}
-                  >
-                    {isUpcoming
-                      ? dictionary.upcomingEdition
-                      : dictionary.pastEdition}
-                  </span>
+                  {!isUpcoming && (
+                    <span class="bg-surface-raised text-muted px-2 py-0.5 text-[10px] tracking-wider">
+                      {dictionary.pastEdition}
+                    </span>
+                  )}
                   <span class="text-muted hidden md:inline">
                     {formatRaceDate(card.meta.date, locale)}
                   </span>
-                  <span class="text-muted hidden lg:inline">
+                  <span class="text-muted hidden w-16 text-right md:inline">
                     {formatDistance(card.meta.distanceKm, locale)}
                   </span>
-                  <span class="text-muted">{card.year}</span>
                   <span class="text-accent transition-transform group-hover:translate-x-0.5">
                     →
                   </span>

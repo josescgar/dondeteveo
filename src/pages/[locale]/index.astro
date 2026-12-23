@@ -1,12 +1,26 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import {
+  getFullness,
+  HERO_RACE_COUNT,
+  HERO_SAMPLES,
+  HERO_SIZE,
+} from "../../features/course-line/course-line.logic";
+import HeroLineIsland from "../../features/course-line/HeroLineIsland";
 import DiscoveryListIsland from "../../features/race-discovery/DiscoveryListIsland";
 
 import { type Locale, SUPPORTED_LOCALES } from "../../lib/config";
 import { getDictionary } from "../../lib/i18n";
-import { buildHomePath, buildRacesPath } from "../../lib/routes";
-import { localizeRaceSummary } from "../../lib/races/localized";
-import { getRaceSummaries } from "../../lib/races/catalog";
+import { formatDistance, formatRaceDate } from "../../lib/format";
+import { buildHomePath, buildRacePath, buildRacesPath } from "../../lib/routes";
+import {
+  localizeRaceEdition,
+  localizeRaceSummary,
+} from "../../lib/races/localized";
+import { getAllRaceEditions, getRaceSummaries } from "../../lib/races/catalog";
+import { isUpcomingEdition } from "../../lib/races/editions";
+import { getCheerPoints } from "../../lib/races/points";
+import { buildRouteShape } from "../../lib/races/route-shape";
 import { buildHomeStructuredData } from "../../lib/structured-data";
 
 export const getStaticPaths = () =>
@@ -17,6 +31,44 @@ const dictionary = getDictionary(locale);
 const races = (await getRaceSummaries()).map((race) =>
   localizeRaceSummary(race, locale),
 );
+
+const editions = await getAllRaceEditions();
+const upcomingEditions = editions.filter((edition) =>
+  isUpcomingEdition(edition),
+);
+const heroRaces = (upcomingEditions.length > 0 ? upcomingEditions : editions)
+  .map((edition) => ({
+    edition,
+    shape: buildRouteShape(edition.route, HERO_SAMPLES, HERO_SIZE),
+  }))
+  .sort((a, b) => getFullness(b.shape) - getFullness(a.shape))
+  .slice(0, HERO_RACE_COUNT)
+  .map(({ edition, shape }) => {
+    const { meta } = localizeRaceEdition(edition, locale);
+    const [dx, dy] = [
+      (HERO_SIZE - shape.width) / 2,
+      (HERO_SIZE - shape.height) / 2,
+    ];
+    return {
+      href: buildRacePath(locale, edition.raceSlug, edition.year),
+      name: meta.name,
+      date: `${formatRaceDate(meta.date, locale)} · ${formatDistance(meta.distanceKm, locale)}`,
+      distanceKm: meta.distanceKm,
+      samples: shape.samples.map(([x, y]): [number, number] => [
+        Math.round(x + dx),
+        Math.round(y + dy),
+      ]),
+      cheerKms: getCheerPoints(edition.points).map(
+        (point) => point.properties.distanceKm,
+      ),
+    };
+  });
+
+const steps = [
+  { title: dictionary.searchFirstTitle, body: dictionary.searchFirstBody },
+  { title: dictionary.shareReadyTitle, body: dictionary.shareReadyBody },
+  { title: dictionary.justOpenTitle, body: dictionary.justOpenBody },
+];
 ---
 
 <BaseLayout
@@ -27,66 +79,48 @@ const races = (await getRaceSummaries()).map((race) =>
   jsonLd={buildHomeStructuredData(locale)}
 >
   <!-- Section 1: Hero -->
-  <section class="border-line border-b pb-14">
-    <div class="text-muted font-mono text-[10px] tracking-[0.32em] uppercase">
-      // {dictionary.siteTagline}
+  <section class="grid items-center gap-10 pb-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:gap-6">
+    <div>
+      <div class="text-muted font-mono text-[10px] tracking-[0.32em] uppercase">
+        // {dictionary.siteTagline}
+      </div>
+      <div class="font-display text-hero text-text mt-3 leading-none font-bold uppercase">
+        DONDETEVEO
+      </div>
+      <h1 class="font-display text-hero-sub text-accent mt-4 font-bold uppercase sm:text-5xl">
+        {dictionary.heroTitle}
+      </h1>
+      <p class="text-muted mt-4 max-w-lg font-mono text-base leading-8">
+        {dictionary.heroBody}
+      </p>
+      <div class="mt-7">
+        <a
+          href={buildRacesPath(locale)}
+          class="bg-coral text-text hover:bg-coral-deep inline-flex px-5 py-2.5 font-mono text-sm tracking-[0.18em] uppercase transition"
+        >
+          {dictionary.directRaceSearch}
+        </a>
+      </div>
     </div>
-    <div class="font-display text-hero text-text mt-3 leading-none font-bold uppercase">
-      DONDETEVEO
-    </div>
-    <h1 class="font-display text-hero-sub text-accent mt-4 font-bold uppercase sm:text-5xl">
-      {dictionary.heroTitle}
-    </h1>
-    <p class="text-muted mt-4 max-w-lg font-mono text-base leading-8">
-      {dictionary.heroBody}
-    </p>
-    <div class="mt-7">
-      <a
-        href={buildRacesPath(locale)}
-        class="bg-coral text-text hover:bg-coral-deep inline-flex px-5 py-2.5 font-mono text-sm tracking-[0.18em] uppercase transition"
-      >
-        {dictionary.directRaceSearch}
-      </a>
-    </div>
+    {heroRaces.length > 0 && (
+      <HeroLineIsland locale={locale} races={heroRaces} client:visible />
+    )}
   </section>
 
-  <!-- Section 2: Feature row -->
-  <section class="border-line border-b py-14">
-    <div class="grid gap-8 sm:grid-cols-3">
-      <div class="flex gap-4">
-        <div class="bg-accent w-0.5 self-stretch"></div>
-        <div>
-          <div class="font-display text-accent text-base font-bold uppercase">
-            {dictionary.searchFirstTitle}
-          </div>
-          <p class="text-muted mt-2 font-mono text-sm leading-7">
-            {dictionary.searchFirstBody}
+  <!-- Section 2: Three stops on the line -->
+  <section class="py-6 sm:py-10">
+    <ol class="step-line">
+      {steps.map((step) => (
+        <li>
+          <h2 class="font-display text-accent text-lg font-bold uppercase">
+            {step.title}
+          </h2>
+          <p class="text-muted mt-2 max-w-xs font-mono text-sm leading-7">
+            {step.body}
           </p>
-        </div>
-      </div>
-      <div class="flex gap-4">
-        <div class="bg-accent w-0.5 self-stretch"></div>
-        <div>
-          <div class="font-display text-accent text-base font-bold uppercase">
-            {dictionary.justOpenTitle}
-          </div>
-          <p class="text-muted mt-2 font-mono text-sm leading-7">
-            {dictionary.justOpenBody}
-          </p>
-        </div>
-      </div>
-      <div class="flex gap-4">
-        <div class="bg-accent w-0.5 self-stretch"></div>
-        <div>
-          <div class="font-display text-accent text-base font-bold uppercase">
-            {dictionary.shareReadyTitle}
-          </div>
-          <p class="text-muted mt-2 font-mono text-sm leading-7">
-            {dictionary.shareReadyBody}
-          </p>
-        </div>
-      </div>
-    </div>
+        </li>
+      ))}
+    </ol>
   </section>
 
   <!-- Section 3: Race search -->

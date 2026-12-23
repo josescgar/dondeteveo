@@ -285,7 +285,8 @@ test("share page lets spectators inspect any tapped route point", async ({
     throw new Error("Could not resolve spectator map bounds");
   }
 
-  await map.click({ position: { x: mapBox.width - 12, y: 12 } });
+  // The corner outside the fullscreen button, which starts 12px in.
+  await map.click({ position: { x: mapBox.width - 5, y: 5 } });
   await expect(page.locator("[data-route-selection-panel]")).toHaveCount(0);
 
   await page.locator("[data-map-fullscreen-toggle]").click();

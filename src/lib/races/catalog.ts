@@ -13,6 +13,7 @@ import {
   type RaceRouteCollection,
   type RaceSource,
 } from "./schemas";
+import { buildRouteOutline, type RouteOutline } from "./route-shape";
 import { getMostRelevantEditionOf, isUpcomingEdition } from "./editions";
 
 export type RaceEdition = {
@@ -32,6 +33,7 @@ export type RaceSummary = {
   year: string;
   meta: RaceMeta;
   upcoming: boolean;
+  outline?: RouteOutline;
   localizations?: RaceLocalizations;
 };
 
@@ -167,6 +169,7 @@ export const getRaceSummaries = async (): Promise<RaceSummary[]> => {
     year: edition.year,
     meta: edition.meta,
     upcoming: isUpcomingEdition(edition),
+    outline: buildRouteOutline(edition.route),
     localizations: edition.localizations,
   }));
 };

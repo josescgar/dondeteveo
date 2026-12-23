@@ -42,6 +42,7 @@ type Props = {
       | null,
   ) => void;
   selectionTimeFormatter?: (distanceKm: number) => string | null;
+  heightClass?: string;
 };
 
 type MapPanelState =
@@ -53,6 +54,11 @@ type MapPanelState =
       kind: "marker";
       marker: RaceMapMarker;
     };
+
+// The course is the blue line and cheer points are orange, as on the course
+// line. Fixed in both themes because the map tiles are always light.
+const ROUTE_COLOR = "#1e6fa0";
+const CHEER_COLOR = "#f26419";
 
 const formatExactDistance = (distanceKm: number, locale: Locale): string =>
   `${new Intl.NumberFormat(locale === "en" ? "en-GB" : "es-ES", {
@@ -70,6 +76,7 @@ export default function RaceMapIsland({
   focusedMarkerRequest,
   onSelectionChange,
   selectionTimeFormatter,
+  heightClass = "h-96",
 }: Props) {
   const dictionary = useMemo(() => getDictionary(locale), [locale]);
   const wrapperRef = useRef<HTMLDivElement | null>(null);
@@ -118,10 +125,18 @@ export default function RaceMapIsland({
         .addTo(mapRef.current);
 
       const routeCoordinates = getRouteCoordinates(route);
+      leaflet
+        .polyline(routeCoordinates, {
+          className: "dtv-route-casing",
+          color: "#ffffff",
+          interactive: false,
+          weight: 9,
+        })
+        .addTo(mapRef.current);
       const polyline = leaflet
         .polyline(routeCoordinates, {
           className: "dtv-route-line",
-          color: "#f26419",
+          color: ROUTE_COLOR,
           interactive: false,
           weight: 5,
         })
@@ -129,7 +144,7 @@ export default function RaceMapIsland({
       const hitArea = leaflet
         .polyline(routeCoordinates, {
           className: "dtv-route-hit-area",
-          color: "#f26419",
+          color: ROUTE_COLOR,
           opacity: 0,
           weight: 18,
         })
@@ -160,7 +175,7 @@ export default function RaceMapIsland({
           className: `dtv-point-marker dtv-point-marker--${marker.kind}`,
           radius: marker.kind === "cheer-point" ? 8 : 5,
           color: "#ffffff",
-          fillColor: marker.kind === "cheer-point" ? "#1e6fa0" : "#f26419",
+          fillColor: marker.kind === "cheer-point" ? CHEER_COLOR : ROUTE_COLOR,
           fillOpacity: 1,
           weight: 3,
         });
@@ -236,8 +251,8 @@ export default function RaceMapIsland({
       leaflet
         .circleMarker(panelState.marker.coordinates, {
           className: "dtv-point-selection-halo",
-          color: "#1e6fa0",
-          fillColor: "#1e6fa0",
+          color: CHEER_COLOR,
+          fillColor: CHEER_COLOR,
           fillOpacity: 0.18,
           radius: 16,
           weight: 2,
@@ -252,8 +267,8 @@ export default function RaceMapIsland({
     leaflet
       .circleMarker(selection.coordinates, {
         className: "dtv-route-selection-halo",
-        color: "#1e6fa0",
-        fillColor: "#1e6fa0",
+        color: CHEER_COLOR,
+        fillColor: CHEER_COLOR,
         fillOpacity: 0.18,
         radius: 16,
         weight: 2,
@@ -264,7 +279,7 @@ export default function RaceMapIsland({
       .circleMarker(selection.coordinates, {
         className: "dtv-route-selection-marker",
         color: "#ffffff",
-        fillColor: "#1e6fa0",
+        fillColor: CHEER_COLOR,
         fillOpacity: 1,
         radius: 7,
         weight: 3,
@@ -310,7 +325,7 @@ export default function RaceMapIsland({
   return (
     <div
       ref={wrapperRef}
-      class={`bg-surface relative overflow-hidden ${isFullscreen ? "h-screen w-screen" : "border-line h-96 border"}`}
+      class={`bg-surface relative overflow-hidden ${isFullscreen ? "h-screen w-screen" : `border-line border ${heightClass}`}`}
     >
       {mode === "spectator" && canFullscreen && (
         <button

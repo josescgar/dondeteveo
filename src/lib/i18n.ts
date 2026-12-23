@@ -133,7 +133,10 @@ export type Dictionary = {
   copyLink: string;
   copiedLink: string;
   checkpointSafetyMargin: string;
+  courseLineBasis: string;
   dayOffsetLabel: string;
+  pauseAnimation: string;
+  playAnimation: string;
   footerPunchline: string;
   footerContribute: string;
   footerNavigation: string;
@@ -286,6 +289,10 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
     copyLink: "Copy link",
     copiedLink: "Copied!",
     checkpointSafetyMargin: "(±{minutes}mins, {start} - {end})",
+    courseLineBasis:
+      "Times at {pace}/km, starting at {start} ({timezone}). Change your plan above and they update.",
+    pauseAnimation: "Pause the animation",
+    playAnimation: "Play the animation",
     dayOffsetLabel: "D+{n}",
     footerPunchline: "Made by a runner, for runners",
     footerContribute: "Contribute",
@@ -506,6 +513,10 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
     copyLink: "Copiar enlace",
     copiedLink: "¡Copiado!",
     checkpointSafetyMargin: "(±{minutes} min, {start} - {end})",
+    courseLineBasis:
+      "Horas a {pace}/km con salida a las {start} ({timezone}). Cambia tu plan arriba y se actualizan.",
+    pauseAnimation: "Pausar la animación",
+    playAnimation: "Reproducir la animación",
     dayOffsetLabel: "D+{n}",
     footerPunchline: "Hecho por un corredor, para corredores",
     footerContribute: "Colabora",

@@ -142,3 +142,10 @@ export const formatMinutesAsClock = (value: number): string => {
 
 export const dayOffsetFromMinutes = (value: number): number =>
   Math.floor(value / 1440);
+
+/** Minutes per km as the `mm:ss` value used by the planner and share links. */
+export const formatPaceValue = (minutesPerKm: number): string => {
+  const seconds = Math.round(minutesPerKm * 60);
+  const pad = (value: number) => String(value).padStart(2, "0");
+  return `${pad(Math.floor(seconds / 60))}:${pad(seconds % 60)}`;
+};
