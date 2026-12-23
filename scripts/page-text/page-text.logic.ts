@@ -86,9 +86,17 @@ const NAMED_ENTITIES: Record<string, string> = {
 
 /** Links worth a closer look when searching for a course file. */
 const TRACK_LINK_PATTERN =
-  /\.(gpx|kml|kmz|pdf)(\?|#|$)|google\.[a-z.]+\/maps\/d\/|strava\.com\/routes\/|wikiloc\.com|loc\.wiki|plotaroute\.com|ridewithgps\.com|garmin\.com\/modern\/course/i;
+  /\.(gpx|kml|kmz|pdf)(\?|#|$)|google\.[a-z.]+\/maps\/d\/|(?:drive|docs)\.google\.com\/(?:uc\?|open\?|file\/d\/)|drive\.usercontent\.google\.com\/|strava\.com\/routes\/|wikiloc\.com|loc\.wiki|plotaroute\.com|ridewithgps\.com|garmin\.com\/modern\/course/i;
 const MY_MAPS_ID_PATTERN =
   /google\.[a-z.]+\/maps\/d\/[^\s"'<>]*?[?&]mid=([\w-]+)/gi;
+
+/** Strava's embed script turns an element with these attributes into a map. */
+const stravaEmbedUrl = (attributes: Record<string, string>): string | null => {
+  const id = attributes["data-embed-id"] ?? "";
+  return attributes["data-embed-type"] === "route" && /^\d+$/.test(id)
+    ? `https://www.strava.com/routes/${id}`
+    : null;
+};
 
 /** Elements whose content is never shown as page text. */
 const SKIPPED_ELEMENTS = new Set([
@@ -392,6 +400,11 @@ export const extractPageText = (html: string, baseUrl: string): PageText => {
         const url = toAbsoluteUrl(source, baseUrl);
         frames.push({ tag: name, url, track: TRACK_LINK_PATTERN.test(url) });
       }
+    }
+
+    const stravaUrl = stravaEmbedUrl(attributes);
+    if (stravaUrl) {
+      frames.push({ tag: "strava-embed", url: stravaUrl, track: true });
     }
 
     separate(name);

@@ -1,6 +1,5 @@
 # Closed or merged scout items for the same proposal (scout-races prior-item check).
-# Input: gh pr list --state closed (or merged) / gh issue list --state closed, with
-#        --json number,state,title,body (and headRefName for PRs)
+# Input: scout-github.ts list-prs --state closed (includes merged) / list-issues --state closed
 # Usage: jq --arg slug <slug> --arg year <year> --arg kind <kind> -f prior-check.jq closed.json
 #   kind: edition | route-file | cheer-points | needs-person | add-race (year "" for add-race)
 # Prints each match with the `key=` value from its marker (null for items opened

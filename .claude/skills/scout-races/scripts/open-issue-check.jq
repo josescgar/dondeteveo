@@ -1,5 +1,5 @@
 # Open issues that already cover a scout issue (scout-races duplicate check).
-# Input: gh issue list --json number,title,body
+# Input: scout-github.ts list-issues --state open
 # Usage: jq --arg slug <slug> --arg year <year> --arg kind <kind> -f open-issue-check.jq open-issues.json
 #   kind: route-file | cheer-points | needs-person | add-race (use --arg year "" for add-race)
 # Matches the hidden marker for this exact kind; issues without any scout marker
