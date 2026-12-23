@@ -14,7 +14,7 @@
     "type": "strava-route",
     "url": "https://www.strava.com/routes/3314660708901242298",
     "loginRequired": true,
-    "checkedOn": "2026-11-27",
+    "checkedOn": "2026-12-23",
     "notes": "Strava route linked as \"View on Strava\" on the official course page on 2026-11-27, next to a PDF map named 6.5-Mapa-Circuit-ZMB26.pdf (2026). Which edition the Strava route is for could not be read; Strava requires a signed-in account to export GPX. The 2027 route came from the official Strava GPX attached to issue #94."
   },
   "nextEdition": {
@@ -22,23 +22,23 @@
     "date": {
       "value": "2027-03-14",
       "sourceUrl": "https://zurichmaratobarcelona.es/en/i-am-a-runner/regulation/",
-      "checkedOn": "2026-11-27"
+      "checkedOn": "2026-12-23"
     },
     "startTime": {
-      "value": null,
+      "value": "08:30",
       "sourceUrl": "https://zurichmaratobarcelona.es/en/i-am-a-runner/regulation/",
-      "checkedOn": "2026-11-27"
+      "checkedOn": "2026-12-23"
     },
     "waves": {
       "value": null,
       "sourceUrl": "https://zurichmaratobarcelona.es/en/i-am-a-runner/regulation/",
-      "checkedOn": "2026-11-27"
+      "checkedOn": "2026-12-23"
     },
     "routeConfirmed": {
       "value": false,
       "sourceUrl": "https://zurichmaratobarcelona.es/en/i-am-a-runner/course/",
-      "checkedOn": "2026-11-27"
+      "checkedOn": "2026-12-23"
     }
   },
-  "notes": "The catalog's 2027 edition carries the 2026 route, start time and box gun times forward because the organizer had not published 2027 details. On 2026-11-27 the regulations named the 2027 race day and gave an 08:30 start (wheelchair 8:25) in an article that does not name the edition, so the start time stays unknown; no 2027 box times were published."
+  "notes": "The catalog's 2027 edition carries the 2026 route and box gun times forward because the organizer had not published 2027 details. On 2026-12-23 the regulations gave the 2027 race day and an 08:30 start (\"Race Day: Sunday, March 14, 2027. Check-out is at 8:30 am.\"), with a separate wheelchair start at 8:25; no 2027 box times were published, and the course page still showed the 2026 map."
 }

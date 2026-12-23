@@ -8,37 +8,37 @@
   "trackingIssue": 98,
   "usualMonth": 1,
   "officialWebsiteUrl": "https://10kvalencia.com/en/",
-  "coursePageUrl": "https://10kvalencia.com/en/circuitos/",
+  "coursePageUrl": "https://10kvalencia.com/en/10k-circuit/",
   "regulationsUrl": "https://10kvalencia.com/en/10k-regulations/",
   "trackSource": {
-    "type": "none",
-    "url": null,
-    "loginRequired": null,
-    "checkedOn": "2026-11-27",
-    "notes": "The circuits page shows 2027 map images only; no GPX, KML, My Maps, Strava or Wikiloc link."
+    "type": "strava-route",
+    "url": "https://www.strava.com/routes/3438520039092080358",
+    "loginRequired": true,
+    "checkedOn": "2026-12-23",
+    "notes": "Strava route embedded on the 2027 course page (https://10kvalencia.com/en/10k-circuit/) next to an image of the 2027 course (Plano_2027_Baja-1024x606.jpg). Exporting it needs a signed-in Strava account; the GPX was asked for on issue #98 on 2026-12-23."
   },
   "nextEdition": {
     "year": 2027,
     "date": {
       "value": "2027-01-10",
       "sourceUrl": "https://10kvalencia.com/en/10k-regulations/",
-      "checkedOn": "2026-11-27"
+      "checkedOn": "2026-12-23"
     },
     "startTime": {
-      "value": null,
-      "sourceUrl": "https://10kvalencia.com/en/10k-regulations/",
-      "checkedOn": "2026-11-27"
+      "value": "09:38",
+      "sourceUrl": "https://10kvalencia.com/salidas-10k/",
+      "checkedOn": "2026-12-23"
     },
     "waves": {
       "value": null,
-      "sourceUrl": "https://10kvalencia.com/en/10k-regulations/",
-      "checkedOn": "2026-11-27"
+      "sourceUrl": "https://10kvalencia.com/salidas-10k/",
+      "checkedOn": "2026-12-23"
     },
     "routeConfirmed": {
-      "value": null,
-      "sourceUrl": "https://10kvalencia.com/en/circuitos/",
-      "checkedOn": "2026-11-27"
+      "value": true,
+      "sourceUrl": "https://10kvalencia.com/en/10k-circuit/",
+      "checkedOn": "2026-12-23"
     }
   },
-  "notes": "On 2026-11-27 the regulations gave conflicting first start times (09:25 in Art. 1, 09:30 in Art. 7.1) followed by 15 more waves, so start time and waves are left unknown."
+  "notes": "The course page moved: on 2026-12-23 https://10kvalencia.com/en/circuitos/ returned HTTP 404 and the \"10K Circuit\" menu link led to https://10kvalencia.com/en/10k-circuit/. The first start open to the general field is 09:38 (start 1 of 14, up to 10:20). Waves are left unknown because the starts page puts the first elite start at 09:25 while Art. 7.1 of the regulations says 9:30."
 }
