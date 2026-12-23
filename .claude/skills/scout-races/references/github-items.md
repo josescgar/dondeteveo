@@ -22,7 +22,7 @@ Stable names and a hidden marker in every body make the duplicate and prior-item
 | Needs-person issue         | `Check <what> for <name> <year> (<slug>)`                                                              | `needs-person` | `reason=<code>` plus values, e.g. `reason=cancelled`, `reason=site-unreadable`, `reason=conflict;startTime=09:25,09:30` |
 | New race issue (discovery) | `Add race data for <official race name>`                                                               | (marker `<!-- scout-races: <slug>/add-race key=<official domain> -->`) | official domain                      |
 
-**Edition key**: the values the edition has after the PR, in this order and format: `date=<YYYY-MM-DD>;start=<HH:MM>;waves=<HH:MM,HH:MM,...|none>;route=<value>` (for example `date=2026-12-31;start=17:00;waves=16:50,17:00,17:15,17:35,17:55,18:20;route=unchanged`). `route=` by route outcome (`race-check.md` section 4):
+**Edition key**: the values the edition has after the PR, in this order and format: `date=<YYYY-MM-DD>;start=<HH:MM>;waves=<HH:MM,HH:MM,...|none>;route=<value>;provisional=<none|route|startTime|route,startTime>` (for example `date=2026-12-31;start=17:00;waves=16:50,17:00,17:15,17:35,17:55,18:20;route=unchanged;provisional=none`). `provisional=` lists the flags that are `true` after the PR. `route=` by route outcome (`race-check.md` section 4):
 
 | Route outcome                                         | `route=`                                                         |
 | ----------------------------------------------------- | ---------------------------------------------------------------- |
@@ -102,6 +102,7 @@ jq -c --arg slug "<slug>" --arg year "<year>" --arg kind "<kind>" -f "$SKILL_DIR
 ```
 
 - A match with the **same key**: create nothing (a merged PR with the same key is already on `main`; a closed one was rejected). Mention it in the summary.
+- A match whose key has no `provisional=` part (opened before keys carried it) and is otherwise the same: read its body and compare the provisional flags. The same flags count as the same key; if you cannot tell, treat it as the same key.
 - A match with `key: null` (opened before markers carried keys): read its body (Facts table or Context) and compare the values yourself.
 - Matches only with **different keys**: the facts changed since; you may create the item. Say in its body `Supersedes closed #<n> (<what differs>).`
 - No match: create as usual.

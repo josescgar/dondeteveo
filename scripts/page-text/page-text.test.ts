@@ -98,6 +98,34 @@ describe("extractPageText", () => {
     );
   });
 
+  it("reports Strava route embeds that have no link or iframe", () => {
+    const page = extractPageText(
+      `<div class="strava-embed-placeholder" data-embed-type="route" data-embed-id="3438520039092080358"></div>
+       <div data-embed-type="route" data-embed-id="1/../../evil"></div>
+       <div data-embed-type="activity" data-embed-id="42"></div>`,
+      BASE,
+    );
+
+    expect(page.frames).toEqual([
+      {
+        tag: "strava-embed",
+        url: "https://www.strava.com/routes/3438520039092080358",
+        track: true,
+      },
+    ]);
+  });
+
+  it("marks Google Drive files as possible tracks", () => {
+    const page = extractPageText(
+      `<a href="https://docs.google.com/uc?export=download&#038;id=abc">GPX</a>
+       <a href="https://drive.google.com/file/d/abc/view">KMZ</a>
+       <a href="https://docs.google.com/forms/d/abc">Form</a>`,
+      BASE,
+    );
+
+    expect(page.links.map((link) => link.track)).toEqual([true, true, false]);
+  });
+
   it("handles > inside attribute values and resolves relative links", () => {
     const page = extractPageText(
       `<p><a title="a > b" href="../files/route.kml?v=1">Descargar <b>KML</b></a></p>`,
