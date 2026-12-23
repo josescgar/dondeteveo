@@ -9,7 +9,7 @@ import {
 import { ProvisionalNotice } from "../../components/ProvisionalNotice";
 import { Tooltip } from "../../components/Tooltip";
 import type { Locale } from "../../lib/config";
-import { formatDistance } from "../../lib/format";
+import { formatDistance, formatRaceDate } from "../../lib/format";
 import { getDictionary } from "../../lib/i18n";
 import type { RaceEdition } from "../../lib/races/catalog";
 import { getPointSummaries, resolveStartBasis } from "../../lib/races/points";
@@ -18,6 +18,8 @@ import {
   DEFAULT_PACE_VALUE,
   parseShareState,
 } from "../../lib/share/share-state";
+import { stripPointKindPrefix } from "../../lib/races/edition-page";
+import { UnrollingCourseLine } from "../course-line/UnrollingCourseLine";
 import RaceMapIsland from "../race-map/RaceMapIsland";
 import {
   buildPredictedPoints,
@@ -174,6 +176,9 @@ export default function ShareExperienceIsland({ locale, edition }: Props) {
         : [],
     [effectiveStartTime, paceMinutesPerKm, points],
   );
+  const hasCheerPoints = predictedPoints.some(
+    (point) => point.kind === "cheer-point",
+  );
   const formatDayOffset = (n: number) => {
     if (n < 0) {
       return `D${n}`;
@@ -244,10 +249,10 @@ export default function ShareExperienceIsland({ locale, edition }: Props) {
   }
 
   return (
-    <div class="space-y-8">
+    <div class="space-y-5 sm:space-y-8">
       {/* Share URL box */}
       <div>
-        <div class="text-muted mb-1 font-mono text-[10px] tracking-[0.3em] uppercase">
+        <div class="text-muted mb-1 font-mono text-[10px] tracking-[0.3em] uppercase max-sm:sr-only">
           {dictionary.shareLinkTitle}
         </div>
         <div class="border-line bg-surface-raised flex items-center gap-2 border px-3 py-2">
@@ -350,24 +355,21 @@ export default function ShareExperienceIsland({ locale, edition }: Props) {
       </div>
 
       {/* Runner header band */}
-      <div class="border-line bg-surface border px-6 py-5">
-        <h2 class="font-display text-text text-4xl font-bold uppercase">
-          {edition.meta.name} <span class="text-accent">· {edition.year}</span>
-        </h2>
-        <div class="mt-3 flex flex-wrap gap-2">
+      <div class="border-line bg-surface border px-4 py-3 sm:px-6 sm:py-5">
+        <div class="flex flex-wrap gap-2">
           {shareState.name && (
-            <div class="border-line bg-surface-raised text-accent inline-block border px-4 py-1.5 font-mono text-xs tracking-[0.2em] uppercase">
+            <div class="border-line bg-surface-raised text-accent inline-block border px-2 py-1 font-mono text-xs tracking-[0.06em] uppercase sm:px-4 sm:py-1.5 sm:tracking-[0.2em]">
               {dictionary.runnerLabel}: {shareState.name}
             </div>
           )}
           {shareState.wave !== undefined &&
             edition.meta.waves?.[shareState.wave] && (
-              <div class="border-line bg-surface-raised text-accent inline-block border px-4 py-1.5 font-mono text-xs tracking-[0.2em] uppercase">
+              <div class="border-line bg-surface-raised text-accent inline-block border px-2 py-1 font-mono text-xs tracking-[0.06em] uppercase sm:px-4 sm:py-1.5 sm:tracking-[0.2em]">
                 {dictionary.startWave}:{" "}
                 {edition.meta.waves[shareState.wave].label}
               </div>
             )}
-          <div class="border-line bg-surface-raised text-accent inline-block border px-4 py-1.5 font-mono text-xs tracking-[0.2em] uppercase">
+          <div class="border-line bg-surface-raised text-accent inline-block border px-2 py-1 font-mono text-xs tracking-[0.06em] uppercase sm:px-4 sm:py-1.5 sm:tracking-[0.2em]">
             {shareState.value
               ? shareState.mode === "pace"
                 ? `${dictionary.pace}: ${shareState.value}/km`
@@ -375,13 +377,18 @@ export default function ShareExperienceIsland({ locale, edition }: Props) {
               : `${dictionary.pace}: ${DEFAULT_PACE_VALUE}/km`}
           </div>
         </div>
-        <div class="text-muted mt-3 font-mono text-sm">
-          <span class="text-text">{dictionary.startTime}:</span>{" "}
-          {effectiveStartTime}
-          <span class="ml-2">({edition.meta.timezone})</span>
-        </div>
-        {edition.meta.officialWebsiteUrl && (
-          <div class="mt-3">
+        <div class="mt-3 flex flex-wrap items-baseline gap-x-6 gap-y-1">
+          <div class="text-text font-mono text-sm" data-share-race-date>
+            {formatRaceDate(edition.meta.date, locale)}
+          </div>
+          {/* With a wave, the note above the times already says this. */}
+          {startBasisNotice.kind !== "wave" && (
+            <div class="text-muted font-mono text-sm">
+              <span class="text-text">{dictionary.startTime}:</span>{" "}
+              {effectiveStartTime} ({edition.meta.timezone})
+            </div>
+          )}
+          {edition.meta.officialWebsiteUrl && (
             <a
               href={edition.meta.officialWebsiteUrl}
               target="_blank"
@@ -390,8 +397,8 @@ export default function ShareExperienceIsland({ locale, edition }: Props) {
             >
               {dictionary.officialWebsite} ↗
             </a>
-          </div>
-        )}
+          )}
+        </div>
         <ProvisionalNotice
           locale={locale}
           facts={provisionalFacts}
@@ -410,17 +417,19 @@ export default function ShareExperienceIsland({ locale, edition }: Props) {
         )}
       </div>
 
-      {/* Timing cards — hero */}
+      {/* Predicted times: the course as a vertical line of stops */}
       <div>
-        <div class="text-muted mb-1 font-mono text-[10px] tracking-[0.3em] uppercase">
+        <h2 class="text-muted mb-1 font-mono text-[10px] font-normal tracking-[0.3em] uppercase">
           {dictionary.predictedTimes}
-        </div>
-        <p class="text-muted mb-4 font-mono text-xs leading-6">
-          {dictionary.allTimesRaceLocal}
-        </p>
+        </h2>
+        {startBasisNotice.kind !== "wave" && (
+          <p class="text-muted font-mono text-xs leading-6">
+            {dictionary.allTimesRaceLocal}
+          </p>
+        )}
         {startBasisNotice.kind === "wave" && (
           <p
-            class="text-text mb-4 font-mono text-sm leading-6"
+            class="text-text font-mono text-sm leading-6"
             data-start-basis="wave"
           >
             {startBasisNotice.text}
@@ -428,7 +437,7 @@ export default function ShareExperienceIsland({ locale, edition }: Props) {
         )}
         {startBasisNotice.kind === "general-fallback" && (
           <div
-            class="banner-warning mb-4"
+            class="banner-warning mt-3"
             role="note"
             data-start-basis="general-fallback"
           >
@@ -440,73 +449,106 @@ export default function ShareExperienceIsland({ locale, edition }: Props) {
             </p>
           </div>
         )}
-        <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-          {predictedPoints.map((point) => (
-            <button
-              key={point.id}
-              type="button"
-              class={`timing-card bg-surface flex w-full cursor-pointer flex-col border p-6 text-left ${
-                selectedPointId === point.id ? "border-accent" : "border-line"
-              }`}
-              data-predicted-point-card
-              data-point-id={point.id}
-              data-selected={selectedPointId === point.id ? "true" : "false"}
-              aria-pressed={selectedPointId === point.id}
-              onClick={() => handleTimingCardSelect(point.id)}
-            >
-              <div class="flex-1">
-                <div class="text-muted font-mono text-[9px] tracking-[0.32em] uppercase">
-                  {point.kind === "split"
-                    ? dictionary.splitLabel
-                    : dictionary.cheerPointLabel}
-                </div>
-                <h4 class="font-display text-text mt-1 text-xl leading-tight font-bold uppercase">
-                  {point.label}
-                </h4>
-                <div class="text-muted mt-1 font-mono text-xs">
-                  {formatDistance(point.distanceKm, locale)}
-                </div>
-              </div>
-              <div
-                class="text-coral mt-4 flex items-baseline gap-2 font-mono leading-none font-medium tracking-[-0.02em]"
-                style="font-size: clamp(2.8rem, 8vw, 4rem);"
-              >
-                {point.predictedTime}
-                {point.dayOffset > 0 && (
-                  <span class="text-muted font-mono text-xs font-normal tracking-wide">
-                    {formatDayOffset(point.dayOffset)}
-                  </span>
-                )}
-              </div>
-              <div class="text-muted mt-3 font-mono text-xs leading-5">
-                {formatSafetyMargin(point)}
-              </div>
-            </button>
-          ))}
-        </div>
       </div>
 
-      {/* Map — secondary */}
-      <section ref={mapSectionRef} data-share-map-section>
-        <RaceMapIsland
-          locale={locale}
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-10">
+        <UnrollingCourseLine
           route={edition.route}
-          points={edition.points}
-          raceDistanceKm={edition.meta.distanceKm}
-          pointDetails={pointDetails}
-          mode="spectator"
-          focusedMarkerRequest={
-            selectedPointId
-              ? {
-                  id: selectedPointId,
-                  nonce: focusedPointRequestNonce,
-                }
-              : undefined
-          }
-          onSelectionChange={handleMapSelectionChange}
-          selectionTimeFormatter={formatPredictedRouteTime}
-        />
-      </section>
+          distanceKm={edition.meta.distanceKm}
+          stops={predictedPoints}
+        >
+          {predictedPoints.map((point) => {
+            const isCheer = point.kind === "cheer-point";
+            // Without cheer points every split is a place to stand.
+            const isProminent = isCheer || !hasCheerPoints;
+            const isSelected = selectedPointId === point.id;
+            return (
+              <li
+                key={point.id}
+                class={`course-stop ${isCheer ? "course-stop--cheer" : ""}`}
+              >
+                <button
+                  type="button"
+                  class={`course-stop-button group ${isProminent ? "py-4" : "py-2"} ${isSelected ? "bg-surface" : ""}`}
+                  data-predicted-point-card
+                  data-point-id={point.id}
+                  data-selected={isSelected ? "true" : "false"}
+                  aria-pressed={isSelected}
+                  onClick={() => handleTimingCardSelect(point.id)}
+                >
+                  <span class="min-w-0 flex-1 [overflow-wrap:anywhere]">
+                    {isCheer && (
+                      <span class="sr-only">
+                        {dictionary.cheerPointLabel}:{" "}
+                      </span>
+                    )}
+                    <h4
+                      class={
+                        isProminent
+                          ? "font-display text-text text-2xl leading-tight font-bold uppercase"
+                          : "text-muted inline font-mono text-xs leading-5 font-normal"
+                      }
+                    >
+                      {stripPointKindPrefix(
+                        point.label,
+                        dictionary.cheerPointLabel,
+                      )}
+                    </h4>{" "}
+                    <span class="text-muted font-mono text-xs leading-5 whitespace-nowrap">
+                      {formatDistance(point.distanceKm, locale)}
+                    </span>{" "}
+                    {isProminent && (
+                      <span class="text-muted block font-mono text-xs leading-5 sm:inline">
+                        {formatSafetyMargin(point)}
+                      </span>
+                    )}
+                  </span>
+                  <span
+                    class={`shrink-0 font-mono leading-none ${
+                      isProminent
+                        ? "text-coral-deep text-4xl font-medium tracking-[-0.04em] sm:text-[3.25rem]"
+                        : "text-muted text-sm"
+                    }`}
+                  >
+                    {point.predictedTime}
+                    {point.dayOffset > 0 && (
+                      <span class="text-muted ml-2 font-mono text-xs font-normal tracking-wide">
+                        {formatDayOffset(point.dayOffset)}
+                      </span>
+                    )}
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </UnrollingCourseLine>
+
+        <section
+          ref={mapSectionRef}
+          class="scroll-mt-6 lg:sticky lg:top-6"
+          data-share-map-section
+        >
+          <RaceMapIsland
+            locale={locale}
+            route={edition.route}
+            points={edition.points}
+            raceDistanceKm={edition.meta.distanceKm}
+            pointDetails={pointDetails}
+            mode="spectator"
+            focusedMarkerRequest={
+              selectedPointId
+                ? {
+                    id: selectedPointId,
+                    nonce: focusedPointRequestNonce,
+                  }
+                : undefined
+            }
+            onSelectionChange={handleMapSelectionChange}
+            selectionTimeFormatter={formatPredictedRouteTime}
+            heightClass="h-96 lg:h-[min(40rem,calc(100vh-3rem))]"
+          />
+        </section>
+      </div>
     </div>
   );
 }

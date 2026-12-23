@@ -5,6 +5,7 @@ import type { Locale } from "../../lib/config";
 import { getDictionary } from "../../lib/i18n";
 import type { ProvisionalFact } from "../../lib/races/provisional";
 import type { ShareMode } from "../../lib/share/share-state";
+import { publishPlanPreview } from "../course-line/plan-preview";
 import {
   buildShareHref,
   buildWavePlannerMessages,
@@ -118,6 +119,25 @@ export default function SharePlannerIsland({
     if (restored.kind !== "unset") setWaveChoice(restored);
   }, [waveCount]);
 
+  const wave = getShareWave(waveChoice);
+  const plannedStartTime =
+    wave === undefined ? startTime : (waves?.[wave]?.startTime ?? startTime);
+
+  // Keep the course line on this page in step. While a value is half-typed the
+  // line keeps the last valid one, but still follows the start wave.
+  const lastValidPlan = useRef({ mode, value });
+  if (value === "" || isValidShareValue(mode, value)) {
+    lastValidPlan.current = { mode, value };
+  }
+  const { mode: plannedMode, value: plannedValue } = lastValidPlan.current;
+  useEffect(() => {
+    publishPlanPreview({
+      mode: plannedMode,
+      value: plannedValue,
+      startTime: plannedStartTime,
+    });
+  }, [plannedMode, plannedValue, plannedStartTime]);
+
   const handleWaveInput = (event: Event) => {
     const next = parseWaveSelectValue(
       (event.currentTarget as HTMLSelectElement).value,
@@ -172,7 +192,7 @@ export default function SharePlannerIsland({
     mode,
     value,
     name,
-    wave: getShareWave(waveChoice),
+    wave,
   });
   const href = getPlannerLinkHref(waveCount, waveChoice, shareHref);
 

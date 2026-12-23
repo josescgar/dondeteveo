@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   dayOffsetFromMinutes,
   formatMinutesAsClock,
+  formatPaceValue,
   parseFinishTimeToMinutes,
   parsePaceToMinutesPerKm,
   parseShareState,
@@ -10,6 +11,12 @@ import {
 } from "./share-state";
 
 describe("share state helpers", () => {
+  it("formats a pace as the planner writes it, rounding to the second", () => {
+    expect(formatPaceValue(5)).toBe("05:00");
+    expect(formatPaceValue(225 / 42.195)).toBe("05:20");
+    expect(formatPaceValue(4.9999)).toBe("05:00");
+  });
+
   it("serializes and parses a share state", () => {
     const serialized = serializeShareState({
       mode: "pace",

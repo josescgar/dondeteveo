@@ -390,28 +390,6 @@ html[data-theme="dark"] .header-logo--dark {
   animation: raceReveal 320ms var(--ease-out) both;
 }
 
-.timing-card {
-  animation: boardFlip 280ms var(--ease-out) both;
-  transform-origin: top;
-}
-.timing-card:nth-child(1) {
-  animation-delay: 0.05s;
-}
-.timing-card:nth-child(2) {
-  animation-delay: 0.1s;
-}
-.timing-card:nth-child(3) {
-  animation-delay: 0.15s;
-}
-.timing-card:nth-child(4) {
-  animation-delay: 0.2s;
-}
-.timing-card:nth-child(5) {
-  animation-delay: 0.25s;
-}
-.timing-card:nth-child(6) {
-  animation-delay: 0.3s;
-}
 .race-row:nth-child(1) {
   animation-delay: 0.04s;
 }
@@ -438,4 +416,271 @@ html[data-theme="dark"] .header-logo--dark {
 }
 .race-row:nth-child(9) {
   animation-delay: 0.36s;
+}
+
+/* The course line: the blue line painted on the road, with a stop per point.
+   `--course-line-x` matches LINE_X in UnrollingCourseLine.tsx. */
+.course-line {
+  --course-line-x: 16px;
+  --course-line-width: 6px;
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.course-stop {
+  position: relative;
+  padding-left: 2.75rem;
+}
+
+.course-stop::before,
+.course-stop::after {
+  content: "";
+  position: absolute;
+  left: var(--course-line-x);
+  transform: translateX(-50%);
+}
+
+.course-stop::before {
+  top: 0;
+  bottom: 0;
+  width: var(--course-line-width);
+  background-color: var(--color-accent);
+}
+
+.course-stop:first-child::before {
+  top: 50%;
+}
+
+.course-stop:last-child::before {
+  bottom: 50%;
+}
+
+.course-stop::after {
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border: 4px solid var(--color-accent);
+  border-radius: 50%;
+  background-color: var(--color-bg);
+  transform: translate(-50%, -50%);
+}
+
+.course-stop--cheer::after {
+  width: 26px;
+  height: 26px;
+  border-color: var(--color-bg);
+  background-color: var(--color-coral);
+}
+
+.course-stop-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding-inline: 0.5rem;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.course-stop-button:hover {
+  background-color: var(--color-surface);
+}
+
+.course-stop-button:focus-visible {
+  outline: 2px solid var(--color-coral);
+  outline-offset: -2px;
+}
+
+/* While the course is being drawn, the line and then the stops wait for it. */
+.course-line[data-phase="course"] .course-stop::before,
+.course-line[data-phase="course"] .course-stop::after,
+.course-line[data-phase="unrolling"] .course-stop::before,
+.course-line[data-phase="unrolling"] .course-stop::after {
+  opacity: 0;
+}
+
+.course-line[data-phase] .course-stop > * {
+  transition: opacity 400ms var(--ease-out) 550ms;
+}
+
+.course-line[data-phase="course"] .course-stop > * {
+  opacity: 0;
+}
+
+.course-line-drawing {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.course-line-drawing path,
+.hero-line > svg path,
+.route-thumb path {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.course-line-drawing path {
+  stroke-width: 6px;
+}
+
+.course-line-drawing circle {
+  r: 5px;
+  fill: var(--color-bg);
+  stroke: var(--color-accent);
+  stroke-width: 4px;
+}
+
+.course-line-drawing .is-cheer {
+  r: 11px;
+  fill: var(--color-coral);
+  stroke: var(--color-bg);
+}
+
+.hero-line > svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  max-height: 24rem;
+}
+
+.hero-line > svg path {
+  stroke-width: 17px;
+}
+
+.hero-line > svg .hero-line-rest {
+  stroke: var(--color-line-solid);
+}
+
+.hero-line-cheer {
+  r: 17px;
+  fill: var(--color-bg);
+  stroke: var(--color-accent);
+  stroke-width: 9px;
+  transition: r var(--duration-base) var(--ease-out);
+}
+
+.hero-line-cheer.is-passed {
+  r: 25px;
+  fill: var(--color-coral);
+  stroke: var(--color-bg);
+}
+
+.hero-line-runner {
+  r: 28px;
+  fill: var(--color-coral);
+}
+
+.route-thumb {
+  flex: none;
+  width: 3.25rem;
+  height: 3.25rem;
+}
+
+.route-thumb path {
+  stroke: currentColor;
+  stroke-width: 6px;
+}
+
+.route-thumb .route-thumb-trace {
+  stroke: var(--color-coral);
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+
+.group:is(:hover, :focus-visible) .route-thumb-trace {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition: stroke-dashoffset 900ms var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-line-cheer,
+  .group:is(:hover, :focus-visible) .route-thumb-trace {
+    transition: none;
+  }
+}
+
+/* The home page's three steps, as stops on one line. */
+.step-line {
+  display: grid;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step-line li {
+  position: relative;
+  padding-left: 3rem;
+}
+
+.step-line li::before,
+.step-line li::after {
+  content: "";
+  position: absolute;
+}
+
+.step-line li::before {
+  top: 14px;
+  bottom: calc(-2rem - 14px);
+  left: 13px;
+  width: 6px;
+  background-color: var(--color-accent);
+}
+
+.step-line li:last-child::before {
+  display: none;
+}
+
+.step-line li::after {
+  top: 3px;
+  left: 5px;
+  width: 22px;
+  height: 22px;
+  border: 5px solid var(--color-accent);
+  border-radius: 50%;
+  background-color: var(--color-bg);
+}
+
+.step-line li:last-child::after {
+  border-color: var(--color-coral);
+  background-color: var(--color-coral);
+}
+
+@media (min-width: 640px) {
+  .step-line {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+
+  .step-line li {
+    padding: 2.75rem 2rem 0 0;
+  }
+
+  .step-line li::before {
+    top: 8px;
+    right: 0;
+    bottom: auto;
+    left: 0;
+    width: auto;
+    height: 6px;
+  }
+
+  .step-line li::after {
+    top: 0;
+    left: 0;
+  }
 }

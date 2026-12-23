@@ -6,6 +6,17 @@
 
 Colors and logo are drawn from the brand mark: a location pin split between a rich medium blue and an energetic orange, with a white runner silhouette.
 
+## The Line
+
+The site's one visual idea is **the blue line painted on marathon roads**. Wherever a course or a sequence appears, it is drawn as a thick accent-blue line with stops:
+
+- **Line** — `--color-accent`, round joins, 6px in lists.
+- **Hollow blue stop** — an official split, small and muted.
+- **Solid coral stop** — a cheer point: where people should stand. Large, with its time.
+- **Grey line** (`--color-line-solid`) — not run yet, or a past edition.
+
+The map uses the same code: blue course (with a white casing), coral cheer points. Every line is generated from `route.geojson` by `src/lib/races/route-shape.ts`; never draw one by hand. Components live in `src/features/course-line/`.
+
 ## Color Tokens
 
 ```css
@@ -15,7 +26,7 @@ Colors and logo are drawn from the brand mark: a location pin split between a ri
 --color-accent: #1e6fa0; /* primary brand blue — logo blue */
 --color-accent-dim: rgba(30, 111, 160, 0.15); /* muted blue tint */
 --color-coral: #f26419; /* CTA / action buttons — logo orange */
---color-coral-deep: #d6560e; /* CTA hover state */
+--color-coral-deep: #d6560e; /* CTA hover state, cheer-point times, form errors */
 --color-text: #1a2e3b; /* primary text (rich dark navy) */
 --color-muted: #6b7e8c; /* secondary / label text */
 --color-line: rgba(30, 111, 160, 0.14); /* borders/dividers (blue-tinted) */
@@ -26,8 +37,8 @@ Colors and logo are drawn from the brand mark: a location pin split between a ri
 
 ### Color Roles
 
-- **Accent (blue `#1e6fa0`)** — race names, section headings, data labels, accent bars, eyebrow highlights, nav wordmark. Primary structural brand color.
-- **Coral (orange `#f26419`)** — CTA buttons, predicted arrival times, action links. Use sparingly so it retains impact.
+- **Accent (blue `#1e6fa0`)** — the course line, race names, section headings, data labels, accent bars, eyebrow highlights, nav wordmark. Primary structural brand color.
+- **Coral (orange `#f26419`)** — CTA buttons, cheer points and their predicted times, action links. Use sparingly so it retains impact.
 - **Muted** — eyebrow labels, secondary metadata, distance/pace labels, filter controls.
 - **Surface** — white card backgrounds; `surface-raised` for badges and inline highlights.
 
@@ -62,7 +73,7 @@ All color tokens are redefined inside `html[data-theme="dark"] { ... }` in `glob
 | `--shadow-sm`             | `0 1px 4px rgba(30,111,160,0.08)`  | `0 1px 4px rgba(0,0,0,0.2)`  |
 | `--shadow-md`             | `0 4px 16px rgba(30,111,160,0.12)` | `0 4px 16px rgba(0,0,0,0.3)` |
 
-Map tiles are always light, in both themes, for better street name contrast. With `PUBLIC_CARTO_BASEMAPS_KEY` set, they use the CARTO light (Positron, `light_all`) raster tileset with `?key=` on every tile URL. Without it, they use the standard OpenStreetMap tiles (`tile.openstreetmap.org`), which are also light, so the dark theme needs no tile filter. The choice is made in `getMapTileLayerConfig()` in `src/features/race-map/race-map.logic.ts`. Marker colors remain fixed (light-mode values) regardless of theme.
+Map tiles are always light, in both themes, for better street name contrast. With `PUBLIC_CARTO_BASEMAPS_KEY` set, they use the CARTO light (Positron, `light_all`) raster tileset with `?key=` on every tile URL. Without it, they use the standard OpenStreetMap tiles (`tile.openstreetmap.org`), which are also light, so the dark theme needs no tile filter. The choice is made in `getMapTileLayerConfig()` in `src/features/race-map/race-map.logic.ts`. Route and marker colors remain fixed (light-mode values) regardless of theme.
 
 After changing the tile provider or its key, verify tiles in a browser, not just in CI: open a race page and its fullscreen map, and confirm real streets render under the route. A keyless CARTO request returns HTTP 200 with an "API key required" watermark image, so status codes alone do not catch it. The e2e test `race map requests OpenStreetMap or keyed CARTO tiles` guards the URL shape.
 
@@ -113,6 +124,7 @@ inputs/selects: border-bottom only (no box)
 badges:         no radius (sharp)
 CTA buttons:    no radius (sharp)
 map container:  no radius (sharp)
+line and stops: round (the only round shapes)
 ```
 
 ## Shadows
@@ -132,18 +144,25 @@ Shadows are replaced by `1px solid var(--color-line)` borders on all containers.
 
 ```css
 @keyframes raceReveal   /* opacity 0→1, Y 10px→0, used on .fade-in and .race-row */
-@keyframes boardFlip; /* scaleY 0.85→1 + Y -4px→0, transform-origin: top — used on .timing-card */
+@keyframes boardFlip; /* scaleY 0.85→1 + Y -4px→0 — used on .mobile-nav-panel */
 ```
 
 ### Animation Classes
 
-| Class          | Keyframe     | Duration | Used on                |
-| -------------- | ------------ | -------- | ---------------------- |
-| `.fade-in`     | `raceReveal` | 450ms    | `<main>` in BaseLayout |
-| `.race-row`    | `raceReveal` | 320ms    | Discovery list rows    |
-| `.timing-card` | `boardFlip`  | 280ms    | Share timing cards     |
+| Class       | Keyframe     | Duration | Used on                |
+| ----------- | ------------ | -------- | ---------------------- |
+| `.fade-in`  | `raceReveal` | 450ms    | `<main>` in BaseLayout |
+| `.race-row` | `raceReveal` | 320ms    | Discovery list rows    |
 
-Stagger: `.race-row` 0.04s per child (9 entries); `.timing-card` 0.05s per child (6 entries).
+Stagger: `.race-row` 0.04s per child (9 entries).
+
+### Line Animations
+
+- **Home hero** (`HeroLineIsland`) — a runner covers a course, then the line bends into the next race. Loops, so it has a pause button; stops off screen.
+- **Share page** (`UnrollingCourseLine`) — the course is drawn once, then straightens into the vertical line of stops (about 1.5s, once per visit).
+- **Race lists** (`RouteThumb`) — the course is traced in coral on hover or focus.
+
+With reduced motion, all three show their final state straight away.
 
 `@media (prefers-reduced-motion: reduce)` disables all animations.
 
@@ -171,10 +190,10 @@ background-size: 26px 26px;
 Full-width table-style rows, no cards:
 
 - `border-bottom: 1px solid var(--color-line)`, hover bg → `--color-surface`
-- Left: 2px vertical bar — `--color-accent` if upcoming, `--color-line-solid` if past
+- Left: course outline (`RouteThumb`, 52px) — `--color-accent` if upcoming, `--color-line-solid` if past
 - Race name: `font-display text-xl font-bold uppercase`, `--color-text`
-- City: `font-mono text-xs`, `--color-muted`
-- Right: status badge on `--color-surface-raised`, date (hidden md:), distance (hidden lg:), year, accent `→`
+- City: `font-mono text-xs`, `--color-muted`; on mobile the date and distance follow it
+- Right: badge on `--color-surface-raised` for past editions only, date and distance (from md:), accent `→`
 - Stagger animation via `.race-row` class
 
 ### Filter Bar
@@ -191,15 +210,17 @@ Surface panel with `border: 1px solid var(--color-line)`:
 - Inputs: bottom-border only, focus → `--color-accent`
 - CTA button: `--color-coral` bg, `--color-text` color, no rounded corners
 
-### Predicted Arrival Cards (ShareExperienceIsland)
+### Course Line on the Race Page (PlannedCourseLineIsland)
 
-Hero section — timing cards come **first**, map is secondary.
+One list of all points, in km order, next to the map. Its times follow the planner as the runner types (`plan-preview.ts` carries the plan between the two islands) and always state the pace, start time and timezone they are based on.
+
+### Predicted Arrival Line (ShareExperienceIsland)
 
 Layout:
 
-1. Runner header band: `--color-surface` bg, `border: 1px solid var(--color-line)`, race name in `--color-text` with year in `--color-accent`
-2. Timing cards grid (`sm:grid-cols-2 xl:grid-cols-4`, `gap-3`): each card has kind label (muted), location name (`font-display text-xl`, `--color-text`), distance (xs muted), predicted time (`font-mono font-medium`, `clamp(2.8rem…4rem)`, **`--color-coral`**, `letter-spacing: -0.02em`, `boardFlip` entrance)
-3. Map below the fold
+1. Runner header band: `--color-surface` bg, `border: 1px solid var(--color-line)`, runner, wave and pace badges, race date, official website. The start time appears here only when no wave was chosen; with a wave, the note above the line gives it
+2. The course line. Cheer points: name (`font-display text-2xl`), distance and safety margin (xs muted), time (`font-mono font-medium`, 2.25rem, 3.25rem from `sm:`, **`--color-coral-deep`**, because `--color-coral` on the page background is under 3:1). Splits: one muted line. An edition without cheer points shows every split large.
+3. Map beside the line and sticky from `lg:`, below it on smaller screens. Choosing a stop focuses it on the map.
 
 ### CTA Buttons
 
@@ -220,7 +241,7 @@ White (`--color-surface`) background, `border-bottom: 1px solid var(--color-line
 - Visible focus states: `--color-accent` border on inputs when focused
 - Clear `label` elements for all form controls
 - Keyboard-friendly controls throughout
-- Do not rely on color alone for meaning (upcoming vs past race also uses left bar color + status badge)
+- Do not rely on color alone for meaning (a past race has a grey outline and a badge; cheer points are larger than splits)
 - Minimum contrast: 4.5:1 for body text, 3:1 for large text and UI components
 
 ## Time UX Rules

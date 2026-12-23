@@ -1,6 +1,8 @@
 ---
 import BaseLayout from "../../../../layouts/BaseLayout.astro";
 import { ProvisionalNotice } from "../../../../components/ProvisionalNotice";
+import PlannedCourseLineIsland from "../../../../features/course-line/PlannedCourseLineIsland";
+import { RouteThumb } from "../../../../features/course-line/RouteThumb";
 import RaceMapIsland from "../../../../features/race-map/RaceMapIsland";
 import SharePlannerIsland from "../../../../features/share-planner/SharePlannerIsland";
 
@@ -31,6 +33,7 @@ import {
   getCheerPoints,
   getPointSummaries,
 } from "../../../../lib/races/points";
+import { buildRouteOutline } from "../../../../lib/races/route-shape";
 import { getProvisionalFacts } from "../../../../lib/races/provisional";
 import { buildEditionStructuredData } from "../../../../lib/structured-data";
 
@@ -62,6 +65,12 @@ const { edition: rawEdition, allEditions, buildDate } = Astro.props;
 const edition = localizeRaceEdition(rawEdition, locale);
 const points = getPointSummaries(edition.points);
 const cheerPoints = getCheerPoints(edition.points);
+const courseStops = points.map(({ properties }) => ({
+  id: properties.id,
+  kind: properties.kind,
+  distanceKm: properties.distanceKm,
+  label: stripPointKindPrefix(properties.label, dictionary.cheerPointLabel),
+}));
 const provisionalFacts = getProvisionalFacts(edition.meta.provisional);
 const pathname = buildRacePath(locale, edition.raceSlug, edition.year);
 const raceInfoFields = buildRaceInfoFields(
@@ -115,6 +124,7 @@ const toEditionLink = (target: (typeof allEditions)[number]) => {
     year: target.year,
     date: formatRaceDate(target.meta.date, locale),
     distance: formatDistance(target.meta.distanceKm, locale),
+    outline: buildRouteOutline(target.route),
   };
 };
 const siblingLinks = siblings.map(({ edition: sibling, upcoming }) => ({
@@ -236,64 +246,39 @@ const linkRowClass =
   </section>
 
   <section class="mt-10 grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
-    <RaceMapIsland
-      locale={locale}
-      route={edition.route}
-      points={edition.points}
-      raceDistanceKm={edition.meta.distanceKm}
-      mode="distance-only"
-      client:visible
-    />
-    <div data-edition-section="route">
-      <h2 class={headingClass}>{dictionary.routeOverview}</h2>
-      <p class="text-muted mt-3 font-mono text-sm leading-6">
-        {edition.meta.heroNote}
-      </p>
-      <div class="mt-5">
-        {points.map((point) => (
-          <div class="border-line flex items-center justify-between gap-4 border-b py-2.5 font-mono text-sm">
-            <span class="text-muted min-w-0 [overflow-wrap:anywhere]">
-              {point.properties.label}
-            </span>
-            <span class="text-accent shrink-0">
-              {formatDistance(point.properties.distanceKm, locale)}
-            </span>
-          </div>
-        ))}
-      </div>
+    <div class="lg:sticky lg:top-6">
+      <RaceMapIsland
+        locale={locale}
+        route={edition.route}
+        points={edition.points}
+        raceDistanceKm={edition.meta.distanceKm}
+        mode="distance-only"
+        heightClass="h-96 lg:h-[min(34rem,calc(100vh-3rem))]"
+        client:visible
+      />
     </div>
-  </section>
-
-  <section class="mt-10 grid gap-10 lg:grid-cols-2 lg:gap-6">
     <div class="space-y-10">
+      <div data-edition-section="route">
+        <h2 class={headingClass}>{dictionary.routeOverview}</h2>
+        <p class="text-muted mt-3 font-mono text-sm leading-6">
+          {edition.meta.heroNote}
+        </p>
+      </div>
       <div data-edition-section="where-to-watch">
         <h2 class={headingClass}>{strings.whereToWatchHeading}</h2>
-        {cheerPoints.length > 0 ? (
-          <>
-            <p class="text-muted mt-3 font-mono text-sm leading-6">
-              {strings.whereToWatchIntro}
-            </p>
-            <ul class="m-0 mt-4 list-none p-0">
-              {cheerPoints.map((point) => (
-                <li class={rowClass}>
-                  <span class="text-text min-w-0 [overflow-wrap:anywhere]">
-                    {stripPointKindPrefix(
-                      point.properties.label,
-                      dictionary.cheerPointLabel,
-                    )}
-                  </span>
-                  <span class="text-accent shrink-0">
-                    {formatDistance(point.properties.distanceKm, locale)}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </>
-        ) : (
-          <p class="text-muted mt-3 font-mono text-sm leading-6">
-            {strings.whereToWatchFallback}
-          </p>
-        )}
+        <p class="text-muted mt-3 font-mono text-sm leading-6">
+          {cheerPoints.length > 0
+            ? strings.whereToWatchIntro
+            : strings.whereToWatchFallback}
+        </p>
+        <PlannedCourseLineIsland
+          locale={locale}
+          stops={courseStops}
+          distanceKm={edition.meta.distanceKm}
+          startTime={edition.meta.startTime}
+          timezone={edition.meta.timezone}
+          client:visible
+        />
         {provisionalFacts.includes("route") && (
           <p
             class="text-warning mt-3 font-mono text-xs leading-5"
@@ -303,7 +288,11 @@ const linkRowClass =
           </p>
         )}
       </div>
+    </div>
+  </section>
 
+  <section class="mt-10 grid gap-10 lg:grid-cols-2 lg:gap-6">
+    <div class="space-y-10">
       <div data-edition-section="start-times">
         <h2 class={headingClass}>{strings.startTimesHeading}</h2>
         <p class="text-muted mt-3 font-mono text-sm leading-6">
@@ -407,12 +396,15 @@ const linkRowClass =
             {relatedLinks.map((link) => (
               <li>
                 <a href={link.href} class={linkRowClass}>
-                  <span class="min-w-0">
-                    <span class="text-text block font-bold [overflow-wrap:anywhere]">
-                      {link.name} {link.year}
-                    </span>
-                    <span class="text-muted block text-xs">
-                      {link.city} · {link.date} · {link.distance}
+                  <span class="flex min-w-0 items-center gap-4">
+                    <RouteThumb outline={link.outline} />
+                    <span class="min-w-0">
+                      <span class="text-text block font-bold [overflow-wrap:anywhere]">
+                        {link.name} {link.year}
+                      </span>
+                      <span class="text-muted block text-xs">
+                        {link.city} · {link.date} · {link.distance}
+                      </span>
                     </span>
                   </span>
                   <span
