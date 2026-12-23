@@ -12,17 +12,17 @@
 - `type/feature`, `type/fix`, `type/hotfix`, `type/chore`, `type/docs`, `type/refactor`
 - `area/docs`, `area/product`, `area/architecture`, `area/data`, `area/engineering`, `area/workflow`, `area/security`
 - `priority/p0`, `priority/p1`, `priority/p2`
-- `status/planned`, `status/ready`, `status/in-progress`, `status/blocked`, `status/in-review`, `status/done`
+- `status/planned`, `status/ready`, `status/blocked`: backlog state only. Once work starts, the linked PR shows progress, so there are no labels for it.
 
 ## Issue Writing
 
-- Issues should be self-contained enough to work on without reopening `PLAN.md`.
+- Issues should be self-contained enough to work on without other context.
 - Keep issue bodies concise, but include locked context, expected outputs, acceptance criteria, dependencies, validation, and docs impact.
 
 ## Branching
 
-- Conventional Branch format: `<type>/<description>`
-- Standard types: `feature`, `fix`, `hotfix`, `chore`, `docs`, `refactor`, `release`
+- Format: `<type>/<issue>-<slug>`, or `<type>/<slug>` when there is no issue
+- Standard types: `feature`, `fix`, `hotfix`, `chore`, `docs`, `refactor`
 
 ## Pull Requests
 
@@ -47,26 +47,16 @@
 - Linear history required
 - No direct pushes
 
-## Templates
-
-- Issue templates (feature, fix, hotfix, chore, docs, refactor)
-- Pull Request template
-
 ## Required Checks
 
 - `quality`
 - `e2e-smoke`
-- `visual-regression`
 
-## Releases
+## Deployment
 
-- Releases come from `main`
-- SemVer tags
-- Curated GitHub Releases
+- Every merge to `main` deploys to production.
+- There are no versioned releases. Tags and GitHub Releases up to v0.37.0 are kept as history.
 
 ## Skills
 
-- `create-issue`
-- `implement`
-- `release`
 - `scout-races` — checks watched races and discovery sources, then opens one PR per race edition, issues for anything that needs a person, and a watchlist refresh PR (see `docs/data-race-catalog.md`, Race Scouting). Branches `feature/scout-<slug>-<year>`, `fix/scout-<slug>-<year>` and `chore/scout-watchlist-<date>`; it never merges.

@@ -23,7 +23,7 @@
 - `docs/design-system.md`: UX principles, visual tokens, component rules
 - `docs/data-race-catalog.md`: race schema, file contract, provenance, curation
 - `docs/engineering.md`: coding standards, testing, CI/CD, performance basics
-- `docs/github-workflow.md`: labels, templates, branches, reviews, releases, skills
+- `docs/github-workflow.md`: labels, issues, branches, reviews, deployment, skills
 - `docs/security-privacy.md`: threat model, privacy posture, input safety
 - `docs/adr/README.md`: ADR process and index
 
