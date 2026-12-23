@@ -150,7 +150,7 @@ Use a separate scratch folder per race and per file tried: `S="$RUN_DIR/scratch/
    ```bash
    node "$REPO_ROOT/scripts/compare-routes.ts" "$S/data/<cc>/<slug>/<year>/route.geojson" "data/<cc>/<slug>/<year>/route.geojson"
    ```
-   It says whether they are the same course and lists the stretches where they part (for `next`, compare with the edition being rolled over). Use its answer for "same course" and "differs" below, and its stretches in any issue about a different course.
+   It says whether they are the same course and lists the stretches where they part (for `next`, compare with the edition being rolled over). Use its answer for "same course" and "differs" below, and its stretches in any issue about a different course. It looks only at where the courses run, not at their direction or number of laps, so an earlier track counts as the same course only when the two lengths are also within 1% of each other and step 4 passes; otherwise it differs.
 6. Classify:
 
 | This edition's track? | Import and step 4                                             | Outcome           | What happens                                                                                                                                                                  |
