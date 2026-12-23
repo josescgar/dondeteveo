@@ -102,7 +102,7 @@ jq -c --arg slug "<slug>" --arg year "<year>" --arg kind "<kind>" -f "$SKILL_DIR
 ```
 
 - A match with the **same key**: create nothing (a merged PR with the same key is already on `main`; a closed one was rejected). Mention it in the summary.
-- A match whose key has no `provisional=` part (opened before keys carried it) and is otherwise the same: read its body and compare the provisional flags. The same flags count as the same key; if you cannot tell, treat it as the same key.
+- A match whose key has no `provisional=` part (opened before keys carried it) and is otherwise the same: compare the provisional flags. For a merged PR, use the flags in the edition's `meta.json` on `main`: if this run would change them, the key is different. For a PR closed without merging, read its body and Facts table; if you cannot tell, treat it as the same key.
 - A match with `key: null` (opened before markers carried keys): read its body (Facts table or Context) and compare the values yourself.
 - Matches only with **different keys**: the facts changed since; you may create the item. Say in its body `Supersedes closed #<n> (<what differs>).`
 - No match: create as usual.
