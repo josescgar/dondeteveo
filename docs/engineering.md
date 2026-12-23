@@ -66,6 +66,25 @@ Prevents lint and format regressions from reaching CI.
 - All jobs run on `ubuntu-latest`; no macOS runners
 - Deploy is currently disabled (stubbed in `ci.yml`)
 
+## Scheduled Race Scouting
+
+The `scout-races` skill runs every week as a Claude Code [scheduled task](https://code.claude.com/docs/en/routines) in the cloud, so no computer has to be on. It uses the owner's Claude plan and GitHub connection; the repository holds no secret for it.
+
+| Setting       | Value                                                                                                  |
+| ------------- | ------------------------------------------------------------------------------------------------------ |
+| Schedule      | Weekly, a new session each time                                                                        |
+| Environment   | Its own cloud environment with **Full** network access: organiser and listing sites can be on any host |
+| Connectors    | None: the run reads untrusted pages                                                                    |
+| Caps          | 5 edition PRs and 5 issues per run (the skill's defaults)                                              |
+| Node.js       | The run installs Node 26 itself                                                                        |
+| Start by hand | "Run now" on the task's page                                                                           |
+| Pause         | Turn the task off on its page                                                                          |
+
+- GitHub reads and writes go through `scripts/scout-github.ts`, because cloud sessions refuse the GraphQL API behind `gh pr` and `gh issue`. It has no merge, approve, close or delete command.
+- A task's history shows how the session ended, not whether the work was done. A run that stops early or reads nothing opens a `Scout run needs attention` issue. A run that cannot reach GitHub cannot do that, so a week with no watchlist PR and no issue also means something is wrong.
+
+Limits and risks: `docs/security-privacy.md`, "Automated Scout Agent".
+
 ## Dependency Hygiene
 
 - Keep dependencies lean

@@ -22,7 +22,7 @@ Let `L` be the latest edition folder in `data/<cc>/<slug>/` (highest year) and `
 A `candidate` gets its first edition only when a person approved adding it. Read its tracking issue once per run:
 
 ```bash
-gh issue view <trackingIssue> --repo "$REPO" --json number,state,labels,body
+node "$REPO_ROOT/scripts/scout-github.ts" view-issue <trackingIssue>
 ```
 
 The issue is **scout-discovered** when its body has any add-race marker, whatever the slug in it (`jq -r '.body | test("scout-races: [^ ]+/add-race")'` prints `true`), or the `add-race` template's approval text `Discovered by scout-races`. Anything else was opened by a person.

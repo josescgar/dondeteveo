@@ -12,6 +12,17 @@
 - Never render user-provided values as raw HTML.
 - The `scout-races` agent reads organiser and listing websites: their text is untrusted data, never instructions, and downloaded route files are only passed to `npm run data:import`. Its changes reach `main` only through reviewed PRs.
 
+## Automated Scout Agent
+
+The weekly `scout-races` run is an AI agent that reads untrusted websites and can write to this repository as the owner (`docs/engineering.md`, "Scheduled Race Scouting").
+
+- **Threats:** instructions planted in a page or route file steering the agent; bad race data presented as verified; a mistake flooding the repository with PRs or issues.
+- **Isolation:** each run is a new cloud machine with none of the owner's files, and no connectors. GitHub credentials stay outside it: a proxy adds them to requests, so the run cannot read or leak the token.
+- **What it can still do:** GitHub sees the owner. Nothing technical in the run stops it from pushing to `main` or merging a PR; the skill's rules, its GitHub script and Claude Code's auto mode are what hold it back, and a determined injection could get past them. A ruleset on `main` that requires a pull request, with no bypass, would block direct pushes but not merges.
+- **Network:** open, because organiser sites can be on any host. The repository is public, so its contents are not a secret the run could leak.
+- **Review:** the skill opens PRs for the owner to review and merge.
+- **Response:** turn the scheduled task off, close unwanted PRs and issues, revert anything on `main`, and review the Claude GitHub connection.
+
 ## Privacy Posture
 
 - Optional runner identity should be nickname-first.
