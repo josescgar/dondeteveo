@@ -61,10 +61,9 @@ Prevents lint and format regressions from reaching CI.
 
 ## CI/CD Baseline
 
-- Branch pushes run `quality` only (lint, typecheck, unit tests, race data validation, build) — fast feedback, no browser overhead
-- PRs run the full suite: `quality` → `e2e-smoke` (depends on `quality`)
+- PRs run `quality` (lint, format check, typecheck, unit tests, race data validation, build), then `e2e-smoke`
 - All jobs run on `ubuntu-latest`; no macOS runners
-- Deploy is currently disabled (stubbed in `ci.yml`)
+- Pushes to `main` run `quality`, then deploy to GitHub Pages
 
 ## Dependency Hygiene
 

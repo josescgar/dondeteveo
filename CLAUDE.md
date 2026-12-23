@@ -118,8 +118,13 @@ Each race edition represents one distance, one route, and one points file. If an
 ## Workflow Rules
 
 - Never work directly on `main`.
-- Branch naming: `<type>/<description>` (Conventional Commits style).
-- Implementation PRs that change app code, config, CI/CD, or data logic must include a code review agent pass before human review.
+- Branch naming: `<type>/<issue>-<slug>` (for example `fix/127-empty-pace`), or `<type>/<slug>` when there is no issue. Types are listed in `docs/github-workflow.md`.
+- Use Conventional Commits for commit subjects and PR titles.
+- Plan first, and get the plan approved, for large or ambiguous changes. Small, clear changes need no plan.
+- Before pushing, run `npm run lint && npm run format:check && npm run check && npm run test:unit && npm run data:validate && npm run build`.
+- PR bodies have a summary, a test plan, the docs impact (`docs updated` or `no docs needed`), and `Closes #<issue>` when there is one.
+- Implementation PRs that change app code, config, CI/CD, or data logic must include a code review agent pass before human review: run `/code-review <pr> --comment`, which posts its findings on the PR. `scout-races` PRs use that skill's own review pass. The agent never approves a PR.
+- Squash merge only, and only when a person asks for it. Merging to `main` deploys to production.
 
 ## Docs
 
@@ -128,7 +133,7 @@ Read only the smallest relevant set for your task. Do not read all docs by defau
 - `docs/architecture.md` — routing, SEO, rendering boundaries; read for routing or SEO work
 - `docs/data-race-catalog.md` — race data model and curation workflow; read for race data work
 - `docs/engineering.md` — code standards, testing, CI/CD; read for code structure, testing, or CI work
-- `docs/github-workflow.md` — PR/issue/release process; read for issue, PR, or release workflow
+- `docs/github-workflow.md` — labels, issues, branches, and PRs; read for issue or PR workflow
 - `docs/security-privacy.md` — threat model and privacy rules
 - `docs/adr/` — architecture decision records
 

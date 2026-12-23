@@ -212,7 +212,7 @@ no docs needed
 
 ## Issue templates
 
-All scout issues follow the `create-issue` conventions: the chore template sections and labels `type/chore`, `area/data`, `status/planned`, and `priority/p1` when the race is within 45 days, else `priority/p2`. Do not ask questions (the run is unattended). Each ends with its marker and the attribution line.
+All scout issues except `add-race` have the sections of the `route-file` template below (Context, Tasks, Expected Outcome, Breaking Changes, Dependencies, Validation, Docs Impact) and the labels `type/chore`, `area/data`, `status/planned`, and `priority/p1` when the race is within 45 days, else `priority/p2`. Do not ask questions (the run is unattended). Each ends with its marker and the attribution line.
 
 ### `route-file`
 
