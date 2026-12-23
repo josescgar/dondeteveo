@@ -89,7 +89,18 @@ const BLOCKED_COMMANDS: ReadonlyArray<readonly [RegExp, string]> = [
     "the run never sets git, scout or home variables",
   ],
   [/(^|[\s;&|(`])eval\s/, "`eval` is not allowed in the scout run"],
+  [
+    /\bREPO=(?!["']?josescgar\/dondeteveo["']?(?=[\s;&|)]|$))/,
+    "REPO may only be set to josescgar/dondeteveo",
+  ],
 ];
+
+/**
+ * The repository, written out or as `$REPO`: the skill sets
+ * `REPO=josescgar/dondeteveo`, and setting it to anything else is refused.
+ */
+const isRepository = (value: string | undefined): boolean =>
+  value === REPOSITORY || value === "$REPO" || value === "${REPO}";
 
 /** gh commands the skill uses, by command group. */
 const GH_ALLOWED: Readonly<Record<string, ReadonlySet<string>>> = {
@@ -112,7 +123,12 @@ const GH_BLOCKED_OPTIONS =
   /^(--approve|-a|--request-changes|-r|--add-reviewer|--remove-reviewer|--add-assignee|--remove-assignee|--delete-branch|--admin|--auto|--hostname|-h)(=.*)?$/;
 
 /** git options allowed before the subcommand; the second set takes a value. */
-const GIT_GLOBAL_OPTIONS = new Set(["--no-pager", "-P", "--no-optional-locks"]);
+const GIT_GLOBAL_OPTIONS = new Set([
+  "--no-pager",
+  "-P",
+  "--no-optional-locks",
+  "--version",
+]);
 const GIT_GLOBAL_OPTIONS_WITH_VALUE = new Set([
   "-C",
   "--git-dir",
@@ -209,11 +225,49 @@ const isToolResult = (target: string, paths: GuardPaths): boolean => {
 };
 
 /** Splits a shell command into rough segments at separators and substitutions. */
-const segmentsOf = (command: string): string[] =>
-  command
-    .split(/&&|\|\||[;|\n()`]/)
-    .map((segment) => segment.trim())
-    .filter(Boolean);
+/**
+ * Splits a shell command into rough segments at separators (`;`, `&&`, `||`,
+ * `|`, newlines, parentheses) and command substitutions. Separators inside
+ * single quotes do not split; inside double quotes only `$(` and backticks do.
+ */
+const segmentsOf = (command: string): string[] => {
+  const segments: string[] = [];
+  let current = "";
+  let quote: "'" | '"' | null = null;
+  const cut = () => {
+    segments.push(current);
+    current = "";
+  };
+  for (let index = 0; index < command.length; index += 1) {
+    const char = command[index];
+    if (quote === "'") {
+      if (char === "'") quote = null;
+      current += char;
+    } else if (char === "\\") {
+      current += char + (command[index + 1] ?? "");
+      index += 1;
+    } else if (quote === '"') {
+      if (char === '"') quote = null;
+      if (char === "`" || (char === "$" && command[index + 1] === "(")) cut();
+      else current += char;
+    } else if (char === "'" || char === '"') {
+      quote = char;
+      current += char;
+    } else if (/[;|&\n()`]/.test(char)) {
+      const pair = char + (command[index + 1] ?? "");
+      if (char === "&" && pair !== "&&") {
+        current += char;
+      } else {
+        if (pair === "&&" || pair === "||") index += 1;
+        cut();
+      }
+    } else {
+      current += char;
+    }
+  }
+  cut();
+  return segments.map((segment) => segment.trim()).filter(Boolean);
+};
 
 /** Whitespace-separated words with quotes and backslashes removed. */
 const tokensOf = (segment: string): string[] =>
@@ -368,8 +422,9 @@ const checkGh = (
     return "gh may not run with environment variables set on the command";
   }
   const isOtherRepo = (token: string, next: string | undefined): boolean =>
-    ((token === "-R" || token === "--repo") && next !== REPOSITORY) ||
-    (token.startsWith("--repo=") && token !== `--repo=${REPOSITORY}`);
+    ((token === "-R" || token === "--repo") && !isRepository(next)) ||
+    (token.startsWith("--repo=") &&
+      !isRepository(token.slice("--repo=".length)));
 
   let index = 0;
   const words: string[] = [];

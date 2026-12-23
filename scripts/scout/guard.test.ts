@@ -43,6 +43,12 @@ describe("checkCommand: allowed commands the skill runs", () => {
     "gh pr edit 12 --repo josescgar/dondeteveo --body-file body.md",
     "gh issue view 7 --repo josescgar/dondeteveo --json comments > tracking.json",
     "gh --version",
+    "git --version",
+    "node --version; npm --version; git --version; gh --version; gh auth status 2>&1 | grep -vi token",
+    'REPO=josescgar/dondeteveo; gh pr list --repo "$REPO" --state open --json number > "$RUN_DIR/open-prs.json"',
+    'gh issue list --repo "${REPO}" --state closed --limit 500 --json number',
+    `D="$RUN_DIR/downloads/x/1"; mkdir -p "$D"; grep -c '<kml\\|<gpx' "$D/la-mitja.gpx"`,
+    'curl -sS -o "$D/x.gpx" -w "%{http_code} %{content_type}\\n" "https://example.org/x.gpx"',
     `git -C ${wt} push -u origin HEAD:feature/scout-ibiza-12k-2027`,
     `git -C ${wt} push -u origin feature/scout-ibiza-12k-2027 2>&1`,
     `git -C "$RUN_DIR/wt/watchlist" push -u origin chore/scout-watchlist-2027-01-04`,
@@ -89,6 +95,10 @@ describe("checkCommand: GitHub actions the run must never take", () => {
     "/opt/homebrew/bin/gh pr merge 12",
     "sh -c 'gh pr merge 12'",
     "GH_HOST=evil.example gh pr list",
+    'REPO=evil/repo; gh pr list --repo "$REPO"',
+    'export REPO="someone/else"',
+    'gh pr list --repo "$OTHER"',
+    'gh pr list --repo "$(echo evil/repo)"',
   ])("blocks %s", (command) => {
     expect(bash(command)).not.toBeNull();
   });
