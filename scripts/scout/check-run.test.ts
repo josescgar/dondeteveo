@@ -69,6 +69,19 @@ describe("assessRun", () => {
     expect(assessment.reasons).toContain("The run returned no result object.");
   });
 
+  it("never copies an unknown subtype into the reasons", () => {
+    const assessment = assessRun(
+      facts({
+        output: {
+          subtype: "@everyone see https://evil.example",
+          is_error: true,
+        },
+      }),
+    );
+    expect(assessment.reasons).toContain("Claude Code ended with `error`.");
+    expect(assessment.reasons.join("\n")).not.toContain("evil");
+  });
+
   it("flags a stopped run that checked nothing", () => {
     const assessment = assessRun(
       facts({}, { status: "stopped", racesChecked: 0 }),

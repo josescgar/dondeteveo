@@ -69,6 +69,15 @@ const statsOf = (result: Record<string, unknown>): RunStats => ({
   deferredByCaps: count(result.deferredByCaps),
 });
 
+/** Result subtypes of `claude -p --output-format json`; anything else is reported as `error`. */
+const KNOWN_SUBTYPES = new Set([
+  "success",
+  "error_max_turns",
+  "error_during_execution",
+  "error_max_budget_usd",
+  "error_max_structured_output_retries",
+]);
+
 export const assessRun = (facts: RunFacts): RunAssessment => {
   const reasons: string[] = [];
   const output = isRecord(facts.output) ? facts.output : null;
@@ -83,9 +92,13 @@ export const assessRun = (facts: RunFacts): RunAssessment => {
   if (!output) {
     reasons.push("Claude Code returned no readable output.");
   } else if (output.is_error === true || output.subtype !== "success") {
-    reasons.push(
-      `Claude Code ended with \`${typeof output.subtype === "string" ? output.subtype : "error"}\`.`,
-    );
+    const subtype =
+      typeof output.subtype === "string" &&
+      KNOWN_SUBTYPES.has(output.subtype) &&
+      output.subtype !== "success"
+        ? output.subtype
+        : "error";
+    reasons.push(`Claude Code ended with \`${subtype}\`.`);
   }
 
   const result =

@@ -32,7 +32,7 @@ From this repository:
 npm run scout:install
 ```
 
-This creates `~/.dondeteveo-scout` (a private clone, logs and run folders) and loads the launchd job `com.dondeteveo.scout-races`. Run it again after changing `scripts/scout/launcher.sh`, Node or the schedule; other changes to `scripts/scout/` apply at the next run once they are on `main`.
+This creates `~/.dondeteveo-scout` (a private clone, logs and run folders) and loads the launchd job `com.dondeteveo.scout-races`. The scripts that run outside the sandbox are copied from the checkout you run it in, so run it from an up-to-date `main`, and again whenever `scripts/scout/`, Node or the schedule changes. Changes to the skill apply at the next run once they are on `main`.
 
 ### Run
 
@@ -48,7 +48,7 @@ npm run scout:run
 # Options: --races a,b  --max-prs n  --max-issues n  --discovery on|dry-run|off  --dry-run
 ```
 
-To try a change to the scout scripts or skill before merging it, prefix the command with `SCOUT_REF=<branch>`.
+To try a change to the skill before merging it, prefix the command with `SCOUT_REF=<branch>`. To try a change to `scripts/scout/`, run `npm run scout:install` from that branch first (and again from `main` afterwards).
 
 Or start the installed job itself: `launchctl kickstart gui/$(id -u)/com.dondeteveo.scout-races`. A run takes a while (up to four hours at most) and uses your subscription's limits, so avoid starting one while you need Claude for other work.
 
@@ -58,10 +58,10 @@ Or start the installed job itself: `launchctl kickstart gui/$(id -u)/com.dondete
 npm run scout:status
 ```
 
-It shows whether the job is installed and its last exit code, the last run's health, counts, summary and estimated usage, open scout PRs, and any open "Scout run needs attention" issue.
+It shows whether the job is installed and its last exit code, where the installed scripts came from (with a warning when they differ from your checkout), the last run's health, counts, summary and estimated usage, open scout PRs, and any open "Scout run needs attention" issue.
 
 - A run that fails, opens nothing on a scheduled run, exceeds its caps or meets suspicious page content opens or comments on a **"Scout run needs attention"** issue and shows a macOS notification.
-- Logs: `~/.dondeteveo-scout/logs/<run>.log` (plus `launcher.log` and `launchd.log`); results: `~/.dondeteveo-scout/runs/<run>/` (`summary.txt`, `assessment.json`, `claude-output.json`). Both are kept for eight weeks.
+- Logs: `~/.dondeteveo-scout/logs/<run>.log` (plus `launcher.log` and `launchd.log`); results: `~/.dondeteveo-scout/reports/<run>/` (`summary.txt`, `assessment.json`, `claude-output.json`); the run's scratch files: `~/.dondeteveo-scout/runs/<run>/`. All are kept for eight weeks.
 
 ### Pause or remove
 

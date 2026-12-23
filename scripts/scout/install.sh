@@ -1,6 +1,7 @@
 #!/bin/bash
 # Installs the weekly scout-races run on this Mac (npm run scout:install).
-# Safe to run again: it rewrites the scout folder's config and reloads the job.
+# Safe to run again: it rewrites the scout folder's config, reinstalls the
+# scripts that run outside the sandbox from this checkout, and reloads the job.
 set -euo pipefail
 
 LABEL="com.dondeteveo.scout-races"
@@ -52,7 +53,18 @@ GIT_NAME="$(git config --global user.name || true)"
 GIT_EMAIL="$(git config --global user.email || true)"
 [[ -n "$GIT_NAME" && -n "$GIT_EMAIL" ]] || fail "set git config --global user.name and user.email first."
 
-mkdir -p "$SCOUT_HOME"/{bin,logs,runs,gh,xdg,npm-cache} "$HOME/Library/LaunchAgents"
+REPO_DIR="$(cd "$SCRIPT_DIR/../.." && pwd)"
+SOURCE_BRANCH="$(git -C "$REPO_DIR" rev-parse --abbrev-ref HEAD)"
+SOURCE_COMMIT="$(git -C "$REPO_DIR" rev-parse --short HEAD)"
+if [[ "$SOURCE_BRANCH" != "main" ]]; then
+  echo "scout:install: warning: installing the scout scripts from branch $SOURCE_BRANCH, not main." >&2
+fi
+if [[ -n "$(git -C "$REPO_DIR" status --porcelain -- scripts/scout)" ]]; then
+  echo "scout:install: warning: scripts/scout has uncommitted changes; installing them as they are." >&2
+  SOURCE_COMMIT="$SOURCE_COMMIT+changes"
+fi
+
+mkdir -p "$SCOUT_HOME"/{bin,logs,runs,reports,gh,xdg,npm-cache,npm-cache-trusted} "$HOME/Library/LaunchAgents"
 touch "$SCOUT_HOME/npmrc"
 
 cat >"$SCOUT_HOME/env" <<EOF
@@ -74,6 +86,20 @@ cat >"$SCOUT_HOME/gitconfig" <<EOF
 EOF
 
 install -m 0755 "$SCRIPT_DIR/launcher.sh" "$SCOUT_HOME/bin/scout-races"
+
+# The scripts that run outside the sandbox, and the sandbox settings. Copied
+# from this checkout only: runs never take them from the clone. Read-only, and
+# outside every folder the sandbox may write.
+CURRENT="$SCOUT_HOME/bin/current"
+if [[ -d "$CURRENT" ]]; then chmod -R u+w "$CURRENT"; fi
+rm -rf "$CURRENT"
+mkdir -p "$CURRENT"
+for file in run-scout.sh report.sh guard.ts check-run.ts settings.json result.schema.json; do
+  cp "$SCRIPT_DIR/$file" "$CURRENT/$file"
+done
+echo '{ "type": "module" }' >"$CURRENT/package.json"
+echo "$SOURCE_BRANCH $SOURCE_COMMIT $(date '+%Y-%m-%d %H:%M')" >"$CURRENT/SOURCE"
+chmod -R a-w "$CURRENT"
 
 cat >"$PLIST" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
@@ -115,6 +141,7 @@ launchctl bootstrap "gui/$(id -u)" "$PLIST"
 cat <<EOF
 Installed the weekly scout-races run: Mondays at $(printf '%02d:%02d' "$HOUR" "$MINUTE") local time.
   Scout folder: $SCOUT_HOME
+  Scripts from: $SOURCE_BRANCH $SOURCE_COMMIT (run npm run scout:install again after scripts/scout changes on main)
   Node:         $NODE_BIN
   Try it now:   npm run scout:run -- --dry-run --races <slug>
   Check it:     npm run scout:status
