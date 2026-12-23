@@ -81,7 +81,8 @@ The `scout-races` skill runs every week as a Claude Code [scheduled task](https:
 | Pause         | Turn the task off on its page                                                                          |
 
 - GitHub reads and writes go through `scripts/scout-github.ts`, because cloud sessions refuse the GraphQL API behind `gh pr` and `gh issue`. It has no merge, approve, close or delete command.
-- A task's history shows how the session ended, not whether the work was done. A run that stops early or reads nothing opens a `Scout run needs attention` issue. A run that cannot reach GitHub cannot do that, so a week with no watchlist PR and no issue also means something is wrong.
+- A task's history shows how the session ended, not whether the work was done. A run that stops early or reads nothing opens a `Scout run needs attention` issue. A run that hits a usage limit, crashes, or cannot install dependencies or reach GitHub leaves no issue. So a week in which no watchlist PR was opened or updated (its body gives the run date) also means something is wrong.
+- Cloud sessions cannot download files attached to GitHub issues. A route file for the scout goes on a branch named `route-files/<slug>-<year>` instead.
 
 Limits and risks: `docs/security-privacy.md`, "Automated Scout Agent".
 

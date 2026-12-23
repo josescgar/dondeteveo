@@ -123,6 +123,13 @@ export const pullEditProblem = (
   return null;
 };
 
+/** The label a person adds to approve a discovered race; a scout run never sets it. */
+const APPROVAL_LABEL = "status/ready";
+
+/** GitHub label names ignore case. */
+export const isAllowedLabel = (label: string): boolean =>
+  label.trim().toLowerCase() !== APPROVAL_LABEL;
+
 export const parseItemNumber = (value: string | undefined): number => {
   if (!value || !/^[1-9]\d*$/.test(value)) {
     throw new Error(`Expected a PR or issue number, got "${value ?? ""}"`);

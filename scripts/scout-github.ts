@@ -15,6 +15,7 @@ import { parseArgs } from "node:util";
 
 import {
   BASE_BRANCH,
+  isAllowedLabel,
   isScoutBranch,
   PAGE_SIZE,
   parseItemNumber,
@@ -184,11 +185,15 @@ const run = async (): Promise<string> => {
       );
     case "create-issue": {
       const title = required(values.title, "--title");
+      const labels = values.label ?? [];
+      if (!labels.every(isAllowedLabel)) {
+        throw new Error("only a person may approve a race with that label");
+      }
       return urlOf(
         api("/issues", "POST", {
           title,
           body: body(),
-          labels: values.label ?? [],
+          labels,
         }),
       );
     }

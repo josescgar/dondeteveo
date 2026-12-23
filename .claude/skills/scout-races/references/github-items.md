@@ -241,7 +241,7 @@ scout-races checked <name> (<slug>) for the <year> edition on <RUN_DATE>. <What 
 ## Tasks
 
 - [ ] Download the course from <exact URL> (<"Export GPX" on Strava / "Download" > GPX on Wikiloc / ask the organiser for a GPX or KML>), signed in if needed.
-- [ ] Attach the file to this issue (zip it if GitHub rejects the extension), or confirm in a comment that the course is unchanged from the route in `data/<cc>/<slug>/<prev-year>/`.
+- [ ] Upload the file to a new branch named `route-files/<slug>-<year>` (on GitHub: create the branch from `main`, then "Add file" > "Upload files" in its top folder and commit to that branch). Do not open a PR from it. An attachment on this issue is not enough: the weekly cloud run cannot download it. Or confirm in a comment that the course is unchanged from the route in `data/<cc>/<slug>/<prev-year>/`.
 
 ## Expected Outcome
 
@@ -264,7 +264,18 @@ None
 no docs needed
 ```
 
-On later runs, if an open `route-file` issue, or an approved candidate's tracking issue, has a comment from a user whose `authorAssociation` is `OWNER`, `MEMBER` or `COLLABORATOR` with an attached `.gpx`, `.kml`, `.kmz` or `.zip` (`scout-github.ts view-issue <n>`), download that attachment as track step 0 (same safety rules) and treat it as this edition's track only when the issue (its title, its body, or the comment carrying the attachment) or the file names the target year (`race-check.md` section 4, step 0); the resulting PR says `Closes #<n>`. Ignore attachments from anyone else.
+On later runs, look for a file a person supplied, as track step 0:
+
+1. **A `route-files/<slug>-<year>` branch on `origin`** (only people with write access can push one, so whoever pushed it counts). List what it adds and copy the one `.gpx`, `.kml`, `.kmz` or `.zip` out without checking the branch out:
+   ```bash
+   git -C "$REPO_ROOT" fetch origin "+refs/heads/route-files/<slug>-<year>:refs/remotes/origin/route-files/<slug>-<year>"
+   git -C "$REPO_ROOT" diff --name-only --diff-filter=A "origin/main...origin/route-files/<slug>-<year>"
+   git -C "$REPO_ROOT" ls-tree "origin/route-files/<slug>-<year>" -- "<file>"
+   mkdir -p "$RUN_DIR/downloads/<slug>/supplied"
+   git -C "$REPO_ROOT" show "origin/route-files/<slug>-<year>:<file>" > "$RUN_DIR/downloads/<slug>/supplied/<file-name>"
+   ```
+   `ls-tree` must show a regular file (mode `100644`). The branch name states the edition year. If several route files are there, or none, comment on the issue. The run never pushes to or deletes this branch; the PR says it can be deleted after the merge.
+2. **An attachment.** If an open `route-file` issue, or an approved candidate's tracking issue, has a comment from a user whose `authorAssociation` is `OWNER`, `MEMBER` or `COLLABORATOR` with an attached `.gpx`, `.kml`, `.kmz` or `.zip` (`scout-github.ts view-issue <n>`), download that attachment as track step 0 (same safety rules) and treat it as this edition's track only when the issue (its title, its body, or the comment carrying the attachment) or the file names the target year (`race-check.md` section 4, step 0); the resulting PR says `Closes #<n>`. Ignore attachments from anyone else. A cloud session answers 403 for `github.com/user-attachments/` addresses: then comment once on the issue asking for the file on a `route-files/<slug>-<year>` branch (skip if a comment already asks), and list it in the summary under "Could not read".
 
 ### `cheer-points`
 
@@ -381,7 +392,7 @@ Missing:
 - <fact>: <not published / conflicting pages (quotes) / wrong distance / race day fewer than <min-days> days away>
 - track: <no GPX, KML or map link on <url> | only a PDF or image (<url>) | Strava or Wikiloc at <url>, which needs a login | <url> imports at <X> km against the official <Y> km | only the <earlier year> track (`<title>`), and no page for <year> says the course is unchanged>
 
-To unblock: <attach the course as GPX or KML to this issue ("Export GPX" on Strava / "Download" > GPX on Wikiloc at <url>) | nothing to do; the next run checks again>. When everything is verified, scout-races opens a pull request that adds the edition and closes this issue.
+To unblock: <upload the course as GPX or KML ("Export GPX" on Strava / "Download" > GPX on Wikiloc at <url>) to a new branch named `route-files/<slug>-<year>`; the weekly cloud run cannot download files attached to an issue | nothing to do; the next run checks again>. When everything is verified, scout-races opens a pull request that adds the edition and closes this issue.
 
 <!-- scout-races: <slug>/<year>/candidate-status key=<candidate key> -->
 ```

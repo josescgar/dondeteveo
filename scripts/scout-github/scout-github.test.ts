@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  isAllowedLabel,
   isScoutBranch,
   parseItemNumber,
   pullEditProblem,
@@ -131,6 +132,12 @@ describe("write limits", () => {
     expect(
       pullEditProblem({ ...scout, headRepository: "someone/dondeteveo" }),
     ).not.toBeNull();
+  });
+
+  it("leaves the approval label to people", () => {
+    expect(isAllowedLabel("status/planned")).toBe(true);
+    expect(isAllowedLabel("status/ready")).toBe(false);
+    expect(isAllowedLabel("Status/Ready ")).toBe(false);
   });
 
   it("accepts only plain item numbers", () => {
