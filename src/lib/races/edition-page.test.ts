@@ -17,7 +17,7 @@ import {
 } from "./edition-page";
 import { localizeRaceEdition } from "./localized";
 import { getCheerPoints } from "./points";
-import { getProvisionalFacts } from "./provisional";
+import { getProvisionalFacts, type ProvisionalFact } from "./provisional";
 import type { RaceMeta, RacePointFeature } from "./schemas";
 
 const en = getDictionary("en").editionPage;
@@ -404,6 +404,30 @@ describe("edition SEO across the catalog", async () => {
           EDITION_DESCRIPTION_MAX_LENGTH,
         );
         expect(description.endsWith("…")).toBe(false);
+      });
+
+      // The scout confirms facts one by one, so every state must have a fit.
+      it(`${id} keeps a whole-sentence description whichever facts are provisional`, () => {
+        for (const facts of [
+          [],
+          ["route"],
+          ["startTime"],
+          ["route", "startTime"],
+        ] satisfies ProvisionalFact[][]) {
+          const text = buildEditionDescription(
+            {
+              meta: edition.meta,
+              cheerPointCount: cheerPoints.length,
+              provisionalFacts: facts,
+              locale,
+            },
+            strings,
+          );
+          expect(text, facts.join("+")).not.toMatch(/…$/);
+          expect(text.length, facts.join("+")).toBeGreaterThanOrEqual(
+            EDITION_DESCRIPTION_MIN_LENGTH,
+          );
+        }
       });
 
       it(`${id} never states a provisional fact unqualified`, () => {
