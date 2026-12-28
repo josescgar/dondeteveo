@@ -14,7 +14,7 @@
     "type": "strava-route",
     "url": "https://www.strava.com/routes/3314658373496892858",
     "loginRequired": true,
-    "checkedOn": "2026-11-27",
+    "checkedOn": "2026-12-28",
     "notes": "Strava route by RPM SPORTS linked from the official course page; imported for the 2027 edition. Strava requires a signed-in account to export a route as GPX."
   },
   "nextEdition": {
@@ -22,23 +22,23 @@
     "date": {
       "value": "2027-02-14",
       "sourceUrl": "https://www.mitjamarato.barcelona/en/i-am-a-runner/regulation/",
-      "checkedOn": "2026-11-27"
+      "checkedOn": "2026-12-28"
     },
     "startTime": {
       "value": "08:30",
-      "sourceUrl": "https://www.mitjamarato.barcelona/soc-corredor-a/recorregut/",
-      "checkedOn": "2026-08-07"
+      "sourceUrl": "https://www.mitjamarato.barcelona/en/i-am-a-runner/regulation/",
+      "checkedOn": "2026-12-28"
     },
     "waves": {
       "value": null,
       "sourceUrl": "https://www.mitjamarato.barcelona/en/i-am-a-runner/regulation/",
-      "checkedOn": "2026-11-27"
+      "checkedOn": "2026-12-28"
     },
     "routeConfirmed": {
       "value": null,
       "sourceUrl": "https://www.mitjamarato.barcelona/soc-corredor-a/recorregut/",
-      "checkedOn": "2026-11-27"
+      "checkedOn": "2026-12-28"
     }
   },
-  "notes": "On 2026-11-27 the course page still linked the same Strava route the 2027 route was imported from, plus an undated PDF map; whether it is the 2027 course could not be read."
+  "notes": "On 2026-12-28 the course page still linked the Strava route the 2027 route was imported from (also as a GPX button, which leads to the Strava login page), plus an undated PDF map; whether it is the 2027 course could not be read. The 2027 regulations give an 08:30 start and a separate wheelchair start at 08:25."
 }

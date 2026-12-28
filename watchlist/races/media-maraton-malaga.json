@@ -14,7 +14,7 @@
     "type": "manual-trace",
     "url": "https://www.mediamaratonmalaga.com/mlg-reglamento",
     "loginRequired": false,
-    "checkedOn": "2026-11-29",
+    "checkedOn": "2026-12-28",
     "notes": "No official track is published: the course page links only a PDF map labelled 2025 and a 2026 map image (no GPX, KML or map data). The 2027 route is a manual trace of the official 2027 street list in the regulations, routed over OpenStreetMap and fitted to the course line on the official 2025 and 2026 maps; it measures 21.694 km (+2.83%). The line matches the drawn official course but measures 0.597 km more than the official distance; the km markers on the official 2026 map are schematic and cannot place that surplus, so distances after km 4 are approximate. Replace the trace with the organiser's GPX/KML or the RFEA measurement report when either appears. Third-party traces seen: plotaroute (used for 2026, 21.810 km) and a Finishers GPS recording of 2025-03-20 (20.912 km, skips part of the loop); neither is official."
   },
   "nextEdition": {
@@ -22,27 +22,39 @@
     "date": {
       "value": "2027-03-07",
       "sourceUrl": "https://www.mediamaratonmalaga.com/mlg-reglamento",
-      "checkedOn": "2026-11-29"
+      "checkedOn": "2026-12-28"
     },
     "startTime": {
       "value": "08:15",
       "sourceUrl": "https://www.mediamaratonmalaga.com/mlg-reglamento",
-      "checkedOn": "2026-11-29"
+      "checkedOn": "2026-12-28"
     },
     "waves": {
       "value": [
-        { "label": "Wave 1 (sub 1:30)", "startTime": "08:15" },
-        { "label": "Wave 2 (sub 1:45)", "startTime": "08:20" },
-        { "label": "Wave 3 (1:46–2:00)", "startTime": "08:27" },
-        { "label": "Wave 4 (2:00+)", "startTime": "08:35" }
+        {
+          "label": "Wave 1 (sub 1:30)",
+          "startTime": "08:15"
+        },
+        {
+          "label": "Wave 2 (sub 1:45)",
+          "startTime": "08:20"
+        },
+        {
+          "label": "Wave 3 (1:46–2:00)",
+          "startTime": "08:27"
+        },
+        {
+          "label": "Wave 4 (2:00+)",
+          "startTime": "08:35"
+        }
       ],
       "sourceUrl": "https://www.mediamaratonmalaga.com/mlg-reglamento",
-      "checkedOn": "2026-11-29"
+      "checkedOn": "2026-12-28"
     },
     "routeConfirmed": {
       "value": false,
       "sourceUrl": "https://www.mediamaratonmalaga.com/mlg-recorrido",
-      "checkedOn": "2026-11-29"
+      "checkedOn": "2026-12-28"
     }
   },
   "notes": "The 2027 edition uses a manual trace (#155) because no official track exists; its length is 0.597 km over the official distance and the edition's specialNote says distances after km 4 are approximate (the route is not flagged provisional, since it is not carried over). Keep looking for an official 2027 GPX/KML or the RFEA measurement report and import it with npm run data:import when found; then drop the trace sentences from specialNote in meta.json and localizations.json. The regulations publish the four 2027 wave times after \"El TotalEnergies Medio Maratón de Málaga 2027 tiene previsto realizar la salida en tandas\"; the waves page is https://www.mediamaratonmalaga.com/mlg-cajones-de-salida-oleadas-y-liebres."

@@ -14,20 +14,20 @@
     "type": "official-gpx",
     "url": "https://rocknrollmadridrun.com/",
     "loginRequired": null,
-    "checkedOn": "2026-03-16",
+    "checkedOn": "2026-12-28",
     "notes": "Official GPX file (zrnrrsm-10k-2026.gpx) downloaded from the race website; the exact file URL was not recorded."
   },
   "nextEdition": {
     "year": 2027,
     "date": {
       "value": null,
-      "sourceUrl": "https://rocknrollmadridrun.com/reglamento/",
-      "checkedOn": "2026-11-27"
+      "sourceUrl": "https://rocknrollmadridrun.com/comunicado-oficial-10k/",
+      "checkedOn": "2026-12-28"
     },
     "startTime": {
       "value": null,
       "sourceUrl": "https://rocknrollmadridrun.com/",
-      "checkedOn": "2026-11-27"
+      "checkedOn": "2026-12-28"
     },
     "waves": {
       "value": null,
@@ -40,5 +40,5 @@
       "checkedOn": null
     }
   },
-  "notes": "On 2026-11-27 the 2027 regulations covered only the marathon and the half marathon (both on 25 April 2027); no 2027 10K date was published. The course page's 10K GPX link (rnrrsm-2023-10km.gpx) returned HTTP 404."
+  "notes": "The 10K is discontinued: an official statement (https://rocknrollmadridrun.com/comunicado-oficial-10k/, read on 2026-12-28) says \"A partir de la edición de 2027, el Zurich Rock ‘n’ Roll Running Series Madrid contará únicamente con dos distancias: Maratón y Medio Maratón.\" No 2027 10K will be held; a person may want to stop watching this race."
 }

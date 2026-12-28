@@ -14,7 +14,7 @@
     "type": "wikiloc",
     "url": "https://loc.wiki/t/293700127?wa=sc",
     "loginRequired": true,
-    "checkedOn": "2026-11-27",
+    "checkedOn": "2026-12-28",
     "notes": "Wikiloc short link labelled \"Road 42K\" on the official course page on 2026-11-27 (it replaced the \"GENERALI Maratón Málaga 2025\" Wikiloc trail). Which edition it is for could not be read; Wikiloc requires a signed-in account to download a track."
   },
   "nextEdition": {
@@ -22,7 +22,7 @@
     "date": {
       "value": null,
       "sourceUrl": "https://www.generalimaratonmalaga.com/marathon-malaga-en/",
-      "checkedOn": "2026-11-27"
+      "checkedOn": "2026-12-28"
     },
     "startTime": {
       "value": null,
@@ -40,5 +40,5 @@
       "checkedOn": null
     }
   },
-  "notes": "On 2026-11-27 the official site said registration for 2027 was coming soon and gave no 2027 date."
+  "notes": "On 2026-12-28 the official site said registration for 2027 was coming soon and gave no 2027 date."
 }

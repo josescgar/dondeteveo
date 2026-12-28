@@ -7,38 +7,38 @@
   "catalogStatus": "in-catalog",
   "trackingIssue": null,
   "usualMonth": 4,
-  "officialWebsiteUrl": "https://ibizamarathon.es/en/",
-  "coursePageUrl": "https://ibizamarathon.es/en/12k-2/",
-  "regulationsUrl": null,
+  "officialWebsiteUrl": "https://ibizamarathon.com/en/home/",
+  "coursePageUrl": "https://ibizamarathon.com/en/12k-2/",
+  "regulationsUrl": "https://ibizamarathon.com/en/12k-regulations/",
   "trackSource": {
     "type": "official-gpx",
     "url": "https://docs.google.com/uc?export=download&id=1FLdKzOxCof7Oaj9pY29aJNvqO1ICIomQ",
     "loginRequired": false,
-    "checkedOn": "2026-11-27",
-    "notes": "GPX \"Eivissa 12K 2026\" linked as \"Download track GPX\" on the 12K page on 2026-11-27. It is labelled 2026 (an earlier track): it measures 12.251 km against 12.235 km for the carried route, and the existing points fit it. The KMZ linked next to it (line \"12K IBIZA MARATHON\") names no year."
+    "checkedOn": "2026-12-28",
+    "notes": "GPX \"Eivissa 12K 2026\" linked as \"Download track GPX\" on the 12K page, rechecked on 2026-12-28. It is labelled 2026 (an earlier track): it measures 12.251 km against 12.235 km for the carried route, and the existing points fit it, but it leaves our route between km 10.2 and 10.8 (up to 203 m apart), and nothing shows which of the two is newer; see issue #196. The KMZ linked next to it names no year."
   },
   "nextEdition": {
     "year": 2027,
     "date": {
       "value": "2027-04-10",
-      "sourceUrl": "https://ibizamarathon.es/en/12k-regulations/",
-      "checkedOn": "2026-11-27"
+      "sourceUrl": "https://ibizamarathon.com/en/12k-regulations/",
+      "checkedOn": "2026-12-28"
     },
     "startTime": {
-      "value": null,
-      "sourceUrl": "https://ibizamarathon.es/en/12k-regulations/",
-      "checkedOn": "2026-11-27"
+      "value": "16:00",
+      "sourceUrl": "https://ibizamarathon.com/en/12k-regulations/",
+      "checkedOn": "2026-12-28"
     },
     "waves": {
       "value": null,
-      "sourceUrl": "https://ibizamarathon.es/en/12k-regulations/",
-      "checkedOn": "2026-11-27"
+      "sourceUrl": "https://ibizamarathon.com/en/12k-regulations/",
+      "checkedOn": "2026-12-28"
     },
     "routeConfirmed": {
       "value": false,
-      "sourceUrl": "https://ibizamarathon.es/en/12k-2/",
-      "checkedOn": "2026-11-27"
+      "sourceUrl": "https://ibizamarathon.com/en/12k-2/",
+      "checkedOn": "2026-12-28"
     }
   },
-  "notes": "On 2026-11-27 the 12K regulations page (https://ibizamarathon.es/en/12k-regulations/) named the 2027 edition and gave a provisional 4:00 p.m. start in a sentence without the year, while the 12K page said \"Time: Soon.\", so the start time was left unknown."
+  "notes": "The website moved: https://ibizamarathon.es/en/ redirects to https://ibizamarathon.com/en/home/, whose menus link the 12K pages on ibizamarathon.com. On 2026-12-28 the 2027 regulations gave a 4:00 p.m. start for April 10, 2027, marked \"provisional schedule, to be confirmed well in advance\", so the catalog keeps it provisional; the 12K page still said \"Time: Soon.\"."
 }

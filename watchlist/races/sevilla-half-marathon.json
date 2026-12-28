@@ -14,48 +14,31 @@
     "type": "none",
     "url": null,
     "loginRequired": null,
-    "checkedOn": "2026-11-27",
-    "notes": "The course page has no route content or file links in its HTML; the regulations describe the homologated 21.097 km circuit (start and finish on Paseo de las Delicias) but link no route file."
+    "checkedOn": "2026-12-28",
+    "notes": "The course page shows the 13 December 2026 course as an image (mms26-circuito-13-dic-639317163707769762.webp) and a street list; it links no GPX, KML or map export."
   },
   "nextEdition": {
-    "year": 2026,
+    "year": 2027,
     "date": {
-      "value": "2026-12-13",
-      "sourceUrl": "https://www.mediomaratondesevilla.es/mms-reglamento",
-      "checkedOn": "2026-11-27"
+      "value": null,
+      "sourceUrl": "https://www.mediomaratondesevilla.es/",
+      "checkedOn": "2026-12-28"
     },
     "startTime": {
-      "value": "09:00",
+      "value": null,
       "sourceUrl": "https://www.mediomaratondesevilla.es/mms-reglamento",
-      "checkedOn": "2026-11-27"
+      "checkedOn": "2026-12-28"
     },
     "waves": {
-      "value": [
-        {
-          "label": "Wheelchair, Elite box and Box 1",
-          "startTime": "09:00"
-        },
-        {
-          "label": "Boxes 2 and 3",
-          "startTime": "09:05"
-        },
-        {
-          "label": "Boxes 4 and 5",
-          "startTime": "09:10"
-        },
-        {
-          "label": "Box 6",
-          "startTime": "09:15"
-        }
-      ],
+      "value": null,
       "sourceUrl": "https://www.mediomaratondesevilla.es/mms-reglamento",
-      "checkedOn": "2026-11-27"
+      "checkedOn": "2026-12-28"
     },
     "routeConfirmed": {
-      "value": null,
+      "value": false,
       "sourceUrl": "https://www.mediomaratondesevilla.es/mms-circuito",
-      "checkedOn": "2026-11-27"
+      "checkedOn": "2026-12-28"
     }
   },
-  "notes": "Issue #104 links edpmediomaratonsevilla.es, which did not resolve (DNS failure) on 2026-11-27; the working official site is www.mediomaratondesevilla.es. The 2026 (32nd) edition was moved to Sunday 13 December 2026, per the homepage, so usualMonth is left unknown. Box time targets are to be announced once total entries are known."
+  "notes": "Issue #104 links edpmediomaratonsevilla.es, which did not resolve (DNS failure) on 2026-11-27; the working official site is www.mediomaratondesevilla.es. The 2026 (32nd) edition was held on 13 December 2026. On 2026-12-28 the site still described 2026 and gave no 2027 date. An earlier news post said the race would move to late November from then on, so usualMonth is left unknown."
 }
