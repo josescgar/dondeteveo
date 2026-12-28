@@ -14,31 +14,31 @@
     "type": "official-gpx",
     "url": "https://ibizamarathon.com/maraton/",
     "loginRequired": false,
-    "checkedOn": "2026-12-23",
-    "notes": "On 2026-12-23 the Spanish marathon page linked a GPX titled \"Eivissa mrth (v1)\" (https://docs.google.com/uc?export=download&id=1xk7tMExbM0FUR7WyFX3n0lbPxHyrbgs2) with no year, beside map files labelled 2026, so it counts as an earlier track. It measures 42.224 km and leaves our route near km 6 and km 40.5; nothing shows which is newer, see issue #188. The GPX on the English page returned HTTP 404 and the KMZ link returned an HTML page instead of a file. The 2026 route came from an official KML whose URL was not recorded."
+    "checkedOn": "2026-12-28",
+    "notes": "On 2026-12-23 and again on 2026-12-28 the Spanish marathon page linked a GPX titled \"Eivissa mrth (v1)\" (https://docs.google.com/uc?export=download&id=1xk7tMExbM0FUR7WyFX3n0lbPxHyrbgs2) with no year, beside map files labelled 2026, so it counts as an earlier track. It measures 42.224 km and leaves our route near km 6 and km 40.5; nothing shows which is newer, see issue #188. The GPX on the English page returned HTTP 404 and the KMZ link returned an HTML page instead of a file. The 2026 route came from an official KML whose URL was not recorded."
   },
   "nextEdition": {
     "year": 2027,
     "date": {
       "value": "2027-04-10",
       "sourceUrl": "https://ibizamarathon.com/en/marathon-regulations/",
-      "checkedOn": "2026-12-23"
+      "checkedOn": "2026-12-28"
     },
     "startTime": {
       "value": "15:45",
       "sourceUrl": "https://ibizamarathon.com/en/marathon-regulations/",
-      "checkedOn": "2026-12-23"
+      "checkedOn": "2026-12-28"
     },
     "waves": {
       "value": null,
       "sourceUrl": "https://ibizamarathon.com/en/marathon-regulations/",
-      "checkedOn": "2026-12-23"
+      "checkedOn": "2026-12-28"
     },
     "routeConfirmed": {
       "value": false,
       "sourceUrl": "https://ibizamarathon.com/en/marathon/",
-      "checkedOn": "2026-12-23"
+      "checkedOn": "2026-12-28"
     }
   },
-  "notes": "The website moved: on 2026-12-23 https://ibizamarathon.es/en/ redirected to https://ibizamarathon.com/en/home/, and the regulations name `www.ibizamarathon.com` as the official website. regulationsUrl found via the \"Regulation\" link on https://ibizamarathon.com/en/marathon/. On 2026-12-23 the 2027 regulations gave a 3:45 p.m. start for April 10, 2027, while the marathon page still said \"Time: Soon.\". The catalog edition still marks the 15:45 start as provisional: the update prepared on 2026-12-23 failed test:unit because the Spanish page description no longer fits its length limits once only the route is provisional, which needs an app code or wording change."
+  "notes": "The website moved: on 2026-12-23 https://ibizamarathon.es/en/ redirected to https://ibizamarathon.com/en/home/, and the regulations name `www.ibizamarathon.com` as the official website. regulationsUrl found via the \"Regulation\" link on https://ibizamarathon.com/en/marathon/. On 2026-12-28 the 2027 regulations gave a 3:45 p.m. start for April 10, 2027 in English and Spanish, while the marathon page still said \"Time: Soon.\"."
 }
