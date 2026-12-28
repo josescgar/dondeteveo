@@ -117,8 +117,13 @@ jobs:
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:
+          # One name per attempt: a re-run keeps the earlier attempt's artifact,
+          # and deploy-pages refuses to pick between two with the same name.
+          name: github-pages-${{ github.run_attempt }}
           path: dist
 
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
