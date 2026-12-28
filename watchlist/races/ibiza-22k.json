@@ -7,38 +7,38 @@
   "catalogStatus": "in-catalog",
   "trackingIssue": null,
   "usualMonth": 4,
-  "officialWebsiteUrl": "https://ibizamarathon.es/en/",
-  "coursePageUrl": "https://ibizamarathon.es/en/22k-2/",
-  "regulationsUrl": null,
+  "officialWebsiteUrl": "https://ibizamarathon.com/en/home/",
+  "coursePageUrl": "https://ibizamarathon.com/en/22k-2/",
+  "regulationsUrl": "https://ibizamarathon.com/en/22k-regulations/",
   "trackSource": {
     "type": "official-gpx",
     "url": "https://docs.google.com/uc?export=download&id=1x-W0ZZL4ghVyMUNy3CZ6uJvyItLF0Rc9",
     "loginRequired": false,
-    "checkedOn": "2026-11-27",
-    "notes": "GPX \"IBIZA 22K 2026\" linked as \"Download track GPX\" on the 22K page on 2026-11-27. It is labelled 2026 (an earlier track): it measures 22.157 km against 22.184 km for the carried route, and the existing points fit it. The KMZ linked next to it (line \"22K IBIZA MARATHON\") names no year."
+    "checkedOn": "2026-12-28",
+    "notes": "GPX \"IBIZA 22K 2026\" linked as \"Download track GPX\" on the 22K page, rechecked on 2026-12-28. It is labelled 2026 (an earlier track): it measures 22.157 km against 22.184 km for the carried route, and the existing points fit it, but it leaves our route between km 20.1 and 20.7 (up to 204 m apart), and nothing shows which of the two is newer; see issue #195. The KMZ linked next to it names no year."
   },
   "nextEdition": {
     "year": 2027,
     "date": {
       "value": "2027-04-10",
-      "sourceUrl": "https://ibizamarathon.es/en/22k-regulations/",
-      "checkedOn": "2026-11-27"
+      "sourceUrl": "https://ibizamarathon.com/en/22k-regulations/",
+      "checkedOn": "2026-12-28"
     },
     "startTime": {
-      "value": null,
-      "sourceUrl": "https://ibizamarathon.es/en/22k-regulations/",
-      "checkedOn": "2026-11-27"
+      "value": "17:15",
+      "sourceUrl": "https://ibizamarathon.com/en/22k-regulations/",
+      "checkedOn": "2026-12-28"
     },
     "waves": {
       "value": null,
-      "sourceUrl": "https://ibizamarathon.es/en/22k-regulations/",
-      "checkedOn": "2026-11-27"
+      "sourceUrl": "https://ibizamarathon.com/en/22k-regulations/",
+      "checkedOn": "2026-12-28"
     },
     "routeConfirmed": {
       "value": false,
-      "sourceUrl": "https://ibizamarathon.es/en/22k-2/",
-      "checkedOn": "2026-11-27"
+      "sourceUrl": "https://ibizamarathon.com/en/22k-2/",
+      "checkedOn": "2026-12-28"
     }
   },
-  "notes": "On 2026-11-27 the 22K regulations page (https://ibizamarathon.es/en/22k-regulations/) named the 2027 edition and gave a 5:15 p.m. start in a sentence without the year, while the 22K page said \"Time: Soon.\", so the start time was left unknown."
+  "notes": "The website moved: https://ibizamarathon.es/en/ redirects to https://ibizamarathon.com/en/home/, whose menus link the 22K pages on ibizamarathon.com. On 2026-12-28 the 2027 regulations gave a 5:15 p.m. start for April 10, 2027 in English and Spanish, while the 22K page still said \"Time: Soon.\". No start waves were published."
 }
