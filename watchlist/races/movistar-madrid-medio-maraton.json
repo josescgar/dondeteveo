@@ -14,7 +14,7 @@
     "type": "official-gpx",
     "url": "https://deporticket.blob.core.windows.net/awebs/movistar-madrid-medio-maraton/movistar-mmm25-638790904617714249.gpx",
     "loginRequired": false,
-    "checkedOn": "2026-11-27",
+    "checkedOn": "2026-12-28",
     "notes": "GPX \"Movistar MMM25\" (track \"MMMM2025  ACTUALIZADA paso Centro\") linked as \"Track del recorrido (.GPX)\" on the official course page on 2026-11-27. It is the 2025 track (an earlier one): it measures 21.447 km, the same as the route carried into the 2027 edition, and the existing points fit it."
   },
   "nextEdition": {
@@ -22,23 +22,23 @@
     "date": {
       "value": "2027-04-04",
       "sourceUrl": "https://www.mediomaratonmadrid.es/mm4-reglamento",
-      "checkedOn": "2026-11-27"
+      "checkedOn": "2026-12-28"
     },
     "startTime": {
-      "value": "09:15",
+      "value": "09:00",
       "sourceUrl": "https://www.mediomaratonmadrid.es/mm4-reglamento",
-      "checkedOn": "2026-11-27"
+      "checkedOn": "2026-12-28"
     },
     "waves": {
       "value": null,
-      "sourceUrl": "https://www.mediomaratonmadrid.es/mm4-cajones-de-salida",
-      "checkedOn": "2026-11-27"
+      "sourceUrl": "https://www.mediomaratonmadrid.es/mm4-preguntas-frecuentes",
+      "checkedOn": "2026-12-28"
     },
     "routeConfirmed": {
-      "value": false,
+      "value": true,
       "sourceUrl": "https://www.mediomaratonmadrid.es/mm4-recorrido",
-      "checkedOn": "2026-11-27"
+      "checkedOn": "2026-12-28"
     }
   },
-  "notes": "The 2026 edition was in March; the announced 2027 date is in April. On 2026-11-27 the 2027 regulations also gave a 9:10 wheelchair start, in a sentence that does not name the edition; wave times were not published."
+  "notes": "The 2026 edition was in March; the 2027 date is in April. On 2026-12-28 the 2027 regulations, homepage and FAQ gave a 9:00 general start (9:15 on 2026-11-27) and the regulations a 9:10 wheelchair start. The FAQ (https://www.mediomaratonmadrid.es/mm4-preguntas-frecuentes) lists four waves at 09:00, 09:10, 09:20 and 09:30 but calls the times approximate, so waves stay unknown. The course page now shows a 2027 course image (plano-recorrido-mmmm27-639305240717398850.webp) beside the 2025 GPX, so the 2027 course is published but has no file to import. The FAQ puts the start on Paseo de la Castellana near Hotel Villa Magna, the regulations on Paseo de Recoletos. The file is asked for in #194."
 }
