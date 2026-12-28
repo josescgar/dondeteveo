@@ -1,0 +1,6 @@
+{
+  "routeSourceType": "gpx-import",
+  "officialSourceName": "Zurich Rock 'n' Roll Running Series Madrid official website",
+  "officialSourceUrl": "https://rocknrollmadridrun.com/",
+  "notes": "Route and points carried over unchanged from the 2026 edition and not yet confirmed against the 2027 course, so the route is marked provisional in meta.json. Start time 08:45 carried over from 2026 and marked provisional. Previous edition notes: Route imported from official GPX file (zrnrrsm-21k-2026.gpx) downloaded from the race website. Checked 2026-12-28 by scout-races: date 2027-04-25 per https://rocknrollmadridrun.com/reglamento/: \"organizan el Zurich Rock´n´Roll Running Series Madrid distancia Medio Maratón, que se celebrará en la ciudad de Madrid el próximo 25 de abril de 2027.\". Checked 2026-12-28: startTime left unknown because the regulations say the first wave time is still to be decided (\"siendo la hora de salida de la primera oleada las *por determinar.\") (https://rocknrollmadridrun.com/reglamento/). A 2027 course is published only as a PDF (https://rocknrollmadridrun.com/wp-content/uploads/2026/05/recorrido_madrid_maraton_3D_2027.pdf) and was not imported yet; see #197."
+}
