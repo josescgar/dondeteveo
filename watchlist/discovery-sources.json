@@ -25,7 +25,7 @@
       "countryCode": "es",
       "coverage": "Calendar of races in Spain plus some Latin American countries: marathons, half marathons, 10K, popular races and trail.",
       "howToRead": "Use the Maratones, Medias maratón and 10K tabs and the province filter (Spain only). Each card shows name, distance, date and city; \"Fecha por confirmar\" means the date is not set yet. No month filter.",
-      "verifiedOn": "2026-11-27"
+      "verifiedOn": "2026-12-28"
     },
     {
       "id": "hdsports-spain",
@@ -34,7 +34,7 @@
       "countryCode": "es",
       "coverage": "Date-ordered list of running races in Spain (with some triathlon and cycling), from short races to marathons and ultras. Each entry shows the current and next year dates.",
       "howToRead": "The page is a summary of about 50 entries that links to a full calendar. Each date carries a check mark or a question mark; treat a question mark as unconfirmed. Race names link to HDsports pages, not official sites.",
-      "verifiedOn": "2026-11-27"
+      "verifiedOn": "2026-12-28"
     },
     {
       "id": "carreraspopulares",
@@ -43,7 +43,7 @@
       "countryCode": "es",
       "coverage": "National calendar of popular running races in Spain, with a marathon-only section.",
       "howToRead": "The homepage lists races by date under month headings with town and province; \"Busca tu carrera\" lists the next 30 days across Spain. Distances are not shown in the list. The /calendario path returned HTTP 403 to a scripted request, so start from the homepage.",
-      "verifiedOn": "2026-11-27"
+      "verifiedOn": "2026-12-28"
     },
     {
       "id": "sportmaniacs",
@@ -61,7 +61,7 @@
       "countryCode": "es",
       "coverage": "Tourism board calendar of road races in Valencia city for the current season, with date, time window and start location.",
       "howToRead": "Short list for one city only; use it to catch Valencia 10K and 15K races that national listings miss.",
-      "verifiedOn": "2026-11-27"
+      "verifiedOn": "2026-12-28"
     }
   ]
 }

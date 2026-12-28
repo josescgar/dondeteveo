@@ -22,17 +22,17 @@
     "date": {
       "value": "2027-02-21",
       "sourceUrl": "https://www.zurichmaratonsevilla.es/en/zms-regulations",
-      "checkedOn": "2026-11-27"
+      "checkedOn": "2026-12-28"
     },
     "startTime": {
       "value": "08:30",
       "sourceUrl": "https://www.zurichmaratonsevilla.es/en/zms-regulations",
-      "checkedOn": "2026-11-27"
+      "checkedOn": "2026-12-28"
     },
     "waves": {
       "value": null,
       "sourceUrl": "https://www.zurichmaratonsevilla.es/en/zms-start-corrals-waves-and-pacers",
-      "checkedOn": "2026-11-27"
+      "checkedOn": "2026-12-28"
     },
     "routeConfirmed": {
       "value": true,
@@ -40,5 +40,5 @@
       "checkedOn": "2026-08-03"
     }
   },
-  "notes": "On 2026-11-27 the start corrals page said the 2027 wave start times will be announced soon; only the 08:29 wheelchair start is published."
+  "notes": "On 2026-12-28 the start corrals page said the 2027 wave start times will be announced soon; only the 08:29 wheelchair start is published."
 }

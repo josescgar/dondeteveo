@@ -14,7 +14,7 @@
     "type": "google-my-maps",
     "url": "https://www.google.com/maps/d/u/0/edit?mid=1nwo3MO94wSrQ55ApPaJVnFEWAf2YygA&usp=sharing",
     "loginRequired": false,
-    "checkedOn": "2026-11-27",
+    "checkedOn": "2026-12-28",
     "notes": "The official course page links a public Google My Maps map titled \"Circuito Homologado Media Maratón Mérida 2027\" (this edition), plus a KMZ \"Circuito Homologado Media Maratón Mérida 2026\" and a 2026 Wikiloc trail. The 2027 map, exported as KML on 2026-11-27 (21.195 km, +0.46%), is the source of the 2027 edition's route, imported fresh with generated splits because the earlier points did not fit it."
   },
   "nextEdition": {
@@ -22,22 +22,22 @@
     "date": {
       "value": "2027-04-10",
       "sourceUrl": "https://www.mediamaratonmerida.com/",
-      "checkedOn": "2026-11-27"
+      "checkedOn": "2026-12-28"
     },
     "startTime": {
       "value": "19:00",
       "sourceUrl": "https://www.mediamaratonmerida.com/",
-      "checkedOn": "2026-11-27"
+      "checkedOn": "2026-12-28"
     },
     "waves": {
       "value": null,
       "sourceUrl": "https://www.mediamaratonmerida.com/mer-reglamento",
-      "checkedOn": "2026-11-27"
+      "checkedOn": "2026-12-28"
     },
     "routeConfirmed": {
       "value": true,
       "sourceUrl": "https://www.mediamaratonmerida.com/mer-recorridos",
-      "checkedOn": "2026-11-27"
+      "checkedOn": "2026-12-28"
     }
   },
   "notes": "On 2026-11-27 the 2027 date, start time and the 2027 course map were published. The 2027 edition uses the organiser's 2027 map with generated splits; cheer points and location-specific wording are tracked in #151."
