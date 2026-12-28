@@ -5,7 +5,7 @@
       "type": "Feature",
       "properties": {
         "id": "start",
-        "label": "Start",
+        "label": "Start - Paseo de la Alameda",
         "kind": "split",
         "distanceKm": 0
       },
@@ -17,8 +17,34 @@
     {
       "type": "Feature",
       "properties": {
+        "id": "cheer-plaza-zaragoza-1",
+        "label": "Cheer point - Plaza de Zaragoza (first pass)",
+        "kind": "cheer-point",
+        "distanceKm": 0.5
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-0.361165, 39.468221]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "cheer-plaza-marato",
+        "label": "Cheer point - Plaça de la Marató (City of Arts and Sciences)",
+        "kind": "cheer-point",
+        "distanceKm": 4.0
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-0.35587, 39.456703]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
         "id": "km-5",
-        "label": "5K split",
+        "label": "5K split - Avenida de Jacinto Benavente",
         "kind": "split",
         "distanceKm": 5
       },
@@ -30,8 +56,60 @@
     {
       "type": "Feature",
       "properties": {
+        "id": "cheer-plaza-america",
+        "label": "Cheer point - Plaza de América",
+        "kind": "cheer-point",
+        "distanceKm": 5.5
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-0.363743, 39.468443]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "cheer-plaza-tetuan",
+        "label": "Cheer point - Plaza de Tetuán",
+        "kind": "cheer-point",
+        "distanceKm": 6.5
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-0.370087, 39.475968]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "cheer-mestalla",
+        "label": "Cheer point - Avenida de Aragón (Mestalla stadium)",
+        "kind": "cheer-point",
+        "distanceKm": 8.9
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-0.356871, 39.474497]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "cheer-plaza-zaragoza-2",
+        "label": "Cheer point - Plaza de Zaragoza (second pass)",
+        "kind": "cheer-point",
+        "distanceKm": 9.6
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-0.360753, 39.46928]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
         "id": "finish",
-        "label": "Finish",
+        "label": "Finish - Paseo de la Alameda",
         "kind": "split",
         "distanceKm": 10
       },

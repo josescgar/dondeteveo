@@ -3,8 +3,8 @@
     "meta": {
       "name": "10K Valencia Ibercaja by Kiprun",
       "city": "Valencia",
-      "summary": "Una carrera de 10 km por las calles de Valencia.",
-      "heroNote": "Todavía no hay puntos para animar en este recorrido. Usa el mapa y los tiempos de paso previstos para elegir dónde verlo."
+      "summary": "Anima en la Plaza de Zaragoza (km 0,5 y 9,6), la Plaça de la Marató junto a la Ciudad de las Artes y las Ciencias (km 4), la Plaza de América (km 5,5), la Plaza de Tetuán (km 6,5) y Mestalla (km 8,9). La salida y la meta están en el Paseo de la Alameda.",
+      "heroNote": "Quédate junto al Puente de Aragón para ver a tu corredor tres veces: en la Plaza de Zaragoza en el km 0,5, en la Plaza de América, al otro lado del puente, en el km 5,5, y de nuevo en la Plaza de Zaragoza en el km 9,6, a 400 m de la meta. La parada de metro más cercana a la salida y la meta es Alameda (líneas 3 y 5)."
     },
     "waveLabels": [
       "Élite femenina",
@@ -26,9 +26,15 @@
       "Oleada 14 (60:00 o más)"
     ],
     "pointLabels": {
-      "start": "Salida",
-      "km-5": "Punto 5K",
-      "finish": "Meta"
+      "start": "Salida - Paseo de la Alameda",
+      "cheer-plaza-zaragoza-1": "Punto para animar - Plaza de Zaragoza (primer paso)",
+      "cheer-plaza-marato": "Punto para animar - Plaça de la Marató (Ciudad de las Artes y las Ciencias)",
+      "km-5": "Punto 5K - Avenida de Jacinto Benavente",
+      "cheer-plaza-america": "Punto para animar - Plaza de América",
+      "cheer-plaza-tetuan": "Punto para animar - Plaza de Tetuán",
+      "cheer-mestalla": "Punto para animar - Avenida de Aragón (estadio de Mestalla)",
+      "cheer-plaza-zaragoza-2": "Punto para animar - Plaza de Zaragoza (segundo paso)",
+      "finish": "Meta - Paseo de la Alameda"
     }
   }
 }
