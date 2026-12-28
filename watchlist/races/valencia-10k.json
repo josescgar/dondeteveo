@@ -4,7 +4,7 @@
   "name": "10K Valencia Ibercaja by Kiprun",
   "city": "Valencia",
   "distanceKm": 10,
-  "catalogStatus": "candidate",
+  "catalogStatus": "in-catalog",
   "trackingIssue": 98,
   "usualMonth": 1,
   "officialWebsiteUrl": "https://10kvalencia.com/en/",
@@ -15,7 +15,7 @@
     "url": "https://www.strava.com/routes/3438520039092080358",
     "loginRequired": true,
     "checkedOn": "2026-12-28",
-    "notes": "Strava route embedded on the 2027 course page (https://10kvalencia.com/en/10k-circuit/) next to an image of the 2027 course (Plano_2027_Baja-1024x606.jpg). Exporting it needs a signed-in Strava account; the GPX was asked for on issue #98 on 2026-12-23."
+    "notes": "Strava route \"10K Valencia Ibercaja by Kiprun\" embedded on the 2027 course page (https://10kvalencia.com/en/10k-circuit/) beside the 2027 course map (Plano_2027_Baja-1024x606.jpg). A person exported its GPX from Strava and supplied it on the branch route-files/valencia-10k-2027 (issue #98). Imported on 2026-12-28 for the 2027 first edition as this edition's track, measured 10.063 km against the official 10 km (+0.63%)."
   },
   "nextEdition": {
     "year": 2027,

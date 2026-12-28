@@ -1,0 +1,15 @@
+{
+  "es": {
+    "meta": {
+      "name": "10K Valencia Ibercaja by Kiprun",
+      "city": "Valencia",
+      "summary": "Una carrera de 10 km por las calles de Valencia.",
+      "heroNote": "Todavía no hay puntos para animar en este recorrido. Usa el mapa y los tiempos de paso previstos para elegir dónde verlo."
+    },
+    "pointLabels": {
+      "start": "Salida",
+      "km-5": "Punto 5K",
+      "finish": "Meta"
+    }
+  }
+}
