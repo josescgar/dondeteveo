@@ -6,7 +6,9 @@ import { describe, expect, it } from "vitest";
 
 import {
   createLastmodResolver,
+  EDITION_CONTENT_REVISED_AT,
   listEditionDirectories,
+  resolveLastmodDate,
   resolveLastmodSources,
 } from "./sitemap-lastmod";
 
@@ -62,5 +64,27 @@ describe("resolveLastmodSources", () => {
     expect(
       resolveLastmodSources("/en/somewhere/else/", editionDirectories),
     ).toBeNull();
+  });
+});
+
+describe("resolveLastmodDate", () => {
+  const older = new Date(EDITION_CONTENT_REVISED_AT.getTime() - 1000);
+  const newer = new Date(EDITION_CONTENT_REVISED_AT.getTime() + 1000);
+  const editionPath = "/es/races/valencia-marathon/2026/";
+
+  it("never dates an edition page before the last edition-wide change", () => {
+    expect(resolveLastmodDate(editionPath, older)).toEqual(
+      EDITION_CONTENT_REVISED_AT,
+    );
+  });
+
+  it("keeps a newer edition data commit", () => {
+    expect(resolveLastmodDate(editionPath, newer)).toEqual(newer);
+  });
+
+  it("keeps the commit date on every other page", () => {
+    for (const pathname of ["/es/", "/es/races/", "/es/privacy/"]) {
+      expect(resolveLastmodDate(pathname, older)).toEqual(older);
+    }
   });
 });

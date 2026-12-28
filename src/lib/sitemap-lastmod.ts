@@ -2,10 +2,19 @@ import { execFileSync } from "node:child_process";
 import { readdirSync } from "node:fs";
 import path from "node:path";
 
-import { ROUTE_SEGMENTS } from "./routes";
+import { EDITION_PATH_PATTERN, ROUTE_SEGMENTS } from "./routes";
 
 // Maps `<race>/<year>` to the edition's data folder, relative to the repo root.
 export type EditionDirectories = ReadonlyMap<string, string>;
+
+/**
+ * When the main content every edition page renders last changed materially.
+ * Edition pages are never dated earlier than this. Move it forward only when
+ * the text of all edition pages really changes (a new section, rewritten
+ * answers), never for styling or small copy edits: search engines stop
+ * trusting `lastmod` when it does not match real changes.
+ */
+export const EDITION_CONTENT_REVISED_AT = new Date("2026-11-28T19:44:31Z");
 
 const DATA_DIRECTORY = "data";
 const STATIC_PAGE_SEGMENTS: readonly string[] = [
@@ -51,6 +60,17 @@ export const resolveLastmodSources = (
   }
 
   return null;
+};
+
+/** Dates a URL by its last commit, or by a later edition-wide content change. */
+export const resolveLastmodDate = (
+  pathname: string,
+  committedAt: Date,
+): Date => {
+  const isEditionPage = EDITION_PATH_PATTERN.test(pathname);
+  return isEditionPage && committedAt < EDITION_CONTENT_REVISED_AT
+    ? EDITION_CONTENT_REVISED_AT
+    : committedAt;
 };
 
 export const listEditionDirectories = (
@@ -101,7 +121,8 @@ const runGit = (repositoryRoot: string, args: string[]): string | null => {
 
 /**
  * Builds a `lastmod` resolver for `@astrojs/sitemap`. Dates come from the last
- * git commit touching each URL's sources. Without full history (a shallow
+ * git commit touching each URL's sources, and edition pages also count the
+ * last edition-wide content change. Without full history (a shallow
  * clone would date every file to the checkout commit) or without git, every
  * URL gets `fallback`.
  */
@@ -117,10 +138,8 @@ export const createLastmodResolver = (
   const cache = new Map<string, string>();
 
   return (url: string): string => {
-    const sources = resolveLastmodSources(
-      new URL(url).pathname,
-      editionDirectories,
-    );
+    const { pathname } = new URL(url);
+    const sources = resolveLastmodSources(pathname, editionDirectories);
     if (!hasFullHistory || !sources) {
       return fallbackIso;
     }
@@ -139,7 +158,7 @@ export const createLastmodResolver = (
       ...sources,
     ]);
     const lastmod = committedAt
-      ? new Date(committedAt).toISOString()
+      ? resolveLastmodDate(pathname, new Date(committedAt)).toISOString()
       : fallbackIso;
     cache.set(key, lastmod);
     return lastmod;
