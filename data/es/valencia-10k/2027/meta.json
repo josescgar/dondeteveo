@@ -7,5 +7,75 @@
   "timezone": "Europe/Madrid",
   "officialWebsiteUrl": "https://10kvalencia.com/en/",
   "summary": "A 10 km race through the streets of Valencia.",
-  "heroNote": "Cheer points for this course have not been added yet. Use the course map and the predicted split times to choose where to watch."
+  "heroNote": "Cheer points for this course have not been added yet. Use the course map and the predicted split times to choose where to watch.",
+  "waves": [
+    {
+      "label": "Elite women",
+      "startTime": "09:25"
+    },
+    {
+      "label": "Elite men",
+      "startTime": "09:37"
+    },
+    {
+      "label": "Sub-elite",
+      "startTime": "09:37"
+    },
+    {
+      "label": "Wave 1 (30:30-31:59)",
+      "startTime": "09:38"
+    },
+    {
+      "label": "Wave 2 (32:00-33:59)",
+      "startTime": "09:39"
+    },
+    {
+      "label": "Wave 3 (34:00-35:59)",
+      "startTime": "09:40"
+    },
+    {
+      "label": "Wave 4 (36:00-37:59)",
+      "startTime": "09:42"
+    },
+    {
+      "label": "Wave 5 (38:00-39:59)",
+      "startTime": "09:44"
+    },
+    {
+      "label": "Wave 6 (40:00-42:59)",
+      "startTime": "09:47"
+    },
+    {
+      "label": "Wave 7 (43:00-44:59)",
+      "startTime": "09:51"
+    },
+    {
+      "label": "Wave 8 (45:00-47:30)",
+      "startTime": "09:55"
+    },
+    {
+      "label": "Wave 9 (47:31-50:00)",
+      "startTime": "09:59"
+    },
+    {
+      "label": "Wave 10 (50:01-52:30)",
+      "startTime": "10:03"
+    },
+    {
+      "label": "Wave 11 (52:31-55:00)",
+      "startTime": "10:07"
+    },
+    {
+      "label": "Wave 12 (55:01-57:30)",
+      "startTime": "10:11"
+    },
+    {
+      "label": "Wave 13 (57:31-59:59)",
+      "startTime": "10:15"
+    },
+    {
+      "label": "Wave 14 (60:00 and over)",
+      "startTime": "10:20"
+    }
+  ]
 }

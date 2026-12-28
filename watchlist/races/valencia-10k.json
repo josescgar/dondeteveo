@@ -30,7 +30,76 @@
       "checkedOn": "2026-12-28"
     },
     "waves": {
-      "value": null,
+      "value": [
+        {
+          "label": "Elite women",
+          "startTime": "09:25"
+        },
+        {
+          "label": "Elite men",
+          "startTime": "09:37"
+        },
+        {
+          "label": "Sub-elite",
+          "startTime": "09:37"
+        },
+        {
+          "label": "Wave 1 (30:30-31:59)",
+          "startTime": "09:38"
+        },
+        {
+          "label": "Wave 2 (32:00-33:59)",
+          "startTime": "09:39"
+        },
+        {
+          "label": "Wave 3 (34:00-35:59)",
+          "startTime": "09:40"
+        },
+        {
+          "label": "Wave 4 (36:00-37:59)",
+          "startTime": "09:42"
+        },
+        {
+          "label": "Wave 5 (38:00-39:59)",
+          "startTime": "09:44"
+        },
+        {
+          "label": "Wave 6 (40:00-42:59)",
+          "startTime": "09:47"
+        },
+        {
+          "label": "Wave 7 (43:00-44:59)",
+          "startTime": "09:51"
+        },
+        {
+          "label": "Wave 8 (45:00-47:30)",
+          "startTime": "09:55"
+        },
+        {
+          "label": "Wave 9 (47:31-50:00)",
+          "startTime": "09:59"
+        },
+        {
+          "label": "Wave 10 (50:01-52:30)",
+          "startTime": "10:03"
+        },
+        {
+          "label": "Wave 11 (52:31-55:00)",
+          "startTime": "10:07"
+        },
+        {
+          "label": "Wave 12 (55:01-57:30)",
+          "startTime": "10:11"
+        },
+        {
+          "label": "Wave 13 (57:31-59:59)",
+          "startTime": "10:15"
+        },
+        {
+          "label": "Wave 14 (60:00 and over)",
+          "startTime": "10:20"
+        }
+      ],
       "sourceUrl": "https://10kvalencia.com/salidas-10k/",
       "checkedOn": "2026-12-28"
     },
@@ -40,5 +109,5 @@
       "checkedOn": "2026-12-28"
     }
   },
-  "notes": "The course page moved: on 2026-12-23 https://10kvalencia.com/en/circuitos/ returned HTTP 404 and the \"10K Circuit\" menu link led to https://10kvalencia.com/en/10k-circuit/. The first start open to the general field is 09:38 (start 1 of 14, up to 10:20). Waves are left unknown because the starts page puts the first elite start at 09:25 while Art. 7.1 of the regulations says 9:30."
+  "notes": "The course page moved: on 2026-12-23 https://10kvalencia.com/en/circuitos/ returned HTTP 404 and the \"10K Circuit\" menu link led to https://10kvalencia.com/en/10k-circuit/. The first start open to the general field is 09:38 (start 1 of 14, up to 10:20). Waves come from the starts page; the race guide and Art. 1 of the regulations also give 09:25 as the first elite start. Art. 7.1 of the regulations says 9:30 instead; a person decided on 2026-12-28 to use the starts page."
 }
