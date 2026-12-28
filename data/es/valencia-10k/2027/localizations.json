@@ -1,0 +1,34 @@
+{
+  "es": {
+    "meta": {
+      "name": "10K Valencia Ibercaja by Kiprun",
+      "city": "Valencia",
+      "summary": "Una carrera de 10 km por las calles de Valencia.",
+      "heroNote": "Todavía no hay puntos para animar en este recorrido. Usa el mapa y los tiempos de paso previstos para elegir dónde verlo."
+    },
+    "waveLabels": [
+      "Élite femenina",
+      "Élite masculina",
+      "Sub-élite",
+      "Oleada 1 (30:30-31:59)",
+      "Oleada 2 (32:00-33:59)",
+      "Oleada 3 (34:00-35:59)",
+      "Oleada 4 (36:00-37:59)",
+      "Oleada 5 (38:00-39:59)",
+      "Oleada 6 (40:00-42:59)",
+      "Oleada 7 (43:00-44:59)",
+      "Oleada 8 (45:00-47:30)",
+      "Oleada 9 (47:31-50:00)",
+      "Oleada 10 (50:01-52:30)",
+      "Oleada 11 (52:31-55:00)",
+      "Oleada 12 (55:01-57:30)",
+      "Oleada 13 (57:31-59:59)",
+      "Oleada 14 (60:00 o más)"
+    ],
+    "pointLabels": {
+      "start": "Salida",
+      "km-5": "Punto 5K",
+      "finish": "Meta"
+    }
+  }
+}
